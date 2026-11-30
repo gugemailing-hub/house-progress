@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瓷砖 8 家商家横向可视化对比（2026-11-30 更新含奥祥）</title>
+<style>
+:root{
+  --bg:#f3f1ec; --card:#ffffff; --ink:#1c2128; --muted:#6b7280; --line:#e4e1da; --head:#27313f; --zebra:#faf9f6;
+  --lv-top:#16925c; --lv-top-bg:#e6f6ee; --lv-top-ink:#0b5d3a;
+  --lv-good:#2a78c2; --lv-good-bg:#e8f2fc; --lv-good-ink:#164c80;
+  --lv-mid:#d98218; --lv-mid-bg:#fef4e4; --lv-mid-ink:#7c4707;
+  --lv-ok:#8b95a5; --lv-ok-bg:#f0f2f5; --lv-ok-ink:#475467;
+  --lv-bad:#d9383a; --lv-bad-bg:#fdecec; --lv-bad-ink:#8a1c1d;
+  --lv-na:#c7cbd1; --lv-na-bg:#f3f4f6; --lv-na-ink:#6b7280;
+  --pale:#eaedf1; --gold:#c8a46a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:1480px;margin:0 auto;padding:18px 18px 36px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(120deg,#1f2a37,#33465c);color:#fff;border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:0 4px 14px rgba(31,42,55,.16)}
+.top .ttl{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 520px}
+.top .logo{width:46px;height:46px;border-radius:12px;background:var(--gold);display:grid;place-items:center;flex:none;color:#1f2a37;font-weight:800;font-size:16px;line-height:1.1;letter-spacing:.04em;overflow:hidden;text-align:center}
+.top .ttl-txt{min-width:0}
+.top h1{margin:0;font-size:24px;letter-spacing:.03em;line-height:1.25}
+.top p{margin:4px 0 0;font-size:13px;opacity:.88;line-height:1.45}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:12px;background:rgba(255,255,255,.1);border-radius:10px;padding:9px 12px;max-width:100%}
+.legend .lvls{display:flex;flex-wrap:wrap;gap:6px 12px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .kl{font-size:12px;color:var(--muted)}
+.kpi .kv{font-size:18px;font-weight:700;margin-top:3px;color:var(--head);line-height:1.3}
+.kpi .ks{font-size:12px;color:#4b5563;margin-top:4px;line-height:1.45}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#374151;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.tab:hover{border-color:#94a3b8}
+.tab.on{background:#1f2a37;color:#fff;border-color:#1f2a37}
+.subbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.pill{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#374151;font-size:13px;font-weight:500;cursor:pointer}
+.pill.on{background:var(--lv-top-bg);border-color:var(--lv-top);color:var(--lv-top-ink);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.mx{width:100%;min-width:1320px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+table.mx th,table.mx td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:break-word;word-break:break-word}
+table.mx tr>*:last-child{border-right:0}
+table.mx tbody tr:last-child>*{border-bottom:0}
+table.mx thead th{background:#f7f4ee;border-bottom:2px solid #dcd5c8;padding:10px}
+table.mx thead th:first-child{width:158px;background:#efebe3;color:#4b5563;font-size:13px;vertical-align:middle;position:sticky;left:0;z-index:3;box-shadow:2px 0 6px rgba(31,42,55,.05)}
+table.mx tbody th{background:var(--zebra);font-size:13.5px;font-weight:700;color:var(--head);position:sticky;left:0;z-index:2;box-shadow:2px 0 6px rgba(31,42,55,.04)}
+table.mx thead th.new-shop{background:#eef8f3;border-top:3px solid var(--lv-top)}
+.sh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.sh-name{font-size:14.5px;font-weight:700;color:var(--head);line-height:1.25;min-width:0}
+.sh-rank{font-size:11px;font-weight:700;background:#1f2a37;color:#fff;padding:1px 6px;border-radius:999px;flex:none;line-height:1.4}
+.sh-price{font-size:14.5px;font-weight:700;color:#111827;margin-top:4px;line-height:1.25;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 4px}
+.sh-old,.old-p,.p-old{font-size:11px;font-weight:400;color:#9ca3af;text-decoration:line-through;margin-left:3px;white-space:nowrap}
+.sh-price .sh-old{margin-left:0}
+.sh-orig{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+.sh-tag-wrap{margin-top:6px}
+.req{font-size:11.5px;font-weight:400;color:#4b5563;margin-top:3px;line-height:1.35}
+.req b{color:#16925c}
+.c-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.c-val{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;min-width:0}
+.tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;flex:none;line-height:1.45}
+.tag.wrap-tag{white-space:normal;word-break:break-word;max-width:100%;border-radius:6px;padding:3px 7px;line-height:1.35;text-align:left;flex:0 1 auto}
+.c-sub{font-size:11.5px;color:#4b5563;margin-top:4px;line-height:1.4}
+.bar{display:flex;gap:3px;margin-top:7px}
+.bar i{flex:1;height:6px;border-radius:2px;background:var(--pale)}
+.note-txt{font-size:12px;color:#374151;line-height:1.45}
+.sec-title{font-size:15px;font-weight:700;color:var(--head);margin:14px 2px 10px;display:flex;align-items:center;gap:8px}
+.sec-title:before{content:"";width:5px;height:16px;border-radius:2px;background:var(--gold)}
+table.mx tbody tr.rec-row th{background:#eef8f3;border-bottom:2px solid #b9e2cd;color:var(--lv-top-ink)}
+table.mx tbody tr.rec-row td{background:#f8fdfb;border-bottom:2px solid #b9e2cd;padding:12px 14px}
+.rec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rec-grid.single{grid-template-columns:1fr}
+.rec-box{background:#ffffff;border:1px solid #cde8da;border-radius:10px;padding:10px 12px}
+.rec-box.pref{border:1.5px solid var(--lv-top);background:#fbfefd}
+.rec-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-bottom:6px}
+.rec-title{font-size:13px;font-weight:700;color:var(--lv-top-ink)}
+.rec-pick{font-size:15px;font-weight:700;color:var(--head);margin-bottom:5px;line-height:1.4}
+.rec-why{font-size:12.5px;color:#374151;line-height:1.5;margin-bottom:5px}
+.rec-alt{font-size:12px;color:#374151;line-height:1.45;margin-bottom:6px}
+.rec-avoid{font-size:12px;color:var(--lv-bad-ink);background:var(--lv-bad-bg);border-radius:7px;padding:6px 10px;line-height:1.45}
+.price-box{padding:16px 18px}
+.p-row{display:grid;grid-template-columns:112px minmax(140px,1fr) 152px minmax(220px,300px);align-items:center;gap:8px 14px;padding:6px 0;border-bottom:1px dashed #efede8}
+.p-row:last-child{border-bottom:0}
+.p-name{font-weight:700;font-size:13.5px;color:var(--head);display:flex;align-items:center;gap:5px}
+.p-track{background:#efede8;height:16px;border-radius:5px;overflow:hidden}
+.p-fill{height:100%;border-radius:5px}
+.p-num{font-size:13px;text-align:right;white-space:nowrap}
+.p-num b{font-size:14px}
+.p-note{font-size:12px;color:var(--muted);line-height:1.4;word-break:break-word}
+.combo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.combo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.combo.hl{border:2px solid var(--lv-top)}
+.combo h3{margin:0 0 6px;font-size:15px;color:var(--head)}
+.combo ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#374151}
+.combo li{margin-bottom:5px;line-height:1.5}
+table.rpt{width:100%;min-width:1420px;border-collapse:separate;border-spacing:0;font-size:12.5px;table-layout:fixed}
+table.rpt th,table.rpt td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left;overflow-wrap:break-word;word-break:break-word}
+table.rpt tr>*:last-child{border-right:0}
+table.rpt tbody tr:last-child>*{border-bottom:0}
+table.rpt thead th{background:#f7f4ee;font-weight:700;color:var(--head);border-bottom:2px solid #dcd5c8}
+table.rpt tbody tr:nth-child(even){background:#fcfbf8}
+table.rpt tr.void{opacity:.55;text-decoration:line-through}
+table.rpt tr.hl-new{background:#eef8f3}
+.foot{font-size:12px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* 0-需求指标 tab（整合自 02_选砖参数要求） */
+.req-panel{--r-bad:#e9b8b2;--r-ok:#a9bacb;--r-mid:#5aa7d6;--r-good:#2a78c2;--r-top:#16925c;--r-pale:#e9ecf0}
+.req-panel .r-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#f7f4ee;border:1px solid #dcd5c8;border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.req-panel .r-banner-l{font-size:13px;color:#374151;line-height:1.5}
+.req-panel .r-banner-l b{color:var(--head)}
+.req-panel .r-legend{display:flex;flex-direction:column;gap:5px;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 12px}
+.req-panel .r-legend .lvls{display:flex;flex-wrap:wrap;gap:10px}
+.req-panel .r-sw{display:inline-block;width:18px;height:9px;border-radius:3px;margin-right:4px;vertical-align:0}
+.req-panel .r-sec{font-size:15px;font-weight:700;color:var(--head);margin:10px 2px 8px;display:flex;align-items:center;gap:8px}
+.req-panel .r-sec:before{content:"";width:5px;height:16px;border-radius:2px;background:var(--gold)}
+.req-panel svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.req-panel .icb{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;flex:none}
+.req-panel .icb svg.ic{width:18px;height:18px}
+.req-panel .r-desc{font-size:12px;font-weight:400;color:#4b5563;margin-top:3px;line-height:1.35}
+.req-panel .r-common{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.req-panel .r-tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.req-panel .r-tile .k{font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px}
+.req-panel .r-tile .r-desc{margin:4px 0 2px}
+.req-panel .r-tile .v{font-size:17px;font-weight:700;margin-top:2px}
+.req-panel .r-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.req-panel .r-chip{background:var(--card);border:1px solid var(--line);color:#24486e;border-radius:9px;padding:6px 12px 6px 8px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.req-panel .r-chip .icb{width:24px;height:24px;border-radius:7px}
+.req-panel .r-best{font-size:12px;font-weight:600;color:var(--r-top);white-space:nowrap}
+.req-panel .r-badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.req-panel .r-bar{display:flex;gap:3px;margin-top:6px}
+.req-panel .r-bar i{flex:1;height:7px;border-radius:2px;background:var(--r-pale)}
+.req-panel .r-bar i.b{background:#e6f4ec;outline:1.5px dashed var(--r-top);outline-offset:-1.5px}
+.req-panel .r-scale{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+.req-panel table.req-tbl{width:100%;min-width:1160px;border-collapse:separate;border-spacing:0;background:var(--card);table-layout:fixed}
+.req-panel table.req-tbl th,.req-panel table.req-tbl td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+.req-panel table.req-tbl tr>*:last-child{border-right:0}
+.req-panel table.req-tbl tbody tr:last-child>*{border-bottom:0}
+.req-panel table.req-tbl thead th{background:#f7f4ee;color:var(--ink);font-size:15.5px;padding:11px 11px 10px;border-top:4px solid var(--rc,#c9c3b8);border-bottom:2px solid #ddd6ca}
+.req-panel table.req-tbl thead th .rh{display:flex;align-items:center;gap:7px}
+.req-panel table.req-tbl thead th .icb{background:var(--rc);color:#fff}
+.req-panel table.req-tbl thead th:first-child{width:196px;background:#efebe3;color:var(--muted);font-size:13.5px;vertical-align:middle;border-top-color:#c9c3b8}
+.req-panel table.req-tbl thead th small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.req-panel table.req-tbl thead th .qty{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;background:#fff;border:1px solid #e2dbcf;color:#374151;padding:2px 8px;border-radius:6px}
+.req-panel table.req-tbl tbody th{font-size:14px;background:var(--zebra)}
+.req-panel table.req-tbl tbody th .ph{display:flex;align-items:center;gap:7px}
+.req-panel table.req-tbl tbody th .r-scale{font-weight:400}
+.req-panel table.req-tbl td .v{font-size:15px;font-weight:700;line-height:1.35}
+.req-panel table.req-tbl td .n{font-size:12px;color:var(--muted);margin-top:4px}
+.req-panel .r-avoid{display:block;color:#b42318;font-weight:600;font-size:12.5px;margin-top:3px}
+.req-panel table.req-tbl td.empty{background:repeating-linear-gradient(135deg,#fbfaf8,#fbfaf8 6px,#f5f3ef 6px,#f5f3ef 12px)}
+@media (max-width:1100px){.req-panel .r-common{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:960px){
+  .kpi-row,.rec-grid,.combo-grid{grid-template-columns:1fr}
+  .req-panel .r-common{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p-row{grid-template-columns:100px 1fr auto}
+  .p-note{grid-column:1 / -1;padding-left:114px;margin-top:-2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="ttl">
+      <div class="logo">选砖</div>
+      <div class="ttl-txt">
+        <h1>瓷砖 8 家商家横向可视化对比</h1>
+        <p>数据来源：00_瓷砖商家横向对比_20261126.xlsx + 2026-11-30 实核报告（奥祥全品类/卡米亚11-30谈价+厨墙+楼梯/意择全品类，统一按牌面价对比不折算赠损）｜门槛基准：02_选砖参数要求</p>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="lvls">
+        <span><i class="sw" style="background:var(--lv-top)"></i>高档（5A/顶配）</span>
+        <span><i class="sw" style="background:var(--lv-good)"></i>中高档（4A达门槛）</span>
+        <span><i class="sw" style="background:var(--lv-mid)"></i>中档/偏低</span>
+        <span><i class="sw" style="background:var(--lv-ok)"></i>合格/卡线</span>
+        <span><i class="sw" style="background:var(--lv-bad)"></i>不达标/硬伤</span>
+        <span><i class="sw" style="background:var(--lv-na)"></i>未测/缺页/无报告</span>
+      </div>
+      <div style="opacity:.88">商家已按最新同口径牌面总价 #1–#8 从低到高排列（主价为最新谈价，灰色删除线为历史原价，暂不计入赠损折价） · 绿色高亮列为第 8 家奥祥</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kl">干区木纹地砖（280㎡）新首选</div><div class="kv">奥祥 13.5 元/片</div><div class="ks">56.25元/㎡；卡米亚谈至13.8元<span class="old-p">原14.8</span>(仅贵¥350)，按牌面价对比</div></div>
+    <div class="kpi"><div class="kl">浴室墙面首选（你喜欢的款）</div><div class="kv">卡米亚 R7 · 43 元/片 <span class="old-p">原45</span></div><div class="ks">59.72元/㎡(已确认10%免费赠损，暂不折价)；抽样+宏威原厂+耐污5级/GLA</div></div>
+    <div class="kpi"><div class="kl">本次新增硬排雷（供应链撞车）</div><div class="kv">奥祥/意择莱姆石</div><div class="ks">同份报告 WGJ20260195 干滑仅 0.52–0.53，严禁铺浴室地与露台</div></div>
+    <div class="kpi"><div class="kl">最优组合测算（同口径牌面价）</div><div class="kv">约 ¥30,111–¥30,461</div><div class="ks">奥祥/卡米亚木纹 + 卡米亚 R7(43元)/R9(36元) + 意择厨墙 R4(¥1,264) + 附录G楼梯</div></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab" data-v="req">0. 需求指标（选砖门槛基准）</button>
+    <button class="tab" data-v="overview">1. 8 家全景水平矩阵（一眼排雷）</button>
+    <button class="tab on" data-v="space">2. 按空间打分与最优推荐（对照门槛）</button>
+    <button class="tab" data-v="reports">3. 全量质检报告体检表（25 份）</button>
+    <button class="tab" data-v="price">4. 单价总价与拆单测算</button>
+  </div>
+  <div class="subbar" id="subbar" style="display:none"></div>
+  <div id="content"></div>
+
+  <div class="foot">
+    <span>统一比价面积：木纹 280㎡ · 浴室墙地 90㎡ · 阳台露台 90㎡ · 厨房墙 28㎡ · 楼梯踏步 70 级 + 平台 12㎡（不含损耗与湛江运费）</span>
+    <span>更新日期：2026-11-30</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var LV={
+    top:{t:'高档',bg:'var(--lv-top-bg)',c:'var(--lv-top-ink)',b:'var(--lv-top)',n:4},
+    good:{t:'中高档',bg:'var(--lv-good-bg)',c:'var(--lv-good-ink)',b:'var(--lv-good)',n:3},
+    mid:{t:'中档',bg:'var(--lv-mid-bg)',c:'var(--lv-mid-ink)',b:'var(--lv-mid)',n:2},
+    ok:{t:'合格/卡线',bg:'var(--lv-ok-bg)',c:'var(--lv-ok-ink)',b:'var(--lv-ok)',n:2},
+    bad:{t:'不达标',bg:'var(--lv-bad-bg)',c:'var(--lv-bad-ink)',b:'var(--lv-bad)',n:1},
+    na:{t:'缺失',bg:'var(--lv-na-bg)',c:'var(--lv-na-ink)',b:'var(--lv-na)',n:0}
+  };
+
+  var SHOPS=[
+    {id:'yz',name:'意择',rank:1,total:28383,oldTotal:29809,orig:'6 项全报 ¥28,383',miss:'0 缺项',trust:'mid',trustTxt:'委托送样 · 厨墙补价/楼梯附录H',note:'总价第1(¥28,383，原¥29,809，0缺项)；厨墙R4协进臻白补齐32.5元/片(45.14元/㎡)且实核耐污5级/GA/GLB；楼梯图兴(WGJ20250079)为附录H炻瓷砖(吸水1.8%/模数30.6)严禁选用；木纹R17(14.8元)缺耐磨防滑；浴室莱姆石干滑0.52严禁铺地；露台锁定鸿正Q50427(R6)。'},
+    {id:'xs',name:'霞山瓷砖店',rank:4,total:31815,orig:'原报 ¥26,075',miss:'缺 2 项(楼梯)',trust:'bad',trustTxt:'R12疑似篡改/型号未对上',note:'湛江本地店。R13三片包纸面顶配但“星钻”型号未对上；木纹R12为附录J细炻砖且耐磨2级，直接淘汰。'},
+    {id:'mn',name:'蒙娜丽莎店',rank:5,total:33177,orig:'原报 ¥33,917',miss:'0 缺项',trust:'mid',trustTxt:'贴牌货 · R2/R3超2年',note:'0缺项；木纹R1强度全场第一(62MPa)但缺耐磨且75元/㎡偏贵；R3唯一有湿法0.57+R11但厚8.7mm偏薄、模数贴下限。'},
+    {id:'ax',name:'奥祥瓷砖',rank:2,total:31106,oldTotal:33509,orig:'6 项全报 ¥31,106',miss:'0 缺项(12mm ¥31,670)',trust:'good',trustTxt:'木纹源头最低 · 厨墙疑改期/莱姆石楼梯淘汰',isNew:true,note:'【6项全报 ¥31,106 排第2】木纹13.5元/片(56.25元/㎡)合规附录G牌面最低(25202401946超2年缺防滑/放射性/厂名；待问是否同享10%免费赠损)；楼梯10mm(38.5元/级)实核为附录H炻瓷砖(吸水1.0%/干滑0.64-0.65未到0.70/缺耐磨/单值1.2%超标准栏1.1%存疑)，12mm(46.8元/级)无报告；莱姆石39.8元干滑0.52淘汰；厨墙53元最贵，已供报告FC612805(K8095/QZ240306-005)但模35.9<40/平整1.0>0.8/缺GLA与放射性，且封面2024正文2026疑改期。'},
+    {id:'km',name:'卡米亚',rank:3,total:31151,oldTotal:33987,orig:'11-30谈价 ¥30,307',miss:'缺平台(12mm ¥31,711)',trust:'top',trustTxt:'R7/R9降价 · 确认10%赠损(未折价)',note:'【11-30谈价直降¥2,836升至第3】木纹13.8元/片(仅比奥祥贵¥350)；浴室R7谈至43元、露台R9谈至36元；已确认10%免费赠损(买400送40，因其他家待核故暂不折价)；厨墙43元(CY26A10222)为附录H炻瓷砖(吸水2.8%/模数35)不推荐；楼梯新报10mm 38元/12mm 46元无对应报告；条款注意不包运费、订货付80%、退货8折。'},
+    {id:'sm',name:'萨米特',rank:6,total:36248,orig:'原报 ¥30,600',miss:'缺 2 项(楼梯)',trust:'top',trustTxt:'R15抽样原厂 · 最均衡',note:'R15新明珠原厂抽样均衡(干滑0.67够4A、GLA/GHA)；缺点是三处同款(厚9mm在下沿)、几乎零损耗、木纹R16仅发1页。'},
+    {id:'mk',name:'马可波罗',rank:7,total:40700,orig:'原报 ¥40,960',miss:'0 缺项',trust:'bad',trustTxt:'仅发4-5页 · 木纹疑同奥祥',note:'0缺项价高；木纹R10数据与奥祥25202401946完全一致但卖18元/片(贵5,250元)；R11模数35.1贴底线且缺防滑与1-3页。'},
+    {id:'lm',name:'罗曼缔克',rank:8,total:42070,orig:'原报 ¥42,556',miss:'0 缺项',trust:'bad',trustTxt:'全品类无质检报告',note:'全场最贵（楼梯116元/级、平台118元/㎡），无型号、无任何质检报告，浴室规格未定、阳台样砖存疑。'}
+  ];
+
+
+  function tagHtml(lv,txt,wrap){
+    var d=LV[lv];
+    return '<span class="tag'+(wrap?' wrap-tag':'')+'" style="background:'+d.bg+';color:'+d.c+'">'+(txt||d.t)+'</span>';
+  }
+  function cellHtml(lv,val,sub){
+    var d=LV[lv],bars='';
+    for(var i=0;i<4;i++){bars+='<i style="background:'+(i<d.n?d.b:'var(--pale)')+'"></i>';}
+    return '<div class="c-head"><span class="c-val">'+val+'</span>'+tagHtml(lv)+'</div>'
+      +(sub?'<div class="c-sub">'+sub+'</div>':'')
+      +'<div class="bar">'+bars+'</div>';
+  }
+  function theadHtml(){
+    var h='<thead><tr><th>对比维度 ／ 我家门槛</th>';
+    SHOPS.forEach(function(s){
+      h+='<th'+(s.isNew?' class="new-shop"':'')+'><div class="sh-top"><span class="sh-name">'+s.name+(s.isNew?' 🆕':'')+'</span><span class="sh-rank">#'+s.rank+'</span></div>'
+        +'<div class="sh-price"><span>¥'+s.total.toLocaleString()+'</span>'+(s.oldTotal?'<span class="sh-old">原¥'+s.oldTotal.toLocaleString()+'</span>':'')+'</div>'
+        +'<div class="sh-orig">'+s.orig+' · '+s.miss+'</div>'
+        +'<div class="sh-tag-wrap">'+tagHtml(s.trust,s.trustTxt,true)+'</div></th>';
+    });
+    return h+'</tr></thead>';
+  }
+
+  var OV=[
+    {k:'干区木纹地砖（280㎡）',req:'必须附录G · 模数≥40(<b>最好45</b>) · 平整≤0.8mm · 耐磨4级(2100转) · 干滑≥0.6 · 2年内A类',c:[
+      cellHtml('good','R17 木兰磁（现场）','61.67元/㎡<span class="old-p">原65.8</span>(14.8元/片) · 模42.4/平0.5/A类；缺耐磨、防滑、厂名与3C'),
+      cellHtml('bad','R12 树林陶瓷','54.2元/㎡ · 附录J细炻砖 吸水3.9% 耐磨2级淘汰'),
+      cellHtml('good','R1 菲杋 / R2','75.0元/㎡ · 模62/50全场最强但缺耐磨(必选项)；R2超2年且未明哪款'),
+      cellHtml('good','奥祥 25202401946','56.25元/㎡(13.5元/片) · 4A模数+2100转+耐污5级；超2年且缺防滑/放射性/厂名'),
+      cellHtml('good','同奥祥 13.8元(11-30谈价)','57.50元/㎡<span class="old-p">原61.7</span>(13.8元/片，10%赠损未折价) · 仅比奥祥贵¥350；超2年且缺防滑/放射性'),
+      cellHtml('ok','R16（仅第3页）','62.5元/㎡ · 模39<40差1到4A 干0.62；缺1/2/4页(厚/厂/耐磨/放射性)'),
+      cellHtml('mid','R10（仅4-5页）','75.0元/㎡(18元/片) · 数据与奥祥一致但贵¥5,250，缺1-3页与防滑'),
+      cellHtml('na','无报告','66.7元/㎡ · 未写型号')
+    ]},
+    {k:'浴室墙地（90㎡含淋浴）',req:'厚≥9mm · 模数≥40 · 干滑≥0.65(<b>0.70</b>) · 湿态≥P4 · 耐磨4级 · 耐酸碱GLA',c:[
+      cellHtml('bad','金航莱姆石（现场）','38.2元/㎡ · WGJ20260195(9.6mm) 干滑0.52-0.53严禁铺地，缺平整/耐磨/耐酸碱'),
+      cellHtml('good','R13 卡迪拉克（待核型号）','52.8元/㎡ · 纸面顶配(0.03%/模53/干0.73/6000转)，但未对上星钻型号且仅GLB'),
+      cellHtml('bad','R3 凰泰（8.7mm）','43.1元/㎡ · 唯一有湿法0.57+R11，但厚8.7<9mm、模35.6<40且超2年'),
+      cellHtml('bad','莱姆石 WGJ20260195','55.3元/㎡(39.8元/片) · 与意择同份报告，干滑0.52-0.53严禁铺地且贵45%'),
+      cellHtml('top','R7金貂绒 43元(11-30谈价)','59.72元/㎡<span class="old-p">原62.5</span>(43元/片，10%赠损未折价) · 墙满级(抽样/57MPa/GLA)；地干滑0.64差0.01需试脚'),
+      cellHtml('top','R15 新明珠原厂','62.5元/㎡ · 抽样 模52 干0.67够4A 耐磨4级 GLA；厚9mm下沿、缺湿态'),
+      cellHtml('ok','R11（仅4-5页）','62.5元/㎡ · 模35.1<40(单值33)贴底线；缺防滑与1-3页'),
+      cellHtml('na','无报告','66.7元/㎡ · 600×1200或750×1500未定')
+    ]},
+    {k:'阳台 · 露台（90㎡）',req:'附录G · 模数≥40(<b>最好45</b>) · 湿态≥P3/R11 · 耐磨≥1500转(<b>2100</b>)',c:[
+      cellHtml('mid','R6 鸿正Q50427（现场）','38.2元/㎡ · 吸水0.14% 模45.8够5A，但干/湿防滑与耐磨均未测'),
+      cellHtml('good','R13（待对型号）','52.8元/㎡ · 强度/干滑/6000转顶配；缺湿态，先核实与星钻报价对应'),
+      cellHtml('bad','R3（推测同款）','43.1元/㎡ · 有R11但厚8.7<9mm、模35.6<40且超2年'),
+      cellHtml('bad','莱姆石 WGJ20260195','55.3元/㎡(39.8元/片) · 干滑仅0.52-0.53，缺湿态与耐磨'),
+      cellHtml('good','R9 古森伦 36元(11-30谈价)','50.00元/㎡<span class="old-p">原51.4</span>(36元/片，10%赠损未折价) · 吸水0.09% 模40 干0.68；缺湿态与耐磨'),
+      cellHtml('good','R15（三处同款）','62.5元/㎡ · 抽样原厂 模52 干0.67 耐磨4级；缺湿态'),
+      cellHtml('ok','R11（缺页）','62.5元/㎡ · 模35.1<40；缺防滑与1-3页'),
+      cellHtml('na','无报告','66.7元/㎡ · 样砖照片近方形存疑')
+    ]},
+    {k:'厨房墙（28㎡）',req:'附录G · 模数≥40 · 平整≤0.8mm · 耐酸碱GLA · 亮/柔光(忌哑光) · 耐污≥3级(<b>5级</b>)',c:[
+      cellHtml('good','R4 协进臻白亮面','45.1元/㎡(32.5元/片) · 光泽95 平0.22 耐污5级 GA；短板：模38<40、酸碱GLB未到GLA'),
+      cellHtml('mid','星钻白（R13/14）','50.0元/㎡ · 白色柔亮；R13耐酸碱仅GLB/GHB未到GLA且型号未对上'),
+      cellHtml('bad','R3（推测同款）','43.1元/㎡ · 厚8.7<9mm、模35.6<40、超2年且疑哑光难擦油烟'),
+      cellHtml('bad','珍珠釉 FC612805(疑改期)','73.6元/㎡(53元/片)最贵 · 已供报告但模35.9<40/平1.0>0.8/缺GLA与放射性，封面2024正文2026疑改期；实拍40×80冲突'),
+      cellHtml('bad','仿古砖43元（附录H）','59.72元/㎡<span class="old-p">原41.7</span>(43元/片) · CY26A10222虽GLA但吸水2.8%属附录H、模35<40且仿古面忌油烟'),
+      cellHtml('good','R15（三处同款）','62.5元/㎡ · 明确 GLA/GHA、模52；需确认表面光泽(忌哑光)，价偏高'),
+      cellHtml('ok','R11（缺页）','62.5元/㎡ · 模35.1<40，缺耐酸碱、光泽与1-3页'),
+      cellHtml('na','无报告','66.7元/㎡ · 浅白柔光，无报告')
+    ]},
+    {k:'楼梯踏步(70级)+平台(12㎡)',req:'必须附录G · 模数≥40 · 踏步干滑≥0.70 · 耐磨4级 · 防滑槽/倒角/立面',c:[
+      cellHtml('bad','34.8元/级（附录H淘汰）','图兴WGJ20250079为炻瓷砖(吸水1.8%/模30.6)，缺防滑耐磨，疑改字'),
+      cellHtml('na','未报价','踏步与平台两项均未报'),
+      cellHtml('na','36.5元/级（无报告）','平台55.6元/㎡ · 另列立面744元；无报告'),
+      cellHtml('bad','38.5元/级（附录H）','平台54.2元/㎡(12mm 46.8元无报) · 模47/平0.3，但吸水1.0%属附录H、干滑0.64<0.70且单值存疑'),
+      cellHtml('na','38元(10mm)·46元(12mm) 无报','11-30新价含加工<span class="old-p">原78</span>，缺平台与对应报告；原15mm报告为附录H且超期近4年'),
+      cellHtml('na','未报价','踏步与平台两项均未报'),
+      cellHtml('na','85.0元/级（无报告）','平台62.5元/㎡(R11缺页) · 踏步无报告'),
+      cellHtml('na','116.0元/级（最贵无报）','平台118.1元/㎡ · 含加工但全场最贵；无报告')
+    ]},
+    {k:'核心风险与建议',req:'锁单前重点盯防',c:SHOPS.map(function(s){return '<div class="note-txt">'+s.note+'</div>';})}
+  ];
+
+  var SP={
+    wood:{
+      label:'干区木纹地砖（280㎡）',
+      rec:[{
+        title:'干区木纹地砖（含厨房地面 · 280㎡ 总价最大头）',pref:true,tag:'top',tagTxt:'源头底价 / 打包优选',
+        pick:'奥祥瓷砖（13.5 元/片 = ¥15,750）或 卡米亚打包直购（13.8 元/片 = ¥16,100）',
+        why:'两家为同份报告 25202401946（附录 G、吸水 0.07%、模数 40.7 4A、平整 0.4mm 5A、耐磨 4 级 2100 转、耐污 5 级、厚 9.9mm）。统一按牌面价对比（卡米亚已确认 10% 免费赠损但暂不折价，待问奥祥等其他家是否同享）：卡米亚仅比奥祥贵 ¥350，打包可省跨店运费！',
+        alt:'意择 R17 木兰磁（14.8 元/片 = 61.67 元/㎡ 现场已核定，280㎡ = ¥17,267，模数 42.4 但缺耐磨防滑）；蒙娜丽莎 R1 菲杋（75 元/㎡，模数 62MPa 最强但缺耐磨）。',
+        avoid:'霞山 R12 树林（附录 J 细炻砖、吸水 3.9%、耐磨 2 级）；马可波罗 R10（18 元/片疑同源贵 ¥5,250）。两家均需催补 2 年内新版报告（防滑/放射性/厂名）。'
+      }],
+      rows:[
+      {k:'折合单价',req:'各家均价 63.6 元/㎡',c:[
+        cellHtml('good','61.67 元/㎡<span class="old-p">原65.8</span>','14.8元/片(现场核定 · ¥17,267)'),
+        cellHtml('top','54.2 元/㎡','13元/片(附录J低档砖)'),
+        cellHtml('mid','75.0 元/㎡','18元/片 · ¥21,000'),
+        cellHtml('top','56.25 元/㎡','13.5元/片 · 牌面最低(¥15,750，赠损待问)'),
+        cellHtml('top','57.50 元/㎡<span class="old-p">原61.7</span>','13.8元/片(11-30谈价 · ¥16,100，10%赠损未折价)'),
+        cellHtml('good','62.5 元/㎡','15元/片 · ¥17,500'),
+        cellHtml('mid','75.0 元/㎡','18元/片 · 疑同奥祥货'),
+        cellHtml('mid','66.7 元/㎡','16元/片 · ¥18,667')
+      ]},
+      {k:'执行附录',req:'必须附录G（瓷质砖）',c:[
+        cellHtml('top','附录 G','R17 换款后达标'),cellHtml('bad','附录 J（细炻砖）','R12 直接淘汰'),cellHtml('top','附录 G','R1 / R2 均为 G'),
+        cellHtml('top','附录 G','25202401946 达标'),cellHtml('top','附录 G','同奥祥 25202401946'),cellHtml('ok','附录 G（推断）','R16 仅发第3页'),
+        cellHtml('top','附录 G','R10'),cellHtml('na','无报告','未提供')
+      ]},
+      {k:'厚度',req:'≥9.0 mm',c:[
+        cellHtml('good','9.6 mm','R17 达标'),cellHtml('top','10.0 mm','R12(但砖体细炻)'),cellHtml('top','10.0 mm','R1/R2 均10mm'),
+        cellHtml('top','9.9 mm','25202401946 达标'),cellHtml('top','9.9 mm','同奥祥报告'),cellHtml('na','缺页','R16 未见厚度'),
+        cellHtml('na','缺页','R10 缺1-3页'),cellHtml('na','无报告','')
+      ]},
+      {k:'吸水率',req:'≤0.5% · <b>最好 0.0x%</b>',c:[
+        cellHtml('top','0.09%','双零瓷质'),cellHtml('bad','3.90%','超标近8倍'),cellHtml('top','0.04%','R1/R2 均0.04%'),
+        cellHtml('top','0.07%','双零瓷质'),cellHtml('top','0.07%','同奥祥报告'),cellHtml('good','0.24%','单值0.27%'),
+        cellHtml('top','0.07%','与奥祥一致'),cellHtml('na','无报告','')
+      ]},
+      {k:'断裂模数',req:'≥40(4A) · <b>最好≥45(5A)</b>',c:[
+        cellHtml('good','42.4 MPa','够 4A'),cellHtml('ok','35.1 MPa','贴国标下限'),cellHtml('top','62 / 50 MPa','远超 5A 全场最强'),
+        cellHtml('good','40.7 MPa','够 4A（强度2030N）'),cellHtml('good','40.7 MPa','同奥祥报告'),cellHtml('ok','39.0 MPa','差 1 到 4A'),
+        cellHtml('good','40.7 MPa','与奥祥完全一致'),cellHtml('na','无报告','')
+      ]},
+      {k:'平整度偏差',req:'≤0.8mm(4A) · <b>最好≤0.5mm(5A)</b>',c:[
+        cellHtml('top','0.5 mm','贴 5A'),cellHtml('top','0.5 mm','达标'),cellHtml('top','0.4 mm','优于 5A'),
+        cellHtml('top','0.4 mm','优于 5A'),cellHtml('top','0.4 mm','同奥祥报告'),cellHtml('top','0.3 mm','优于 5A'),
+        cellHtml('top','0.4 mm','与奥祥一致'),cellHtml('na','无报告','')
+      ]},
+      {k:'干法防滑',req:'≥0.60（含厨房地面）',c:[
+        cellHtml('na','未测','需补测'),cellHtml('na','未测',''),cellHtml('good','0.63 / 0.67','R2 达 0.67'),
+        cellHtml('na','未测','需补新版报告'),cellHtml('na','未测','同奥祥报告'),cellHtml('mid','0.62','刚过 0.60'),
+        cellHtml('na','未测',''),cellHtml('na','无报告','')
+      ]},
+      {k:'耐磨 / 耐污',req:'耐磨 4 级(2100转) · 耐污≥3级',c:[
+        cellHtml('na','未测','关键缺口'),cellHtml('bad','2 级(600转)','极易磨花'),cellHtml('na','未测','R1/R2 均未测'),
+        cellHtml('top','4级(2100) / 耐污5级','关键双达标'),cellHtml('top','4级(2100) / 耐污5级','同奥祥报告'),cellHtml('na','缺页','仅第3页'),
+        cellHtml('good','4级(2100转)','缺耐污页'),cellHtml('na','无报告','')
+      ]},
+      {k:'时效 / 完整度',req:'2 年内 · 标明生产厂 · A类放射性',c:[
+        cellHtml('good','2025-04 · A类','缺生产厂/3C'),cellHtml('bad','疑篡改 · 未测放射性','封面异常'),cellHtml('mid','R1 A类 / R2超期','R1贴牌；R2超2年'),
+        cellHtml('mid','2024-05(超2年)','缺生产厂与放射性'),cellHtml('mid','2024-05(超2年)','同奥祥报告'),cellHtml('bad','缺1/2/4页','仅第3页'),
+        cellHtml('bad','缺1-3页','仅4-5页'),cellHtml('na','无报告','')
+      ]},
+      {k:'本空间推荐判定',req:'综合指标 + 价格 + 风险',c:[
+        cellHtml('good','次选备选','14.8元已核定，R17缺耐磨防滑'),cellHtml('bad','直接淘汰','附录J细炻砖+耐磨2级'),cellHtml('good','次选强项','R1强度全场第一但贵且缺耐磨'),
+        cellHtml('top','★ 源头最低','13.5元/片+2100转，催补新版报告与赠损政策'),cellHtml('top','★ 打包优选','谈至13.8元仅贵¥350，已确认10%赠损'),cellHtml('ok','资料残缺','仅发第3页，模数39差1到4A'),
+        cellHtml('bad','同源溢价','疑与奥祥同报告贵¥5,250'),cellHtml('bad','淘汰','无型号无报告')
+      ]}
+    ]},
+    bath:{
+      label:'浴室墙地（90㎡含淋浴）',
+      rec:[
+        {
+          title:'浴室墙面（你的偏好优先 · 600×1200）',pref:true,tag:'top',tagTxt:'谈价锁定',
+          pick:'卡米亚 · 金貂绒仿古砖 R7（11-30 谈至 43 元/片 = 59.72 元/㎡）',
+          why:'国检仓库随机抽样（3354箱抽22块）+ 广东宏威原厂；10mm 厚、吸水 0.04%、强度 3173N / 模数 57MPa、平整 0.28mm；实核耐污 5 级 + GA/GLA/GHA 全满级。11-30 谈至 43 元/片（90㎡ 省 ¥250；已确认 10% 免费赠损暂不折价），下单须写明型号与报告号 CY26A10226。',
+          alt:'萨米特 R15（62.5 元/㎡，新明珠抽样 + GLA/GHA，厚 9mm 且强度略低于 R7）。',
+          avoid:'奥祥莱姆石（55.3 元/㎡，缺平整/耐污/耐酸碱，且同报告比意择贵 12.3 元/片）；卡米亚 R8（吸水 0.50% 卡线、2 级耐磨）。'
+        },
+        {
+          title:'浴室地面（含淋浴区 · 含在 90㎡ 内）',pref:false,tag:'good',tagTxt:'原厂双雄',
+          pick:'萨米特 R15（62.5 元/㎡）或 卡米亚金貂绒 R7 通铺（59.72 元/㎡）',
+          why:'R15 原厂抽样、干滑 0.67 够 4A、2100 转、52MPa；R7 除干滑 0.64（差 0.01 到 4A）外全维度最强且谈价后更便宜，若样砖淋水试脚防滑满意，墙地通铺最省心。',
+          alt:'霞山 R13 卡迪拉克三片包（52.8 元/㎡，干滑 0.73、6000 转，须先核实与“星钻”报价型号对应）。',
+          avoid:'严禁：奥祥 & 意择莱姆石（WGJ20260195 干滑仅 0.52–0.53，远低于 0.65 门槛）；卡米亚 R8（2 级耐磨）；蒙娜丽莎 R3（厚 8.7mm 偏薄）。'
+        }
+      ],
+      rows:[
+      {k:'折合单价',req:'各家均价 55.1 元/㎡',c:[
+        cellHtml('top','38.2 元/㎡','27.5元/片 · 莱姆石'),cellHtml('good','52.8 元/㎡','38元/片 · 星钻米'),cellHtml('top','43.1 元/㎡','31元/片 · 推测R3'),
+        cellHtml('mid','55.3 元/㎡','39.8元/片 · 莱姆石(贵45%)'),cellHtml('good','59.72 元/㎡<span class="old-p">原62.5</span>','43元/片(11-30谈价 · 核对R7，10%赠损未折价)'),cellHtml('mid','62.5 元/㎡','45元/片 · R15'),
+        cellHtml('mid','62.5 元/㎡','45元/片 · R11'),cellHtml('mid','66.7 元/㎡','48元/片 · 无报告')
+      ]},
+      {k:'厚度',req:'≥9.0 mm',c:[
+        cellHtml('good','9.6 mm','WGJ20260195(现场核定)'),cellHtml('top','9.8 mm','R13三片包'),cellHtml('bad','8.7 mm','中板偏薄<9mm'),
+        cellHtml('good','9.6 mm','同 WGJ20260195'),cellHtml('top','10.0 mm','R7 / R8 均10mm'),cellHtml('ok','9.0 mm','卡 9mm 下沿'),
+        cellHtml('na','缺页','R11 缺1-3页'),cellHtml('na','无报告','')
+      ]},
+      {k:'吸水率',req:'≤0.5% · <b>最好 0.0x%</b>',c:[
+        cellHtml('top','0.08%','WGJ20260195'),cellHtml('top','0.03%','R13(R14为0.49%)'),cellHtml('ok','0.40%','达标偏高'),
+        cellHtml('top','0.08%','同 WGJ20260195'),cellHtml('top','0.04% / 0.50%','R7顶配 · R8卡线'),cellHtml('top','0.07%','R15 抽样'),
+        cellHtml('top','0.07%','R11'),cellHtml('na','无报告','')
+      ]},
+      {k:'断裂模数',req:'≥40(4A) · <b>最好≥45(5A)</b>',c:[
+        cellHtml('good','40.1 MPa','刚够 4A'),cellHtml('top','53.0 MPa','R13 够 5A'),cellHtml('ok','35.6 MPa','贴国标下限'),
+        cellHtml('good','40.1 MPa','同 WGJ20260195'),cellHtml('top','57 / 36 MPa','R7 57MPa · R8仅36'),cellHtml('top','52.0 MPa','R15 够 5A'),
+        cellHtml('ok','35.1 MPa','单值33贴下限'),cellHtml('na','无报告','')
+      ]},
+      {k:'干法防滑',req:'≥0.65(4A) · <b>最好≥0.70(5A)</b>',c:[
+        cellHtml('bad','0.52–0.53','远低于0.65，严禁铺地'),cellHtml('top','0.73','超 5A'),cellHtml('top','0.74','全场最高'),
+        cellHtml('bad','0.52–0.53','同份报告，严禁铺地'),cellHtml('mid','0.64 / 0.69','R7差0.01到4A'),cellHtml('good','0.67','够 4A 门槛'),
+        cellHtml('na','未测','R11 未测'),cellHtml('na','无报告','')
+      ]},
+      {k:'湿态防滑 / R11',req:'≥P4(45) · <b>最好 60 / R11</b>',c:[
+        cellHtml('na','未测',''),cellHtml('na','未测','需淋水试脚'),cellHtml('top','湿0.57 / R11','全场唯一有湿态'),
+        cellHtml('na','未测',''),cellHtml('na','未测','R7 需淋水试脚'),cellHtml('na','未测','需淋水试脚'),
+        cellHtml('na','未测',''),cellHtml('na','无报告','')
+      ]},
+      {k:'耐磨 / 耐酸碱 / 耐污',req:'4级(2100转) · GLA · 耐污≥3级',c:[
+        cellHtml('na','均未测','WGJ20260195 缺项多'),cellHtml('good','6000转 · GLB','耐酸碱未到GLA'),cellHtml('good','2100转 · 耐酸碱未见',''),
+        cellHtml('na','均未测','同 WGJ20260195'),cellHtml('top','R7:2100转+耐污5级+GLA/GHA','实核全满级；R8仅2级耐磨'),cellHtml('top','2100转 · GLA/GHA','原厂抽样达标'),
+        cellHtml('good','2100转 · 缺页',''),cellHtml('na','无报告','')
+      ]},
+      {k:'抽样与时效',req:'仓库抽样优先 · 2年内',c:[
+        cellHtml('good','2026-09 广东金航','委托送样'),cellHtml('mid','委托送样 · 厂空白','星钻型号未对上'),cellHtml('bad','2024-04 超2年','委托送样'),
+        cellHtml('good','2026-09 广东金航','同 WGJ20260195'),cellHtml('top','R7 仓库抽样(2026-04)','宏威清远原厂'),cellHtml('top','R15 仓库抽样(2026-03)','新明珠原厂'),
+        cellHtml('bad','缺1-3页','无法验厂日期'),cellHtml('na','无报告','')
+      ]},
+      {k:'本空间推荐判定',req:'综合指标 + 价格 + 风险',c:[
+        cellHtml('bad','严禁铺地','干滑0.52-0.53且缺耐磨耐酸碱'),cellHtml('good','次选待核','R13纸面顶配但星钻型号未对上'),cellHtml('bad','偏薄淘汰','8.7mm偏薄+模数贴线+超2年'),
+        cellHtml('bad','严禁铺地','同意择报告干滑0.52且贵45%'),cellHtml('top','★ 墙首选/地备选','R7金貂绒全满级；R8禁用铺地'),cellHtml('top','★ 地面首选','R15原厂抽样+干滑0.67够4A'),
+        cellHtml('ok','性价比低','R11模数35.1贴线且缺防滑'),cellHtml('bad','淘汰','规格未定+零报告')
+      ]}
+    ]},
+    balcony:{
+      label:'阳台 · 露台（90㎡）',
+      rec:[{
+        title:'阳台 · 露台（600×1200 · 约 90㎡）',pref:false,tag:'good',tagTxt:'稳妥 / 性价比',
+        pick:'萨米特 R15（62.5 元/㎡）或 卡米亚 R9 古森伦（11-30 谈至 36 元/片 = 50.00 元/㎡）',
+        why:'R15 原厂抽样最稳（52MPa、干滑 0.67、2100 转）；R9 谈至 36 元/片（90㎡ = ¥4,500，10% 免费赠损暂不折价）性价比更高（吸水 0.09%、模数 40、干滑 0.68，但缺耐磨）。均需现场淋水试脚补齐湿态防滑验证。',
+        alt:'意择 R6 Q50427（38.2 元/㎡ 最便宜，模数 45.8 够 5A，但缺防滑与耐磨数据）。',
+        avoid:'奥祥莱姆石（干滑仅 0.52–0.53、无湿态与耐磨）；蒙娜丽莎 R3（厚 8.7mm、模数 35.6 低于 38）；马可波罗 R11（模数 35.1 贴底线）。'
+      }],
+      rows:[
+      {k:'折合单价',req:'各家均价 53.9 元/㎡',c:[
+        cellHtml('top','38.2 元/㎡','27.5元/片 · Q50427'),cellHtml('good','52.8 元/㎡','38元/片 · 星钻灰'),cellHtml('top','43.1 元/㎡','31元/片 · 推测R3'),
+        cellHtml('mid','55.3 元/㎡','39.8元/片 · 莱姆石'),cellHtml('good','50.00 元/㎡<span class="old-p">原51.4</span>','36元/片(11-30谈价 · 古森伦R9，赠损未折价)'),cellHtml('mid','62.5 元/㎡','45元/片 · R15同款'),
+        cellHtml('mid','62.5 元/㎡','45元/片 · R11'),cellHtml('mid','66.7 元/㎡','48元/片 · 浅灰纹理')
+      ]},
+      {k:'吸水率',req:'≤0.5% · <b>最好 0.0x%</b>',c:[
+        cellHtml('good','0.14%','R6'),cellHtml('top','0.03%','R13(待对型号)'),cellHtml('ok','0.40%','R3 偏高'),
+        cellHtml('top','0.08%','WGJ20260195'),cellHtml('top','0.09%','R9 双零瓷质'),cellHtml('top','0.07%','R15 抽样'),
+        cellHtml('top','0.07%','R11'),cellHtml('na','无报告','')
+      ]},
+      {k:'断裂模数',req:'≥40（<b>最好 45</b>）',c:[
+        cellHtml('top','45.8 MPa','R6 够 5A'),cellHtml('top','53.0 MPa','R13 够 5A'),cellHtml('ok','35.6 MPa','低于40门槛'),
+        cellHtml('good','40.1 MPa','WGJ20260195'),cellHtml('good','40.0 MPa','R9 达标'),cellHtml('top','52.0 MPa','R15 够 5A'),
+        cellHtml('ok','35.1 MPa','低于40门槛'),cellHtml('na','无报告','')
+      ]},
+      {k:'湿态 / 干法防滑',req:'湿态≥P3 或 R11',c:[
+        cellHtml('na','均未测','R6 缺防滑'),cellHtml('mid','干0.73 湿未测','缺湿态'),cellHtml('top','湿0.57 / R11','但厚8.7mm'),
+        cellHtml('bad','干0.52-0.53 湿未测','防滑极弱淘汰'),cellHtml('mid','干0.68 湿未测','缺湿态'),cellHtml('mid','干0.67 湿未测','缺湿态'),
+        cellHtml('na','均未测','R11 未测'),cellHtml('na','无报告','')
+      ]},
+      {k:'耐磨等级',req:'≥1500转 · <b>最好 2100转</b>',c:[
+        cellHtml('na','未测','R6'),cellHtml('top','4级(6000转)','R13'),cellHtml('good','4级(2100转)','R3'),
+        cellHtml('na','未测','WGJ20260195'),cellHtml('na','未测','R9'),cellHtml('good','4级(2100转)','R15'),
+        cellHtml('good','4级(2100转)','R11'),cellHtml('na','无报告','')
+      ]},
+      {k:'本空间推荐判定',req:'综合指标 + 价格 + 风险',c:[
+        cellHtml('good','低价次选','R6最便宜5A模数，缺防滑耐磨'),cellHtml('good','备选待核','R13参数顶配，先核星钻型号'),cellHtml('bad','偏薄淘汰','8.7mm偏薄且模数35.6<38'),
+        cellHtml('bad','防滑淘汰','干滑0.52-0.53严禁露台使用'),cellHtml('top','★ 性价比首选','R9古森伦均衡，补湿态试脚'),cellHtml('top','★ 稳妥首选','R15原厂抽样，补湿态试脚'),
+        cellHtml('bad','模数偏弱','R11模数35.1<38且缺防滑'),cellHtml('bad','淘汰','无报告且样砖存疑')
+      ]}
+    ]},
+    kitchen:{
+      label:'厨房墙（28㎡）',
+      rec:[{
+        title:'厨房墙（600×1200 · 约 28㎡）',pref:true,tag:'top',tagTxt:'性价比首选',
+        pick:'意择 R4 协进臻白超平亮面（32.5 元/片 = 45.14 元/㎡，28㎡ = ¥1,264）',
+        why:'最新补齐报价 32.5 元/片（有报告款最低），光泽 95 亮面极好擦油烟、平整度 0.22mm 全场最平、耐污 5 级满级、耐家庭化学 GA、肇庆协进原厂、耐磨 4 级；唯一短板为耐酸碱实测 GLB/GHB（未到 GLA）。',
+        alt:'卡米亚浴室同款 R7（43 元/片 = 59.72 元/㎡，附录 G + GLA/GHA，若不介意仿古面且整单打包省运费）或 萨米特 R15（62.5 元/㎡，明确 GLA/GHA）。',
+        avoid:'卡米亚新报厨房仿古砖 43 元/片（CY26A10222 虽宏威抽样+耐污 5 级+GA/GLA/GHA，但实核为附录 H 炻瓷砖，吸水 2.8% 远超 0.5% 红线、模数 35 且未测光泽，同价远不如 R7）；奥祥珍珠釉（53 元/片最贵，已供报告 FC612805 但模数 35.9<40、平整 1.0>0.8、缺 GLA 与放射性且封面 2024 正文 2026 疑改期，另有 40×80 尺寸冲突）；蒙娜丽莎 R3（厚 8.7mm 偏薄+超 2 年+疑哑光）；霞山 R13（仅 GLB）。'
+      }],
+      rows:[
+      {k:'折合单价',req:'各家均价 57.9 元/㎡',c:[
+        cellHtml('top','45.14 元/㎡','32.5元/片 · ¥1,264(有报最低)'),cellHtml('good','50.0 元/㎡','36元/片 · 白色柔亮'),cellHtml('top','43.1 元/㎡','31元/片 · 推测R3'),
+        cellHtml('bad','73.6 元/㎡','53元/片 · 全场最贵'),cellHtml('mid','59.72 元/㎡<span class="old-p">原41.7</span>','43元/片(11-30谈价 · ¥1,672)'),cellHtml('mid','62.5 元/㎡','45元/片 · R15'),
+        cellHtml('mid','62.5 元/㎡','45元/片 · R11'),cellHtml('mid','66.7 元/㎡','48元/片 · 浅白柔光')
+      ]},
+      {k:'耐酸碱',req:'必须 GLA（最好+GHA）',c:[
+        cellHtml('mid','GA · GLB / GHB','耐家庭化学GA，酸碱未到GLA'),cellHtml('mid','GLB / GHB','R13 未到 GLA'),cellHtml('na','未见','R3'),
+        cellHtml('na','未测(缺GLA)','FC612805报告未测耐酸碱'),cellHtml('top','GA · GLA / GHA','CY26A10222抽样满级(但附录H)'),cellHtml('top','GLA / GHA','R15 明确达标'),
+        cellHtml('na','缺页','R11'),cellHtml('na','无报告','')
+      ]},
+      {k:'表面光泽与平整',req:'亮光/柔光好擦 · ≤0.8mm · 模≥40',c:[
+        cellHtml('top','亮面95 · 0.22mm','R4 极平好擦 · 耐污5级(模38<40)'),cellHtml('good','白色柔亮 · 0.4mm','需核型号'),cellHtml('bad','疑同R3哑光 · 8.7mm','难擦油烟+偏薄+模35.6<40'),
+        cellHtml('bad','平整1.0mm超标 · 模35.9','FC612805不达标且封面2024正文2026疑改期；实拍40×80冲突'),cellHtml('bad','仿古砖(附录H) · 0.28mm','吸水2.8%超0.5%红线，模数35，未测光泽'),cellHtml('good','釉面砖 · 0.4mm','需确认亮/柔光(忌哑光)'),
+        cellHtml('na','未写光面 · 0.3mm','R11 模35.1<40'),cellHtml('na','浅白柔光','无报告')
+      ]},
+      {k:'本空间推荐判定',req:'综合指标 + 价格 + 风险',c:[
+        cellHtml('top','★ 性价比首选','32.5元/片+亮面95+耐污5级(模38/GLB)'),cellHtml('mid','谨慎备选','R13仅GLB未到GLA，需核型号'),cellHtml('bad','不推荐','8.7mm偏薄+超2年+疑哑光难擦'),
+        cellHtml('bad','直接淘汰','最贵+模35.9/平1.0不达标+疑改期+40×80冲突'),cellHtml('bad','附录H不推荐','43元买附录H(吸水2.8%)不划算，同价不如R7或选R4'),cellHtml('good','次选稳妥','R15明确GLA/GHA，核光泽度'),
+        cellHtml('ok','资料残缺','R11缺耐酸碱与光面数据'),cellHtml('bad','淘汰','无报告且价高')
+      ]}
+    ]},
+    stairs:{
+      label:'楼梯踏步（70级）+ 平台（12㎡）',
+      rec:[{
+        title:'楼梯踏步 + 平台（踏步 70 级 + 平台 12㎡）',pref:false,tag:'bad',tagTxt:'3份报告全附录H · 卡米亚新价无报告',
+        pick:'暂无达标推荐 · 催卡米亚/奥祥 12mm 款（46 / 46.8 元/级）与蒙娜丽莎店（36.5 元/级）提供附录 G 报告，或用合格附录 G 大砖切加工',
+        why:'卡米亚 11-30 谈下新价：10mm 38 元/级、12mm 46 元/级（含加工，默认 30×120cm），比原 78 元腰斩且略低于奥祥（38.5/46.8 元），但两款新厚度均无对应质检报告、仍缺平台报价，且须确认定制梯级是否同享 10% 免费赠损！已收到的 3 份报告（意择图兴 / 奥祥 10mm / 卡米亚原 15mm 舒意）全为附录 H 炻瓷砖，8 家尚无一款附录 G 达标踏步。',
+        alt:'1) 追问卡米亚 10mm(38元)/12mm(46元) 与奥祥 12mm(46.8元) 是否为附录 G 瓷质砖并要完整报告+补平台价；2) 催蒙娜丽莎店（36.5 元/级 + 平台 55.6 元/㎡）出附录 G 报告；3) 直接用合格附录 G 瓷质大砖切加工踏步。',
+        avoid:'意择图兴（附录 H、模数 30.6 易崩裂）；奥祥 10mm（附录 H 且报告矛盾未验真前勿锁单）；卡米亚原 15mm 舒意（附录 H、2023-02 超期近 4 年）；罗曼缔克（116 元/级最贵零报告）。'
+      }],
+      rows:[
+      {k:'踏步单价（70级）',req:'均价 58.1 元/级（差 3.33×）',c:[
+        cellHtml('bad','34.8 元/级','¥2,436 · 附录H炻瓷砖淘汰'),cellHtml('na','未报价','按均价补 ¥4,904'),cellHtml('top','36.5 元/级','¥2,555 · 另列立面744'),
+        cellHtml('bad','38.5 元/级','¥2,695(10mm附录H) · 12mm报46.8元/级'),cellHtml('top','38.0 元/级<span class="old-p">原78.0</span>','¥2,660(10mm含加工) · 12mm报46元(无报告)'),cellHtml('na','未报价','按均价补 ¥4,904'),
+        cellHtml('mid','85.0 元/级','¥5,950 · 300×1200'),cellHtml('bad','116.0 元/级','¥8,120 · 含加工最贵')
+      ]},
+      {k:'平台单价（12㎡）',req:'均价 67.1 元/㎡（差 2.62×）',c:[
+        cellHtml('top','45.1 元/㎡','32.5元/片 · ¥542'),cellHtml('na','未报价','按均价补 ¥844'),cellHtml('good','55.6 元/㎡','40元/片 · ¥667'),
+        cellHtml('good','54.17 元/㎡','39元/片 · ¥650(12mm配套38元)'),cellHtml('na','未报价','按均价补 ¥844'),cellHtml('na','未报价','按均价补 ¥844'),
+        cellHtml('good','62.5 元/㎡','45元/片 · ¥750'),cellHtml('bad','118.1 元/㎡','85元/片 · ¥1,417最贵')
+      ]},
+      {k:'质检报告与防滑',req:'附录G · 模数≥40 · 干滑≥0.70 · 耐磨4级',c:[
+        cellHtml('bad','附录H · 模30.6 · 吸水1.8%','缺防滑/耐磨/平整；单位栏疑改字'),cellHtml('na','未报价',''),cellHtml('na','无报告','需核加工/防滑槽/立面'),
+        cellHtml('bad','附录H · 吸水1.0% · 干0.64','模47(5A)/平0.3/耐污5级/GA；缺耐磨、干滑<0.70、单值1.2%存疑'),cellHtml('bad','新价无报告 / 原15mm附录H','10/12mm未给报告；原TC2300006为15mm附录H(吸水0.6%·2023超期)'),cellHtml('na','未报价',''),
+        cellHtml('ok','平台 R11 缺页','踏步无报告'),cellHtml('na','无报告','')
+      ]},
+      {k:'本空间推荐判定',req:'综合指标 + 价格 + 风险',c:[
+        cellHtml('bad','指标淘汰','图兴附录H炻瓷砖，要求换附录G'),cellHtml('na','未报价','—'),cellHtml('good','价格待核','36.5元/级，先催附录G报告与立面口径'),
+        cellHtml('bad','附录H淘汰','强于意择但仍非附录G；催12mm报告并验真'),cellHtml('mid','低价待补报','38/46元含加工价好，须补对应附录G报告+平台价'),cellHtml('na','未报价','—'),
+        cellHtml('mid','偏贵备选','85元/级，仅平台有R11缺页'),cellHtml('bad','直接淘汰','116元/级全场最贵且零报告')
+      ]}
+    ]}
+  };
+
+  var RPTS=[
+    {id:'新1',shop:'奥祥瓷砖',use:'木纹地砖(同卡米亚)',prod:'奥祥木纹砖（25202401946，贸易商送样，厂未写）',spec:'200×1200×9.9',dt:'2024-05-31 / 委托送样',app:'G',wa:'0.07',str:'2030',mor:'40.7',fl:'0.4',slip:'未测',wear:'4级(2100)',rad:'未测',lv:'top',isNew:true,res:'耐污5级；与卡米亚/马可波罗R10同源，奥祥13.5元最低；超2年缺防滑/放射性/厂名'},
+    {id:'新2',shop:'奥祥 / 意择',use:'浴室莱姆石(意择现场)',prod:'素色质感砖/莱姆石（WGJ20260195，广东金航陶瓷）',spec:'600×1200×9.6',dt:'2026-09-14 / 委托检验',app:'G',wa:'0.08 / 0.09',str:'2071',mor:'40.1',fl:'未测',slip:'干0.52-0.53',wear:'未测',rad:'0.6/1.0 (A)',lv:'bad',isNew:true,res:'意择(27.5元)与奥祥(39.8元)完全同份报告；干滑仅0.52-0.53严禁铺地，缺平整/耐磨/耐污/耐酸碱'},
+    {id:'新4',shop:'意择',use:'楼梯踏步(34.8元/级)',prod:'图兴梯级砖（WGJ20250079，佛山图兴陶瓷）',spec:'1200×470×9.5',dt:'2026-04-25 / 委托送样',app:'H',wa:'1.8 / 2.2',str:'1502',mor:'30.6',fl:'未测',slip:'未测',wear:'未测',rad:'0.6/1.0 (A)',lv:'bad',isNew:true,res:'严禁选用！附录H炻瓷砖(吸水1.8%/模数30.6不达标)，缺防滑与耐磨；耐污4级/GA；编号2025与日期2026不符且单位栏疑改字'},
+    {id:'新5',shop:'奥祥瓷砖',use:'楼梯踏步(10mm·38.5元)',prod:'通体大理石/10mm梯级（G26-WT0677A，奥祥瓷砖）',spec:'470×1200×10.0',dt:'2026-04-18 / 委托检验',app:'H',wa:'1.0 / 0.8~1.2',str:'2445',mor:'47.0',fl:'0.3',slip:'干0.64~0.65',wear:'未测',rad:'0.7/1.1 (A)',lv:'bad',isNew:true,res:'附录H炻瓷砖(吸水1.0%超0.5%红线)；模数47(5A)/平整0.3/耐污5级/GA虽强，但干滑未到0.70、缺耐磨、品名写通体大理石且单值1.2%>标准栏1.1%存疑，须官网验真并换附录G'},
+    {id:'新6',shop:'卡米亚',use:'楼梯踏步(原15mm·78元)',prod:'楼梯踏步-木纹砖（TC2300006，晋江舒意陶瓷）',spec:'300×1200×15.0',dt:'2023-02-09 / 委托检验',app:'H',wa:'0.6 / 1.0',str:'7536',mor:'38.0',fl:'未测',slip:'未测',wear:'未测',rad:'0.5/0.9 (A)',lv:'bad',isNew:true,res:'附录H炻瓷砖且严重超期(2023-02近4年)！11-30已改报10mm 38元/12mm 46元但暂未给新报告，须追问对应附录G报告'},
+    {id:'新7',shop:'卡米亚',use:'厨房墙(43元/片)',prod:'卡米亚仿古砖（CY26A10222，广东宏威清远）',spec:'1200×600×9.0',dt:'2026-04-10 / 仓库随机抽样',app:'H',wa:'2.8 / 2.4~3.0',str:'1687',mor:'35.0',fl:'0.28',slip:'干0.61',wear:'4级(2100)',rad:'0.9/1.0 (A)',lv:'bad',isNew:true,res:'宏威原厂抽样(3256箱抽22块)+耐污5级+GA/GLA/GHA满级，但属附录H炻瓷砖(吸水2.8%远超0.5%红线、模数35/单值33未到40)且仿古面未测光泽，43元/片不如同价R7或意择R4'},
+    {id:'新8',shop:'奥祥瓷砖',use:'厨房墙(53元/片)',prod:'珍珠釉 FC612805（K8095 · 报告号QZ240306-005）',spec:'600×1200（实拍40×80冲突）',dt:'封面2024 / 正文2026(疑改期)',app:'G',wa:'见原件',str:'见原件',mor:'35.9',fl:'1.0',slip:'未测',wear:'见原件',rad:'未测',lv:'bad',isNew:true,res:'已补录！但模数35.9<40、平整度1.0>0.8mm、缺耐酸碱GLA与放射性，且封面2024与正文2026疑改期；53元/片全场最贵且与实拍40×80冲突，直接淘汰'},
+    {id:'R7',shop:'卡米亚',use:'浴室(11-30谈至43元)',prod:'卡米亚金貂绒仿古砖（CY26A10226，广东宏威清远）',spec:'600×1200×10.0',dt:'2026-04-10 / 仓库随机抽样',app:'G',wa:'0.04 / 0.05',str:'3173',mor:'57.0',fl:'0.28',slip:'干0.64',wear:'4级(2100)',rad:'0.8/1.2 (A)',lv:'top',isNew:true,res:'实核补齐耐污5级 + GA/GLA/GHA 全满级；3354箱抽22块，浴室墙首选，干滑差0.01到4A'},
+    {id:'R1',shop:'蒙娜丽莎店',use:'木纹地砖',prod:'菲杋 FEIFAN（委托：佛山菲杋，厂空白）',spec:'200×1200×10',dt:'2026-07-02 / 委托送样',app:'G',wa:'0.04 / 0.05',str:'3108',mor:'62.0',fl:'0.4',slip:'干0.63',wear:'未测',rad:'0.4/0.7 (A)',lv:'top',res:'达标；强度模数全场第一，缺耐磨、贴牌'},
+    {id:'R2',shop:'蒙娜丽莎店',use:'木纹地砖',prod:'森素雅（佛山美诗雅建材）',spec:'200×1200×10',dt:'2024-04-19 / 委托送样',app:'G',wa:'0.04 / 0.05',str:'2704',mor:'50.0',fl:'0.4',slip:'干0.67',wear:'未测',rad:'未测',lv:'good',res:'基本达标；报告超2年，缺放射性与耐磨'},
+    {id:'R3',shop:'蒙娜丽莎店',use:'浴/露/厨(推测)',prod:'凰泰小岩板中板（佛山凰泰陶瓷）',spec:'600×1200×8.7',dt:'2024-04-01 / 委托送样',app:'G',wa:'0.40 / 0.45',str:'2178',mor:'35.6',fl:'0.5',slip:'干0.74/湿0.57/R11',wear:'4级(2100)',rad:'0.5/0.8 (A)',lv:'bad',res:'唯一有湿法+R11，但厚8.7mm<9mm、模数贴下限、超2年'},
+    {id:'R4',shop:'意择',use:'厨房墙(32.5元/片)',prod:'臻白超平亮面（WT25A10399，广东协进陶瓷肇庆）',spec:'600×1200×9.0',dt:'2025-10-31 / 委托送样',app:'G',wa:'0.29 / 0.42',str:'1425',mor:'38.0',fl:'0.22',slip:'干0.60',wear:'4级(2100)',rad:'0.4/0.7 (A)',lv:'good',isNew:true,res:'厨房墙性价比首选(45.14元/㎡)；实核补齐耐污5级 + GA/GLB/GHB(酸碱未到GLA)，光泽95极平好擦'},
+    {id:'R5',shop:'意择',use:'木纹(已作废)',prod:'辉鹏仿古木纹（云浮辉鹏陶瓷）',spec:'200×1200×9.5',dt:'2026-05-14 / 委托送样',app:'J',wa:'4.93 / 4.99',str:'1664.6',mor:'29.9',fl:'未测',slip:'干0.76',wear:'未测',rad:'0.5/0.8 (A)',lv:'bad',res:'不达标（已于2026-11-27换款R17作废）',voided:true},
+    {id:'R6',shop:'意择',use:'阳台露台(现场)',prod:'Q50427 现代仿古砖（广东鸿正陶瓷）',spec:'600×1200×9.8',dt:'2026-09-16 / 委托送样',app:'G',wa:'0.14 / 0.18',str:'2264',mor:'45.8',fl:'0.6',slip:'未测',wear:'未测',rad:'0.4/0.7 (A)',lv:'good',isNew:true,res:'现场核定款；瓷质强度好(5A模数)；露台缺防滑P级/R11及耐磨'},
+    {id:'R8',shop:'卡米亚',use:'浴室(推测37元)',prod:'四季熊金丝绒（委托：佛山凰泰陶瓷）',spec:'600×1200×10.0',dt:'2026-10-27 / 委托送样',app:'G',wa:'0.50 / 0.57',str:'1929',mor:'36.0',fl:'0.3',slip:'干0.69',wear:'2级(600)',rad:'0.2/0.7 (A)',lv:'bad',res:'仅适合上墙；吸水0.50卡线、耐磨仅2级不能铺地'},
+    {id:'R9',shop:'卡米亚',use:'阳台露台',prod:'古森伦 WT2584 仿古砖（佛山古森伦）',spec:'600×1200×9.5',dt:'2025-06-12 / 委托送样',app:'G',wa:'0.09 / 0.10',str:'1847',mor:'40.0',fl:'0.7',slip:'干0.68',wear:'未测',rad:'0.3/0.6 (A)',lv:'good',res:'露台性价比首选；缺湿态防滑与耐磨，直角度偏差略大'},
+    {id:'R10',shop:'马可波罗',use:'木纹地砖',prod:'木纹砖（型号/厂未给，仅4-5页）',spec:'200×1200 / 缺',dt:'缺页 / 缺页',app:'G',wa:'0.07 / 0.08',str:'2030',mor:'40.7',fl:'0.4',slip:'未测',wear:'4级(2100)',rad:'缺页',lv:'mid',res:'数据与奥祥25202401946完全一致但卖18元/片；缺1-3页与防滑'},
+    {id:'R11',shop:'马可波罗',use:'浴/露/厨/平台',prod:'600×1200（型号/厂未给，仅4-5页）',spec:'600×1200 / 缺',dt:'缺页 / 缺页',app:'G',wa:'0.07 / 0.08',str:'1744',mor:'35.1',fl:'0.3',slip:'未测',wear:'4级(2100)',rad:'缺页',lv:'ok',res:'模数35.1(单值33)贴底线；缺防滑与1-3页'},
+    {id:'R12',shop:'霞山瓷砖店',use:'木纹地砖',prod:'WOOD 直边木纹（佛山树林陶瓷，贸易商）',spec:'200×1200×10',dt:'2026-06-27 / 委托送样',app:'J',wa:'3.90 / 3.90',str:'1600',mor:'35.1',fl:'0.5',slip:'未测',wear:'2级(600)',rad:'未测',lv:'bad',res:'不达标；细炻砖吸水3.9%+耐磨2级，封面疑似篡改'},
+    {id:'R13',shop:'霞山瓷砖店',use:'浴/露/厨(待核)',prod:'卡迪拉克 KDLK 612 三片包（厂空白）',spec:'600×1200×9.8',dt:'2026-10-20 / 委托送样',app:'G',wa:'0.03 / 0.05',str:'3061',mor:'53.0',fl:'0.4',slip:'干0.73',wear:'4级(6000)',rad:'0.6/1.1 (A)',lv:'top',res:'纸面顶配；但厂空白、与星钻型号未对上、耐酸碱GLB'},
+    {id:'R14',shop:'霞山瓷砖店',use:'浴/露/厨(待核)',prod:'卡迪拉克 KDLK 612 二片包（厂空白）',spec:'600×1200×10.5',dt:'2026-10-20 / 委托送样',app:'G',wa:'0.49 / 0.53',str:'2288',mor:'40.0',fl:'0.4',slip:'干0.73',wear:'4级(6000)',rad:'0.7/1.0 (A)',lv:'ok',res:'吸水0.49卡上限，实测偏薄，不如R13三片包'},
+    {id:'R15',shop:'萨米特',use:'浴+露+厨(同款)',prod:'萨米特瓷质釉面砖优等品（新明珠肇庆高要）',spec:'1200×600×9.0',dt:'2026-03-05 / 仓库抽样',app:'G',wa:'0.07 / 0.08',str:'2464',mor:'52.0',fl:'0.4',slip:'干0.67',wear:'4级(2100)',rad:'0.6/1.0 (A)',lv:'top',res:'仓库抽样+原厂最均衡，明确GLA/GHA；厚9mm下沿、缺湿态'},
+    {id:'R16',shop:'萨米特',use:'木纹地砖',prod:'木纹砖（仅发第3页，型号/厂/厚未给）',spec:'缺 / 缺',dt:'2025 / 委托送样',app:'G(推断)',wa:'0.24 / 0.27',str:'1990',mor:'39.0',fl:'0.3',slip:'干0.62',wear:'缺页',rad:'缺页',lv:'ok',res:'报告不全（4页仅1页）；模数39差1到4A，缺厚/耐磨'},
+    {id:'R17',shop:'意择',use:'木纹地砖(现场14.8元)',prod:'木兰磁（25202501111，委托：墨兰智能家居，厂未写）',spec:'1200×200×9.6',dt:'2025-04-21 / 委托送样',app:'G',wa:'0.09 / 0.10',str:'2078',mor:'42.4',fl:'0.5',slip:'未测',wear:'未测',rad:'0.2/0.6 (A)',lv:'good',isNew:true,res:'现场核定14.8元/片(61.67元/㎡)；吸水/模数(4A)/平整(5A)/抗热震好；缺耐磨、防滑、生产厂、3C'},
+    {id:'新3',shop:'卡米亚',use:'木纹地砖',prod:'奥祥木纹砖（同25202401946，11-30谈至13.8元/片）',spec:'200×1200×9.9',dt:'2024-05-31 / 委托送样',app:'G',wa:'0.07',str:'2030',mor:'40.7',fl:'0.4',slip:'未测',wear:'4级(2100)',rad:'未测',lv:'top',isNew:true,res:'与奥祥直购完全同份报告，谈价后仅每片贵0.3元（280㎡差¥350；已确认10%免费赠损暂不折价），整单打包可省跨店运费'}
+  ];
+
+  var PRICES=[
+    {k:'补齐后同口径总价（元）',max:44000,unit:'元',v:[28383,31815,33177,31106,31151,36248,40700,42070],oldV:[29809,0,0,33509,33987,0,0,0],note:['0缺项(楼梯附录H)','缺楼梯','0缺项','0缺项(10mm附录H/12mm¥31,670)','11-30谈价缺平台(10%赠损未折价)','缺楼梯','0缺项','0缺项']},
+    {k:'干区木纹地砖（元/㎡ · 280㎡）',max:80,unit:'元/㎡',v:[61.67,54.17,75.00,56.25,57.50,62.50,75.00,66.67],oldV:[65.83,0,0,0,61.67,0,0,0],note:['R17现场14.8元','R12附录J淘汰','R1 62MPa最强','奥祥13.5元最低(赠损待问)','同奥祥13.8元(仅差¥350·赠损未折价)','R16仅1页','R10疑同奥祥','无报告']},
+    {k:'浴室墙地（元/㎡ · 90㎡）',max:72,unit:'元/㎡',v:[38.19,52.78,43.06,55.28,59.72,62.50,62.50,66.67],oldV:[0,0,0,0,62.50,0,0,0],note:['莱姆石干滑0.52','R13待对型号','R3厚8.7偏薄','同莱姆石贵45%','R7谈至43元(核对型号·赠损未折价)','R15抽样原厂','R11模数35.1','无报告']},
+    {k:'阳台露台（元/㎡ · 90㎡）',max:72,unit:'元/㎡',v:[38.19,52.78,43.06,55.28,50.00,62.50,62.50,66.67],oldV:[0,0,0,0,51.39,0,0,0],note:['R6缺防滑','R13待对型号','R3厚8.7偏薄','莱姆石干滑0.52','R9谈至36元(赠损未折价)','R15同款','R11模数35.1','无报告']},
+    {k:'厨房墙（元/㎡ · 28㎡）',max:78,unit:'元/㎡',v:[45.14,50.00,43.06,73.61,59.72,62.50,62.50,66.67],oldV:[0,0,0,0,41.67,0,0,0],note:['R4 32.5元(耐污5级/GLB)','星钻白(GLB)','疑同R3哑光/偏薄','53元最贵(FC612805模35.9/平1.0且疑改期)','43元仿古砖(附录H淘汰)','R15明确GLA(核光泽)','R11缺页','无报告']},
+    {k:'楼梯踏步（元/级 · 70级）',max:125,unit:'元/级',v:[34.80,0,36.50,38.50,38.00,0,85.00,116.00],oldV:[0,0,0,0,78.00,0,0,0],note:['图兴附录H淘汰','未报价','另列立面744','10mm附录H(12mm 46.8无报)','10mm 38元/12mm 46元(无报告)','未报价','未明加工口径','含加工最贵']}
+  ];
+
+  var ORDER=SHOPS.map(function(s,i){return {i:i,r:s.rank};}).sort(function(a,b){return a.r-b.r;}).map(function(x){return x.i;});
+  function reorder(arr){return ORDER.map(function(i){return arr[i];});}
+  SHOPS=reorder(SHOPS);
+  OV.forEach(function(r){r.c=reorder(r.c);});
+  Object.keys(SP).forEach(function(k){SP[k].rows.forEach(function(r){r.c=reorder(r.c);});});
+  PRICES.forEach(function(p){p.v=reorder(p.v);if(p.oldV)p.oldV=reorder(p.oldV);p.note=reorder(p.note);});
+
+  var view='space',spKey='wood',prIdx=0,rptFilter='all';
+
+  function recRowHtml(recs){
+    var cls=recs.length===1?'rec-grid single':'rec-grid';
+    var cards=recs.map(function(r){
+      return '<div class="rec-box'+(r.pref?' pref':'')+'">'
+        +'<div class="rec-top"><span class="rec-title">'+r.title+'</span>'+tagHtml(r.tag,r.tagTxt,true)+'</div>'
+        +'<div class="rec-pick">推荐首选：'+r.pick+'</div>'
+        +'<div class="rec-why"><b>推荐原因：</b>'+r.why+'</div>'
+        +'<div class="rec-alt"><b>次选 / 备选：</b>'+r.alt+'</div>'
+        +'<div class="rec-avoid"><b>避坑 / 淘汰：</b>'+r.avoid+'</div>'
+        +'</div>';
+    }).join('');
+    return '<tr class="rec-row"><th>最优选择推荐 &amp; 原因<div class="req">结合门槛、质检报告与报价综合结论</div></th><td colspan="'+SHOPS.length+'"><div class="'+cls+'">'+cards+'</div></td></tr>';
+  }
+
+  function renderMatrix(rows,recs){
+    var h='<div class="card"><div class="scroll"><table class="mx">'+theadHtml()+'<tbody>';
+    if(recs&&recs.length){h+=recRowHtml(recs);}
+    rows.forEach(function(r){
+      h+='<tr><th>'+r.k+'<div class="req">'+r.req+'</div></th>';
+      r.c.forEach(function(cell){h+='<td>'+cell+'</td>';});
+      h+='</tr>';
+    });
+    return h+'</tbody></table></div></div>';
+  }
+
+  function renderReports(){
+    var list=RPTS.filter(function(r){
+      if(rptFilter==='all')return true;
+      if(rptFilter==='new')return !!r.isNew;
+      if(rptFilter==='good')return r.lv==='top'||r.lv==='good';
+      if(rptFilter==='bad')return r.lv==='bad'||r.lv==='ok';
+      return r.shop===rptFilter;
+    });
+    var h='<div class="card"><div class="scroll"><table class="rpt"><thead><tr>'
+      +'<th style="width:46px">编号</th><th style="width:88px">店家</th><th style="width:105px">拟用部位</th>'
+      +'<th style="width:205px">产品 / 生产或委托单位</th><th style="width:105px">规格/厚(mm)</th>'
+      +'<th style="width:120px">日期 / 送样</th><th style="width:48px">附录</th><th style="width:70px">吸水(%)</th>'
+      +'<th style="width:60px">强度(N)</th><th style="width:58px">模数</th><th style="width:52px">平整</th>'
+      +'<th style="width:96px">防滑(干/湿)</th><th style="width:78px">耐磨</th><th style="width:76px">放射性</th>'
+      +'<th style="width:210px">水平与核心风险</th></tr></thead><tbody>';
+    list.forEach(function(r){
+      var cls=r.voided?' class="void"':(r.isNew?' class="hl-new"':'');
+      h+='<tr'+cls+'>'
+        +'<td><b>'+r.id+'</b></td><td>'+r.shop+'</td><td>'+r.use+'</td><td>'+r.prod+'</td>'
+        +'<td>'+r.spec+'</td><td>'+r.dt+'</td><td><b>'+r.app+'</b></td><td>'+r.wa+'</td>'
+        +'<td>'+r.str+'</td><td>'+r.mor+'</td><td>'+r.fl+'</td><td>'+r.slip+'</td>'
+        +'<td>'+r.wear+'</td><td>'+r.rad+'</td>'
+        +'<td>'+tagHtml(r.lv)+' <span style="margin-left:4px">'+r.res+'</span></td></tr>';
+    });
+    return h+'</tbody></table></div></div>';
+  }
+
+  function renderPrice(){
+    var item=PRICES[prIdx];
+    var h='<div class="card"><div class="price-box"><div class="sec-title" style="margin-top:0">'+item.k+'</div>';
+    SHOPS.forEach(function(s,i){
+      var val=item.v[i];
+      var pct=val>0?Math.min(100,Math.round(val/item.max*100)):0;
+      var col=val===0?'var(--lv-na)':(pct<=66?'var(--lv-top)':(pct<=84?'var(--lv-good)':'var(--lv-bad)'));
+      var txt=val===0?'未报价':(val>=1000?'¥'+Math.round(val).toLocaleString():val.toFixed(2)+' '+item.unit);
+      var ov=item.oldV&&item.oldV[i]?item.oldV[i]:0;
+      var oldTxt=ov?(ov>=1000?'原¥'+Math.round(ov).toLocaleString():'原'+ov.toFixed(2)):'';
+      h+='<div class="p-row"><div class="p-name"><span class="sh-rank">#'+s.rank+'</span><span>'+s.name+(s.isNew?' 🆕':'')+'</span></div>'
+        +'<div class="p-track">'+(val>0?'<div class="p-fill" style="width:'+pct+'%;background:'+col+'"></div>':'')+'</div>'
+        +'<div class="p-num"><b>'+txt+'</b>'+(oldTxt?'<span class="p-old">'+oldTxt+'</span>':'')+'</div>'
+        +'<div class="p-note">'+item.note[i]+'</div></div>';
+    });
+    h+='</div></div>';
+    h+='<div class="combo-grid">'
+      +'<div class="combo hl"><h3>方案 A · 卡米亚主力打包 + 意择厨墙（约 ¥30,461，牌面同口径·省跨店运费）</h3><ul>'
+      +'<li><b>干区木纹地砖（280㎡）</b>：卡米亚谈至 13.8 元/片（<b>¥16,100</b>，仅比奥祥 13.5 元贵 ¥350，打包省跨店运费；已确认 10% 免费赠损暂不折价），须催补 2 年内新版报告。</li>'
+      +'<li><b>浴室墙地（90㎡）+ 露台（90㎡）</b>：卡米亚 R7 金貂绒 43 元/片（<b>¥5,375</b>）+ R9 古森伦 36 元/片（<b>¥4,500</b>），下单写明型号与 CY26A10226。</li>'
+      +'<li><b>厨房墙（28㎡）</b>：改用<b>意择 R4 臻白亮面 32.5 元/片（¥1,264）</b>（卡米亚新报 43 元厨房仿古砖为附录 H 不推荐；若整单发卡米亚宁可同价 43 元用附录 G 的 R7）。</li>'
+      +'<li><b>楼梯（70级+平台）</b>：卡米亚 10mm 38 元/级（¥2,660）或 12mm 46 元/级须先补附录 G 报告、平台价及确认是否同享赠损；否则转蒙娜丽莎店（¥3,222 待核附录 G）。</li>'
+      +'</ul></div>'
+      +'<div class="combo"><h3>方案 B · 极致拆单 / 全原厂抽样稳妥（约 ¥30,111–¥32,500）</h3><ul>'
+      +'<li><b>干区木纹地砖（280㎡）</b>：奥祥直购 13.5 元/片（<b>¥15,750</b>，牌面省 ¥350，待核奥祥是否同享免费赠损及到湛江运费）；若补不出新版报告切蒙娜丽莎 R1（¥21,000）。</li>'
+      +'<li><b>浴室墙面</b>：卡米亚金貂绒 R7（43 元/片，你的首选，先淋水试脚）。</li>'
+      +'<li><b>浴室地面 + 露台</b>：若 R7 淋水脚感不够防滑，地面与露台切萨米特 R15（62.5 元/㎡，新明珠原厂抽样 + 干滑 0.67 够 4A）。</li>'
+      +'<li><b>损耗与条款盯防</b>：卡米亚已确认 10% 免费赠损（买 400 送 40，须写进单据），其余 7 家待明日逐家核实是否同享赠损；另须谈低卡米亚 80% 订金至 30%-50%、明确退货 8 折与整车到村运费。</li>'
+      +'</ul></div></div>';
+    return h;
+  }
+
+  function renderReq(){
+    var I={
+      water:'<path d="M12 3c3.6 4.3 6 7.6 6 10.6a6 6 0 0 1-12 0C6 10.6 8.4 7.3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/>',
+      mor:'<path d="M3 10q9 7 18 0"/><path d="M3 14q9 7 18 0"/><path d="M12 2v6"/><path d="M9.5 5.5 12 8l2.5-2.5"/>',
+      flat:'<rect x="2.5" y="8" width="19" height="7" rx="2"/><rect x="9" y="10" width="6" height="3" rx="1.5"/><path d="M2.5 19h19"/>',
+      str:'<path d="M8 3h8l1.5 7h-11z"/><path d="M12 10v3"/><path d="M10 11.5l2 2 2-2"/><rect x="3" y="15" width="18" height="5" rx="1"/>',
+      stain:'<path d="M8 4c2.2 2.7 3.8 4.8 3.8 6.6a3.8 3.8 0 0 1-7.6 0C4.2 8.8 5.8 6.7 8 4z"/><path d="M14 20l6.5-6.5"/><path d="M13.5 15.5l3-3"/><path d="M17 7l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
+      thick:'<path d="M3 9l9-4 9 4-9 4z"/><path d="M3 9v4l9 4 9-4V9"/><path d="M22.5 10v4"/>',
+      slip:'<path d="M3 15h14.5a3.5 3.5 0 0 0 3.5-3.5c0-.9-.8-1.5-1.7-1.7L13.5 9 11 5H5L3 8.5z"/><path d="M2 19h20"/><path d="M7 19l-1.5 2M12 19l-1.5 2M17 19l-1.5 2"/>',
+      pend:'<path d="M2 14h12.5a3 3 0 0 0 3-3c0-.8-.7-1.3-1.5-1.5L11 8.5 9 5H4L2 8z"/><path d="M2 18h20"/><path d="M19.5 3c1.4 1.7 2.3 3 2.3 4.1a2.3 2.3 0 0 1-4.6 0c0-1.1.9-2.4 2.3-4.1z"/><path d="M8 21h0M13 21h0M18 21h0"/>',
+      wear:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5V8h-4.5"/><circle cx="12" cy="12" r="2.6"/>',
+      acid:'<path d="M9 3h6"/><path d="M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3"/><path d="M7.3 15h9.4"/>',
+      gloss:'<path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+      back:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v6M15 3v6M15 15v6M9 3v0"/>',
+      other:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v5h1"/>',
+      atom:'<circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(120 12 12)"/>',
+      shield:'<path d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+      doc:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/>',
+      boxes:'<rect x="3" y="12" width="8" height="8" rx="1"/><rect x="13" y="12" width="8" height="8" rx="1"/><rect x="8" y="3" width="8" height="8" rx="1"/>',
+      sofa:'<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M2.5 12.5a2 2 0 0 1 4 0V14h11v-1.5a2 2 0 0 1 4 0V18h-19z"/><path d="M5 18v2M19 18v2"/>',
+      pot:'<path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M2 10h20"/><path d="M9 7c0-1.3 1.2-1.3 1.2-2.6M14 7c0-1.3 1.2-1.3 1.2-2.6"/>',
+      shower:'<path d="M5 21V8a4 4 0 0 1 8 0"/><path d="M10 10h6l-1-2h-4z"/><path d="M11 14v1M13 14v1M15 14v1M11.5 18v1M14.5 18v1"/>',
+      drain:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M10 12h4M12 10v4"/>',
+      sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+      stairs:'<path d="M3 20h5v-5h5v-5h5V5h3"/>'
+    };
+    function ic(k){return '<svg class="ic" viewBox="0 0 24 24">'+I[k]+'</svg>';}
+    var PC={water:['#e6f1fb','#2a78c2'],mor:['#fdeee4','#c2561e'],flat:['#f1edfb','#6b5ca5'],str:['#fdeee4','#c2561e'],stain:['#fdf3e2','#b7791f'],thick:['#eef0f3','#4b5563'],slip:['#e4f5f1','#0f8a72'],pend:['#e2f1fb','#1f6fb0'],wear:['#fdf3e2','#b7791f'],acid:['#e7f5ee','#16925c'],gloss:['#fbecf3','#b0477b'],back:['#eef0f3','#4b5563'],other:['#eef0f3','#4b5563']};
+    function icb(k){var c=PC[k]||['#eef0f3','#4b5563'];return '<span class="icb" style="background:'+c[0]+';color:'+c[1]+'">'+ic(k)+'</span>';}
+    var D={
+      '吸水率':['water','越低越密实，不渗水、不返碱'],'断裂模数':['mor','砖身抗弯能力，越高越不易断'],'平整度偏差':['flat','越小越平，大砖铺完不翘边'],
+      '破坏强度':['str','整块砖能压多重'],'耐污':['stain','污渍好不好擦掉'],'厚度':['thick','太薄易碎、易空鼓'],
+      '防滑（干法）':['slip','地面干燥时脚下抓地力'],'防滑（摆锤湿态）':['pend','地面有水时脚下抓地力'],'耐磨':['wear','釉面耐不耐踩、会不会磨花'],
+      '耐酸碱 · 耐化学':['acid','抗清洁剂、酱醋腐蚀'],'表面 · 光泽':['gloss','亮光好擦，哑光防滑'],'背纹 · 背涂':['back','墙砖贴得牢，不空鼓掉砖'],'其他':['other','']
+    };
+    var C={'差':'var(--r-bad)','低':'var(--r-bad)','不要':'var(--r-bad)','合格':'var(--r-ok)','中档':'var(--r-mid)','中高档':'var(--r-good)','高档':'var(--r-top)'};
+    var G={
+      water:{lv:['不要','合格','高档'],scale:'炻瓷砖 ≤3% 不要 · 瓷质砖 ≤0.5% 合格 · 双零 0.0x% 顶级'},
+      mor:{lv:['合格','中高档','高档'],scale:'35 合格 · 40 中高档 · 45 高档（MPa）'},
+      flat:{lv:['合格','中档','中高档','高档'],scale:'2.0 合格 · 1.2 中档 · 0.8 中高档 · 0.5 高档（mm）'},
+      str:{lv:['合格','高档'],scale:'1300N 合格 · 3000N 高档'},
+      stain:{lv:['合格','中档','高档'],scale:'3 级合格 · 4 级中档 · 5 级高档'},
+      slip:{lv:['合格','中档','中高档','高档'],scale:'0.50 合格 · 0.60 中档 · 0.65 中高档 · 0.70 高档<br>（新国标卫生间地砖 3A 0.60 / 4A 0.65 / 5A 0.70）'},
+      pend:{lv:['中档','中高档','高档'],scale:'P3（≥35）中档 · P4（≥45）中高档 · P5（＞54）高档<br>（行业规程：浴室、卫生间湿态要 ≥60）'},
+      wear:{lv:['低','中档','中高档','高档'],scale:'600 转低 · 1500 中档 · 2100 中高档 · 6000 高档<br>（新国标室内地砖 4A、5A 都是 2100 转）'},
+      acid:{lv:['差','中档','高档'],scale:'GLC 差 · GLB 中档 · GLA 高档'}
+    };
+    function rbar(key,req,best){
+      var h='<div class="r-bar">';
+      G[key].lv.forEach(function(l,i){
+        if(i<=req)h+='<i style="background:'+C[l]+'"></i>';
+        else if(best!=null&&i<=best)h+='<i class="b"></i>';
+        else h+='<i></i>';
+      });
+      return h+'</div>';
+    }
+    function rbadge(key,req){var l=G[key].lv[req];return '<span class="r-badge" style="background:'+C[l]+'">'+l+'</span>';}
+    function rval(v,key,req,best,bestTxt,note){
+      return '<div class="v">'+v+(key?rbadge(key,req):'')+'</div>'+(bestTxt?'<div class="r-best">最好 '+bestTxt+'</div>':'')+(key?rbar(key,req,best):'')+(note?'<div class="n">'+note+'</div>':'');
+    }
+    var common=[
+      ['吸水率','≤0.5%','water',1,2,'0.0x%'],
+      ['断裂模数','≥40','mor',1,2,'45'],
+      ['平整度偏差','≤0.8mm','flat',2,3,'0.5mm'],
+      ['破坏强度','≥1300N','str',0,1,'3000N'],
+      ['耐污','≥3 级','stain',0,null,null],
+      ['厚度','≥9mm',null]
+    ];
+    var commonHtml=common.map(function(c){
+      return '<div class="r-tile"><div class="k">'+icb(D[c[0]][0])+c[0]+'</div><div class="r-desc">'+D[c[0]][1]+'</div>'+rval(c[1],c[2],c[3],c[4],c[5])+'<div class="r-scale">'+(c[2]?G[c[2]].scale:'国标未分级')+'</div></div>';
+    }).join('');
+    var E=null;
+    var rows=[
+      ['防滑（干法）','slip',[
+        rval('≥0.6','slip',1,null,null,'厨房地面也铺这款'),E,E,
+        rval('≥0.65','slip',2,3,'0.70','淋浴区有 R11 更好'),E,
+        rval('踏步 ≥0.70','slip',3,null,null,'平台 ≥0.6；踏步要比平地高一级')]],
+      ['防滑（摆锤湿态）','pend',[E,E,E,
+        rval('≥P4','pend',1,2,'60','报告有测的请一并发我'),
+        rval('≥P3','pend',0,1,'P4','或标 R11 也可'),E]],
+      ['耐磨','wear',[
+        rval('2100 转 4 级','wear',2),E,E,
+        rval('2100 转 4 级','wear',2),
+        rval('≥1500 转','wear',1,2,'2100 转'),
+        rval('2100 转 4 级','wear',2,null,null,'楼梯踩得最多')]],
+      ['耐酸碱 · 耐化学','acid',[
+        rval('GLB 以上','acid',1,2,'GLA'),
+        rval('GLA','acid',2,null,null,'耐家庭化学 GA'),
+        rval('GLA','acid',2,null,null,'耐家庭化学 GA'),
+        rval('GLB 以上','acid',1,2,'GLA','耐家庭化学 GA'),
+        rval('GLB 以上','acid',1),
+        rval('GLB 以上','acid',1)]],
+      ['耐污','stain',[E,rval('≥3 级','stain',0,2,'5 级','油烟多，越高越好擦'),E,E,E,E]],
+      ['表面 · 光泽',null,[
+        '<div class="v">哑光或柔光</div><span class="r-avoid">✗ 不要亮光</span>',
+        '<div class="v">亮光或柔光</div><span class="r-avoid">✗ 不要半抛、哑光</span>',
+        '<div class="v">柔光或亮光</div><div class="n">釉面致密</div>',
+        '<div class="v">哑光防滑面</div><span class="r-avoid">✗ 不要亮光、深沟槽</span>',
+        '<div class="v">哑光防滑面</div><div class="n">耐晒不褪色</div>',
+        '<div class="v">颜色配木纹地砖</div>']],
+      ['背纹 · 背涂',null,[E,
+        '<div class="v">背纹深</div><div class="n">最好出厂背涂，防空鼓</div>',
+        '<div class="v">背纹深</div><div class="n">最好出厂背涂，防空鼓</div>',E,E,E]],
+      ['其他',null,[
+        '<div class="v">版面 ≥20 个</div><div class="n">纹理不重复，铺开不显假</div>',E,
+        '<div class="n" style="margin-top:0">墙地用同一款时，按右边“浴室地面”要求选</div>',E,E,
+        '<div class="v">踏步带防滑槽 / 防滑条</div><div class="n">做倒角，配立面踢脚板</div>']]
+    ];
+    var rowsHtml=rows.map(function(r){
+      var d=D[r[0]];
+      var h='<tr><th><div class="ph">'+icb(d[0])+r[0]+'</div>'+(d[1]?'<div class="r-desc">'+d[1]+'</div>':'')+(r[1]?'<div class="r-scale">'+G[r[1]].scale+'</div>':'')+'</th>';
+      r[2].forEach(function(c){h+=c?'<td>'+c+'</td>':'<td class="empty"></td>';});
+      return h+'</tr>';
+    }).join('');
+    return '<div class="req-panel">'
+      +'<div class="r-banner"><div class="r-banner-l"><b>选砖参数要求（整合自 02_选砖参数要求）</b><br>请按下表推荐款式，每款附完整检测报告 · 依据 GB/T 4100、GB/T 45817-2025（3A/4A/5A）、防滑规程 JGJ/T 331</div>'
+      +'<div class="r-legend"><div class="lvls">'
+      +'<span><i class="r-sw" style="background:var(--r-ok)"></i>合格</span>'
+      +'<span><i class="r-sw" style="background:var(--r-mid)"></i>中档</span>'
+      +'<span><i class="r-sw" style="background:var(--r-good)"></i>中高档</span>'
+      +'<span><i class="r-sw" style="background:var(--r-top)"></i>高档</span>'
+      +'</div><div style="color:#4b5563">色条填到＝我的要求　<span style="border:1.5px dashed var(--r-top);color:var(--r-top);padding:0 5px;border-radius:3px">虚框</span>＝最好能到</div></div></div>'
+      +'<div class="r-sec">一、所有砖都要满足</div>'
+      +'<div class="r-common">'+commonHtml+'</div>'
+      +'<div class="r-chips">'
+      +'<span class="r-chip"><span class="icb" style="background:#e7f5ee;color:#16925c">'+ic('atom')+'</span>放射性 A 类</span>'
+      +'<span class="r-chip"><span class="icb" style="background:#e8f0fb;color:#2a78c2">'+ic('shield')+'</span>有 3C 证书</span>'
+      +'<span class="r-chip"><span class="icb" style="background:#f3eefb;color:#6b5ca5">'+ic('doc')+'</span>检测报告完整、2 年内</span>'
+      +'<span class="r-chip"><span class="icb" style="background:#fdf3e2;color:#b7791f">'+ic('boxes')+'</span>同批号同色号一次发齐</span>'
+      +'</div>'
+      +'<div class="r-sec">二、各房间要求（空白＝该房间不要求）</div>'
+      +'<div class="card"><div class="scroll"><table class="req-tbl"><thead><tr>'
+      +'<th>参数 ＼ 房间</th>'
+      +'<th style="--rc:#b07d4a"><div class="rh"><span class="icb">'+ic('sofa')+'</span>干区地面</div><small>客厅 · 餐厅 · 卧室 · 走廊 · 厨房地面</small><span class="qty">木纹砖 200×1200 · 约 280㎡</span></th>'
+      +'<th style="--rc:#d06b3c"><div class="rh"><span class="icb">'+ic('pot')+'</span>厨房墙</div><small>油烟多，要好擦</small><span class="qty">600×1200 · 约 28㎡</span></th>'
+      +'<th style="--rc:#3b8fc4"><div class="rh"><span class="icb">'+ic('shower')+'</span>浴室墙</div><small>4 间卫生间</small><span class="qty">600×1200 · 墙地共约 90㎡</span></th>'
+      +'<th style="--rc:#1f6fb0"><div class="rh"><span class="icb">'+ic('drain')+'</span>浴室地面</div><small>4 间卫生间，含淋浴区</small><span class="qty">600×1200 · 含在 90㎡ 内</span></th>'
+      +'<th style="--rc:#d9a21b"><div class="rh"><span class="icb">'+ic('sun')+'</span>阳台 · 露台</div><small>日晒雨淋，晾衣阳台有洗衣机</small><span class="qty">600×1200 · 约 90㎡</span></th>'
+      +'<th style="--rc:#6b5ca5"><div class="rh"><span class="icb">'+ic('stairs')+'</span>楼梯</div><small>每天上下踩</small><span class="qty">踏步 70 级 + 平台 12㎡</span></th>'
+      +'</tr></thead><tbody>'+rowsHtml+'</tbody></table></div></div>'
+      +'<div style="font-size:12px;color:var(--muted);text-align:right;margin-top:-6px">面积为估算，最终以泥工复尺为准</div>'
+      +'</div>';
+  }
+
+  function render(){
+    var sub=document.getElementById('subbar'),body=document.getElementById('content');
+    if(view==='req'){
+      sub.style.display='none';
+      body.innerHTML=renderReq();
+    }else if(view==='overview'){
+      sub.style.display='none';
+      body.innerHTML=renderMatrix(OV);
+    }else if(view==='space'){
+      sub.style.display='flex';
+      sub.innerHTML=Object.keys(SP).map(function(k){
+        return '<button class="pill'+(k===spKey?' on':'')+'" data-sp="'+k+'">'+SP[k].label+'</button>';
+      }).join('');
+      body.innerHTML=renderMatrix(SP[spKey].rows,SP[spKey].rec);
+    }else if(view==='reports'){
+      sub.style.display='flex';
+      var opts=[['all','全部 25 份'],['new','11-30 实核/现场(12份)'],['good','高档/中高档'],['bad','不达标/卡线'],['奥祥瓷砖','奥祥瓷砖'],['卡米亚','卡米亚'],['意择','意择'],['萨米特','萨米特'],['蒙娜丽莎店','蒙娜丽莎店'],['霞山瓷砖店','霞山'],['马可波罗','马可波罗']];
+      sub.innerHTML=opts.map(function(o){
+        return '<button class="pill'+(o[0]===rptFilter?' on':'')+'" data-rf="'+o[0]+'">'+o[1]+'</button>';
+      }).join('');
+      body.innerHTML=renderReports();
+    }else{
+      sub.style.display='flex';
+      sub.innerHTML=PRICES.map(function(p,i){
+        return '<button class="pill'+(i===prIdx?' on':'')+'" data-pr="'+i+'">'+p.k.split('（')[0]+'</button>';
+      }).join('');
+      body.innerHTML=renderPrice();
+    }
+  }
+
+  document.getElementById('tabs').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-v]');if(!b)return;
+    view=b.getAttribute('data-v');
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    render();
+  });
+  document.getElementById('subbar').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-sp')){spKey=b.getAttribute('data-sp');render();}
+    else if(b.hasAttribute('data-rf')){rptFilter=b.getAttribute('data-rf');render();}
+    else if(b.hasAttribute('data-pr')){prIdx=Number(b.getAttribute('data-pr'));render();}
+  });
+  render();
+})();
+</script>
+
+
+</body></html>
