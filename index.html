@@ -103,15 +103,23 @@ h2.sec{font-size:15px;color:var(--muted);font-weight:700;margin:0 0 8px}
 .arrears h3{margin:0 0 3px;color:var(--stop);font-size:16.5px}
 .arrears .arhint{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.45}
 /* ---- 打钩待确认：勾选框放大 + 半勾黄圈（2026-12-08 加） ---- */
-.chk{width:19px;height:19px;margin:2px 0 0;flex:none;cursor:pointer;accent-color:var(--doing);transition:outline-color .15s ease}
-.chk.pend{outline:3px solid color-mix(in srgb,var(--warn) 40%,transparent);outline-offset:1px;border-radius:3px}
+.chk{-webkit-appearance:none;appearance:none;position:relative;width:19px;height:19px;margin:2px 0 0;flex:none;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--muted) 38%,transparent);border-radius:5px;background:var(--card);transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .1s ease}
+.chk:hover{border-color:var(--doing);box-shadow:0 0 0 3px color-mix(in srgb,var(--doing) 14%,transparent)}
+.chk:active{transform:scale(.92)}
+.chk:checked{background:var(--doing);border-color:var(--doing);animation:chkpop .2s cubic-bezier(.3,1.4,.5,1)}
+.chk:checked::after{content:"";position:absolute;left:5.8px;top:2.2px;width:4.6px;height:8.6px;border:solid var(--bg);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transform-origin:50% 50%}
+@keyframes chkpop{0%{transform:scale(.82)}100%{transform:scale(1)}}
+.chk:focus-visible{outline:2px solid var(--doing);outline-offset:2px}
+.chk:disabled{cursor:default}
+.chk:disabled:checked{background:var(--ok);border-color:var(--ok)}
+.chk.pend{box-shadow:0 0 0 2.5px color-mix(in srgb,var(--warn) 24%,transparent)}
 /* ---- 撤销气泡：浮在被点的勾选框右边，3 秒环形倒计时 ---- */
-.uchip{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:1px;padding:1px 9px 1px 2px;border-radius:20px;background:var(--ok-bg);border:1px solid color-mix(in srgb,var(--ok) 48%,transparent);color:var(--ok);font-size:12px;font-weight:700;cursor:pointer;line-height:1.45;white-space:nowrap;vertical-align:middle;transition:background .15s ease,border-color .15s ease,color .15s ease}
-.uchip:hover{background:var(--stop-bg);border-color:color-mix(in srgb,var(--stop) 55%,transparent);color:var(--stop)}
+.uchip{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:3px;padding:1px 9px 1px 2px;border-radius:20px;background:var(--card);border:1.5px solid var(--doing);color:var(--doing);font-size:12px;font-weight:700;cursor:pointer;line-height:1.45;white-space:nowrap;vertical-align:middle;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.uchip:hover{background:var(--stop-bg);border-color:var(--stop);color:var(--stop)}
 .uchip:focus-visible{outline:2px solid var(--doing);outline-offset:2px}
 .uchip svg{width:18px;height:18px;flex:none}
-.uchip .bgc{fill:none;stroke:color-mix(in srgb,var(--ok) 24%,transparent);stroke-width:2.6}
-.uchip .fgc{fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.uchip .bgc{fill:none;stroke:color-mix(in srgb,var(--doing) 22%,transparent);stroke-width:2.6}
+.uchip .fgc{fill:none;stroke:var(--doing);stroke-width:2.6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
 .uchip:hover .fgc{stroke:var(--stop)}
 .uchip .num{font-size:10px;font-weight:700;fill:currentColor}
 /* ---- 折叠标题（欠账区 / 已完成区共用） ---- */
