@@ -46,6 +46,13 @@ h3{font-size:15px;margin:14px 0 6px;font-weight:700;color:var(--muted)}
 .now .nw1{display:block}
 .now .nw2{display:block;margin-top:7px;padding-top:7px;border-top:1px dashed var(--hair);font-size:15px;color:var(--muted);line-height:1.45}
 .now .nw2 b{color:var(--ink);font-weight:700}
+.synctop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:9px 13px;border-radius:11px;font-size:13px;line-height:1.5}
+.synctop.warn{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)}
+.synctop.ok{background:var(--ok-bg);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);font-size:12.5px;color:var(--muted)}
+.synctop .cnt{font-weight:700;color:var(--warn)}
+.synctop.ok .cnt{font-weight:700;color:var(--ok)}
+.synctop a{color:var(--doing);font-weight:700;text-decoration:underline;white-space:nowrap}
+.synctop[hidden]{display:none}
 h2.sec{font-size:15px;color:var(--muted);font-weight:700;margin:0 0 8px}
 .hero .who{font-size:18px;font-weight:700;margin-bottom:2px}
 .hero li{list-style:none}
@@ -338,6 +345,7 @@ section[hidden]{display:none}
   <p class="sub" id="sub"></p>
 
   <p class="now" id="now"></p>
+  <div class="synctop" id="syncTop" hidden></div>
   <div class="debt" id="debt"></div>
   <h2 class="sec" id="flowTitle"></h2>
   <div class="bar" style="margin:0 0 10px;height:10px;flex:none"><i id="flowBar"></i></div>
@@ -1295,6 +1303,24 @@ async function ghSaveToken(tk){
 }
 
 function renderSyncBar(){
+  /* 顶部镜像：同步条原来藏在「最近 7 天」区块里，很容易找不到 —— 这里在首屏给一行明确状态 */
+  const tp = document.getElementById("syncTop");
+  if (tp) {
+    const n0 = pendingSync().length;
+    if (!ghToken) {
+      tp.hidden = false; tp.className = "synctop warn";
+      tp.innerHTML = `<span class="cnt">⚠ 打钩只存这台浏览器</span><span>换手机、换电脑打开都看不到${n0 ? `，已有 <b>${n0}</b> 条没上传` : ""}</span><a href="#syncbar">去连接线上同步 ↓</a>`;
+    } else if (ghState === "err") {
+      tp.hidden = false; tp.className = "synctop warn";
+      tp.innerHTML = `<span class="cnt">⚠ ${esc(ghMsg)}</span><a href="#syncbar">去重试 ↓</a>`;
+    } else if (ghBusy || ghDirty || ghState === "load" || ghState === "check") {
+      tp.hidden = false; tp.className = "synctop warn";
+      tp.innerHTML = `<span class="cnt">正在和线上核对…</span><span>打完钩会自动上传，不用管</span>`;
+    } else {
+      tp.hidden = false; tp.className = "synctop ok";
+      tp.innerHTML = `<span class="cnt">✓ 打钩已同步到线上</span><span>换手机、换电脑打开也看得到</span>`;
+    }
+  }
   const el = document.getElementById("syncbar");
   if (!el) return;
   const pend = pendingSync(), n = pend.length;
