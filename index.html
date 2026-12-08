@@ -96,6 +96,33 @@ h2.sec{font-size:15px;color:var(--muted);font-weight:700;margin:0 0 8px}
 .arrears{margin:0 0 18px;border:1px solid color-mix(in srgb,var(--stop) 42%,transparent);border-radius:14px;background:var(--stop-bg);padding:12px 14px}
 .arrears h3{margin:0 0 3px;color:var(--stop);font-size:16.5px}
 .arrears .arhint{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.45}
+/* ---- 打钩待确认：勾选框放大 + 半勾黄圈（2026-12-08 加） ---- */
+.chk{width:20px;height:20px;margin-top:1px;flex:none;cursor:pointer;accent-color:var(--doing)}
+.chk.pend{outline:3px solid color-mix(in srgb,var(--warn) 40%,transparent);outline-offset:1px;border-radius:3px}
+/* ---- 撤销气泡：浮在被点的勾选框右边，3 秒环形倒计时 ---- */
+#undoBubble{position:fixed;z-index:120;display:flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;box-shadow:0 5px 16px rgba(0,0,0,.26);cursor:pointer;border:none;font-family:inherit;line-height:1.2}
+#undoBubble[hidden]{display:none}
+#undoBubble svg{width:30px;height:30px;flex:none}
+#undoBubble .bgc{fill:none;stroke:color-mix(in srgb,var(--bg) 28%,transparent);stroke-width:3}
+#undoBubble .fgc{fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+/* ---- 折叠标题（欠账区 / 已完成区共用） ---- */
+.foldhead{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.foldhead .caret{display:inline-block;transition:transform .18s ease;font-size:12px;color:var(--muted);flex:none}
+.foldhead[aria-expanded="false"] .caret{transform:rotate(-90deg)}
+.foldhead .fcount{font-size:12.5px;font-weight:400;color:var(--muted)}
+/* ---- 已完成区 ---- */
+.donebox{margin:0 0 18px;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:14px;background:var(--ok-bg);padding:12px 14px}
+.donebox h3{margin:0;color:var(--ok);font-size:16.5px}
+.donebox .dhint{margin:9px 0 2px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.donebox .dgroup{margin:11px 0 0;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.donebox ul{list-style:none;margin:4px 0 0;padding:0}
+.donebox li{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:13.5px;line-height:1.4;border-bottom:1px dashed color-mix(in srgb,var(--ok) 20%,transparent)}
+.donebox li:last-child{border-bottom:none}
+.donebox li .dt{flex:none;width:50px;color:var(--muted);font-size:12px}
+.donebox li .nm{flex:1;min-width:0}
+.donebox li .who{flex:none;font-size:12px;color:var(--muted);white-space:nowrap}
+.donebox li.dropped .nm{text-decoration:line-through;color:var(--muted)}
+.donebox .more{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
 .arlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px}
 .ar{background:var(--card);border:1px solid var(--hair);border-left:4px solid var(--stop);border-radius:10px;padding:9px 11px}
 .ar.w2{border-left-color:var(--warn)}
@@ -352,6 +379,7 @@ section[hidden]{display:none}
   <div class="flow" id="flow"></div>
   <p class="hint" style="margin-top:8px">按 1、2、3 的顺序做。绿色＝做完了，蓝色＝正在做，灰色＝还没轮到。前面一格没变绿，后面一格就不该开工。</p>
   <div class="arrears" id="arrears" hidden></div>
+  <div class="donebox" id="doneBox" hidden></div>
   <div class="weekplan" id="weekplan">
     <h3 style="margin-top:0">最近 7 天：儿子（我）在第一列</h3>
     <p class="hint">窗口从<b>每天自动往后滚</b>，起点永远是今天。第一列固定是「儿子（我）」，其余按这 7 天里出场的人排。任务打钩后立刻划线变灰；<b>过了当天没打钩＝欠账</b>，会掉进上面的欠账区。<b>点任务名</b>可以回话：完成 / 改期 / 不做了 / 记一句结果，连上线上同步后换设备也看得到。</p>
@@ -419,6 +447,14 @@ section[hidden]{display:none}
 
   <p class="foot"><b>关卡</b>＝不检查合格不准往下做，妈妈在现场看过、拍照后才付款。除已完成的以外，日期都是估算，各家给出准确日期后会更新。</p>
 </div>
+
+<button id="undoBubble" type="button" hidden aria-live="polite">
+  <svg viewBox="0 0 36 36" aria-hidden="true">
+    <circle class="bgc" cx="18" cy="18" r="15"></circle>
+    <circle class="fgc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"></circle>
+  </svg>
+  <span id="undoTxt">撤销</span>
+</button>
 
 <script>
 /* ============================================================
@@ -1120,12 +1156,130 @@ function renderNow(){
   el.innerHTML = `<span class="nw1">${DATA.now}</span><span class="nw2">${second}</span>`;
 }
 
-function togglePlan(x){
-  if (x.done) return;                       // 已写进文件的不在页面上改
-  /* 取消打钩写成 done:"" 加时间戳，而不是删掉 —— 删掉的话下次同步会被线上旧钩合并回来 */
-  setFb(x, isDone(x) ? { done: "", drop: "" } : { done: todayISO(), drop: "" });
+/* ---------- 折叠状态：欠账区 / 已完成区共用，记在本机 localStorage ---------- */
+const foldState = (k, dflt) => { try { const o = JSON.parse(localStorage.getItem("hp-fold") || "{}"); return (k in o) ? !!o[k] : dflt; } catch (e) { return dflt; } };
+function setFold(k, v){ try { const o = JSON.parse(localStorage.getItem("hp-fold") || "{}"); o[k] = v; localStorage.setItem("hp-fold", JSON.stringify(o)); } catch (e) {} }
+function toggleFold(k){
+  setFold(k, !foldState(k, k === "arrears"));
+  if (k === "arrears") renderDebt(); else renderDoneBox();
 }
-function refreshPlan(){ renderNow(); renderDebt(); renderWeekPlan(); renderSyncBar(); if (document.getElementById('gantt')) renderGantt(); }
+
+/* ---------- 打钩：3 秒倒计时可撤销（2026-12-08） ----------
+   点下去先不写任何数据，只挂一个「待确认」；3 秒内点气泡＝撤销，到点才落库。
+   3 秒内关页面或刷新＝这一钩不算，这是防误触的代价。
+   同一时刻只挂一个：连点下一件时，前一件立即生效，避免连点要等一串 3 秒。 */
+const pendMap = new Map();
+const UNDO_MS = 3000;
+let undoRaf = 0;
+
+function togglePlan(x, el){
+  if (x.done) return;                                  // 已写进文件的不在页面上改
+  const k = planKey(x);
+  if (pendMap.has(k)) { commitPending(k); return; }    // 再点同一行＝提前确认
+  [...pendMap.keys()].forEach(kk => commitPending(kk));// 连点下一件：前一件立即生效
+  const rect = el ? el.getBoundingClientRect() : null;
+  pendMap.set(k, { t0: Date.now(), rect });
+  refreshPlan();
+  showUndo(k);
+}
+
+function commitPending(k){
+  const v = pendMap.get(k); if (!v) return;
+  pendMap.delete(k); hideUndo();
+  const x = (DATA.dayPlan || []).find(y => planKey(y) === k);
+  /* 取消打钩写成 done:"" 加时间戳，而不是删掉 —— 删掉的话下次同步会被线上旧钩合并回来 */
+  if (x && !x.done) setFb(x, isDone(x) ? { done: "", drop: "" } : { done: todayISO(), drop: "" });
+  else refreshPlan();
+}
+
+function cancelPending(k){
+  if (!pendMap.has(k)) return;
+  pendMap.delete(k); hideUndo(); refreshPlan();
+}
+
+function hideUndo(){
+  cancelAnimationFrame(undoRaf);
+  const b = document.getElementById("undoBubble");
+  if (b) b.hidden = true;
+}
+
+function showUndo(k){
+  const b = document.getElementById("undoBubble");
+  const v = pendMap.get(k);
+  if (!b || !v) return;
+  b.hidden = false;
+  const C = 94.25;                                     // 2πr，r = 15
+  const ring = b.querySelector(".fgc");
+  if (ring) ring.setAttribute("stroke-dashoffset", "0");
+  /* 定位：贴在勾选框右侧；右边放不下就翻到左边，上下不出屏 */
+  const bw = b.offsetWidth || 92, bh = b.offsetHeight || 38, r = v.rect;
+  let left = r ? r.right + 10 : innerWidth / 2 - bw / 2;
+  let top = r ? r.top + r.height / 2 - bh / 2 : 100;
+  if (left + bw > innerWidth - 8) left = Math.max(8, (r ? r.left : 60) - bw - 10);
+  top = Math.max(8, Math.min(top, innerHeight - bh - 8));
+  b.style.left = left + "px";
+  b.style.top = top + "px";
+  const tick = () => {
+    if (!pendMap.has(k)) return;
+    const p = Math.min(1, (Date.now() - v.t0) / UNDO_MS);
+    if (ring) ring.setAttribute("stroke-dashoffset", (C * p).toFixed(2));
+    if (p < 1) undoRaf = requestAnimationFrame(tick);
+  };
+  cancelAnimationFrame(undoRaf); tick();
+  setTimeout(() => { if (pendMap.has(k) && Date.now() - v.t0 >= UNDO_MS - 40) commitPending(k); }, UNDO_MS);
+}
+
+/* 点气泡＝撤销最后一个待确认 */
+document.addEventListener("DOMContentLoaded", () => {});
+const undoBtn = document.getElementById("undoBubble");
+if (undoBtn) undoBtn.addEventListener("click", () => {
+  const ks = [...pendMap.keys()];
+  if (ks.length) cancelPending(ks[ks.length - 1]);
+});
+
+/* ---------- 已完成区：按完成日期倒序分组，可折叠 ---------- */
+let doneAll = false;
+function showAllDoneFn(){ doneAll = true; renderDoneBox(); }
+function renderDoneBox(){
+  const box = document.getElementById("doneBox");
+  if (!box || !DATA.dayPlan) return;
+  const rows = DATA.dayPlan.map(x => ({ x, dd: doneDateOf(x), dr: dropOf(x) }))
+    .filter(o => o.dd || o.dr)
+    .sort((a, b) => (b.dd || b.dr || "").localeCompare(a.dd || a.dr || ""));
+  if (!rows.length) { box.hidden = true; return; }
+  box.hidden = false;
+  const open = foldState("done", false);
+  const t = todayISO(), LIMIT = 40;
+  const groups = new Map();
+  rows.forEach(o => { const d = o.dd || o.dr || "—"; if (!groups.has(d)) groups.set(d, []); groups.get(d).push(o); });
+  const dlabel = d => /^\d{4}-\d{2}-\d{2}$/.test(d)
+    ? md(d) + (d === t ? " · 今天" : (d === addDays(t, -1) ? " · 昨天" : ""))
+    : "日期不明";
+  let html = `<button class="foldhead" onclick="toggleFold('done')" aria-expanded="${open}">
+      <span class="caret">▾</span>
+      <h3 style="margin:0">✓ 已完成 ${rows.length} 件</h3>
+      <span class="fcount">${open ? "点标题折叠" : "点标题展开，翻之前做完的"}</span>
+    </button>`;
+  if (open){
+    html += `<p class="dhint">按完成日期倒序，最新在前。划线＝标了「不做了」（没做，但不算欠账）。</p>`;
+    let n = 0;
+    const cap = doneAll ? rows.length : LIMIT;
+    for (const [d, list] of groups){
+      if (n >= cap) break;
+      html += `<div class="dgroup">${esc(dlabel(d))}</div><ul>`;
+      for (const o of list){
+        if (n >= cap) break;
+        html += `<li class="${(o.dr && !o.dd) ? "dropped" : ""}"><span class="nm">${esc(o.x.name)}</span><span class="who">${esc(o.x.owner || "")}</span></li>`;
+        n++;
+      }
+      html += `</ul>`;
+    }
+    if (rows.length > n) html += `<div class="more"><button class="btn" onclick="showAllDoneFn()">还有 ${rows.length - n} 件，看全部</button></div>`;
+  }
+  box.innerHTML = html;
+}
+
+function refreshPlan(){ renderNow(); renderDebt(); renderDoneBox(); renderWeekPlan(); renderSyncBar(); if (document.getElementById('gantt')) renderGantt(); }
 
 /* ---------------- 欠账数字带 + 欠账区 ---------------- */
 function renderDebt(){
@@ -1158,15 +1312,21 @@ function renderDebt(){
   box.hidden = false;
   box.style.background = "";
   box.style.borderColor = "";
-  box.innerHTML = `<h3>⚠️ 欠账 ${od.length} 件${myOd.length ? `（我 ${myOd.length} 件）` : ""}：日子过完了，事还没做完</h3>
-    <p class="arhint">先排<b>关卡</b>（卡着后面工序的），再按拖得久排。不完成就一直挂在这里。<b>点任务名可以回话</b>：完成 / 改期 / 不做了 / 记结果。改期只改这一条，不会再冒出一条新的。欠 ≤2 天黄边，≥3 天红边。</p>
+  const aOpen = foldState("arrears", true);
+  box.innerHTML = `<button class="foldhead" onclick="toggleFold('arrears')" aria-expanded="${aOpen}">
+      <span class="caret">▾</span>
+      <h3 style="margin:0">⚠️ 欠账 ${od.length} 件${myOd.length ? `（我 ${myOd.length} 件）` : ""}：日子过完了，事还没做完</h3>
+      <span class="fcount">${aOpen ? "点标题折叠" : "点标题展开"}</span>
+    </button>
+    <div id="arBody"${aOpen ? "" : " hidden"}>
+    <p class="arhint" style="margin-top:9px">先排<b>关卡</b>（卡着后面工序的），再按拖得久排。不完成就一直挂在这里。<b>点任务名可以回话</b>：完成 / 改期 / 不做了 / 记结果。改期只改这一条，不会再冒出一条新的。欠 ≤2 天黄边，≥3 天红边。</p>
     <div class="arlist">${[...od].sort((a, b) => (b.gate ? 1 : 0) - (a.gate ? 1 : 0) || lateDays(b) - lateDays(a)).map(x => {
       const n = lateDays(x), w = waitDays(x), sl = slipOf(x), nt = noteOf(x);
       return `<div class="ar ${n >= 3 ? "" : "w2"}">
-        <h4 class="${isDone(x) ? "doneit" : ""}"><input class="chk" type="checkbox" data-k="${encodeURIComponent(planKey(x))}"${isDone(x) ? " checked" : ""}${x.done ? " disabled" : ""}><button class="tname" data-k="${encodeURIComponent(planKey(x))}">${esc(x.name)}</button></h4>
+        <h4 class="${isDone(x) ? "doneit" : ""}"><input class="chk${pendMap.has(planKey(x)) ? " pend" : ""}" type="checkbox" data-k="${encodeURIComponent(planKey(x))}"${(isDone(x) || pendMap.has(planKey(x))) ? " checked" : ""}${x.done ? " disabled" : ""}><button class="tname" data-k="${encodeURIComponent(planKey(x))}">${esc(x.name)}</button></h4>
         <div class="meta"><span class="bad">欠 ${n} 天</span><span>原定 ${md(origOf(x))}${sl ? ` · 改期 ${sl} 次` : ""}</span>${x.nudge ? `<span>已催 ${x.nudge} 次</span>` : ""}<span>${esc(x.area || "")}</span><span>${esc(x.owner || "")}</span>${x.gate ? `<span class="pill gate">关卡</span>` : ""}${w >= 2 ? `<span class="warnc">已发出 ${w} 天没回话，去催</span>` : ""}</div>
         ${nt ? `<p class="fbnote">💬 ${esc(nt)}</p>` : ""}<p>${esc(plain(x.tip || x.output || ""))}</p></div>`;
-    }).join("")}</div>`;
+    }).join("")}</div></div>`;
 }
 
 /* ---------------- 最近 7 天表：儿子永远第一列 ---------------- */
@@ -1194,7 +1354,7 @@ function renderWeekPlan(){
     if (!mine.length) return `<span class="weekempty">—</span>`;
     return `<ul>${mine.map(x => {
       const w = waitDays(x);
-      return `<li class="${isDone(x) ? "doneit" : ""}"><input class="chk" type="checkbox" data-k="${encodeURIComponent(planKey(x))}"${isDone(x) ? " checked" : ""}${x.done ? " disabled" : ""}><span class="tx"><button class="tname" data-k="${encodeURIComponent(planKey(x))}">${esc(x.name)}</button>${x.gate ? ` <span class="pill gate">关卡</span>` : ""}${x.kind === "wait" ? ` <span class="pill ${w >= 2 ? "risk" : "todo"}">${w >= 2 ? `等 ${w} 天·催` : "等回话"}</span>` : ""}${x.effort ? ` <span class="eff">${EFF_SHORT[x.effort] || x.effort}</span>` : ""}${dropOf(x) ? ` <span class="pill todo">不做了</span>` : ""}${slipOf(x) ? ` <span class="eff">改期${slipOf(x)}次</span>` : ""}${noteOf(x) ? ` <span class="eff">💬${esc(noteOf(x).slice(0, 20))}</span>` : ""}</span></li>`;
+      return `<li class="${isDone(x) ? "doneit" : ""}"><input class="chk${pendMap.has(planKey(x)) ? " pend" : ""}" type="checkbox" data-k="${encodeURIComponent(planKey(x))}"${(isDone(x) || pendMap.has(planKey(x))) ? " checked" : ""}${x.done ? " disabled" : ""}><span class="tx"><button class="tname" data-k="${encodeURIComponent(planKey(x))}">${esc(x.name)}</button>${x.gate ? ` <span class="pill gate">关卡</span>` : ""}${x.kind === "wait" ? ` <span class="pill ${w >= 2 ? "risk" : "todo"}">${w >= 2 ? `等 ${w} 天·催` : "等回话"}</span>` : ""}${x.effort ? ` <span class="eff">${EFF_SHORT[x.effort] || x.effort}</span>` : ""}${dropOf(x) ? ` <span class="pill todo">不做了</span>` : ""}${slipOf(x) ? ` <span class="eff">改期${slipOf(x)}次</span>` : ""}${noteOf(x) ? ` <span class="eff">💬${esc(noteOf(x).slice(0, 20))}</span>` : ""}</span></li>`;
     }).join("")}</ul>`;
   };
 
@@ -1369,7 +1529,7 @@ function header(){
   const u = D(DATA.updated);
   document.getElementById("sub").textContent = `${u.getMonth() + 1} 月 ${u.getDate()} 日更新 · 今天是 ${md(todayISO())}`;
   renderNow();
-  renderDebt(); renderWeekPlan(); renderSyncBar();
+  renderDebt(); renderDoneBox(); renderWeekPlan(); renderSyncBar();
   const fl = DATA.flow.map(f => {
     if (f.status) return f.status;
     const ss = f.ids.map(i => BY[i].status);
@@ -1830,7 +1990,7 @@ function initUI(){
     if (!c) return;
     const k = decodeURIComponent(c.dataset.k || "");
     const x = (DATA.dayPlan || []).find(y => planKey(y) === k);
-    if (x) togglePlan(x); else c.checked = !c.checked;
+    if (x) togglePlan(x, c); else c.checked = !c.checked;
   });
   let t2; window.addEventListener("resize", () => {
     clearTimeout(t2);
