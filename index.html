@@ -1186,11 +1186,17 @@ function toggleFold(k){
    同一时刻只挂一个：连点下一件时，前一件立即生效，避免连点要等一串 3 秒。 */
 const pendMap = new Map();
 const UNDO_MS = 3000;
-let undoIv = 0;
+let undoIv = 0, undoTimer = 0;
+const lastToggle = new Map();   // 防重复 change（个别浏览器一次点击会连发两次）
 
 function togglePlan(x, el){
   if (x.done) return;                                  // 已写进文件的不在页面上改
   const k = planKey(x);
+  /* 同一条 150ms 内只认一次：有的浏览器一次点击会连发两次 change，
+     不加这道会把「打钩＋撤销」连着跑完，看起来就是点了没反应。 */
+  const now = Date.now();
+  if (now - (lastToggle.get(k) || 0) < 150) return;
+  lastToggle.set(k, now);
   if (pendMap.has(k)) { cancelPending(k); return; }    // 再点同一行＝撤销，和点气泡一个意思
   [...pendMap.keys()].forEach(kk => commitPending(kk));// 连点下一件：前一件立即生效
   const rect = el ? el.getBoundingClientRect() : null;
@@ -1213,7 +1219,10 @@ function cancelPending(k){
   pendMap.delete(k); hideUndo(); refreshPlan();
 }
 
-function hideUndo(){ clearInterval(undoIv); undoIv = 0; }
+function hideUndo(){
+  clearInterval(undoIv); undoIv = 0;
+  clearTimeout(undoTimer); undoTimer = 0;   // 关键：撤销时必须把提交定时器一起清掉，否则它会在原定时间点把新的打钩提前提交
+}
 
 /* 行内撤销胶囊：紧跟勾选框、把它后面的文字往右挤，不遮挡任何内容 */
 const UNDO_C = 56.55;                                   // 2πr，r = 9
@@ -1249,7 +1258,11 @@ function showUndo(k){
   clearInterval(undoIv);
   tick();
   undoIv = setInterval(tick, 100);
-  setTimeout(() => { if (pendMap.has(k) && Date.now() - v.t0 >= UNDO_MS - 40) commitPending(k); }, UNDO_MS);
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => {
+    const cur = pendMap.get(k);
+    if (cur && cur.t0 === v.t0) commitPending(k);        // 只处理还没被撤销的那个
+  }, UNDO_MS);
 }
 
 /* 点胶囊＝撤销 */
