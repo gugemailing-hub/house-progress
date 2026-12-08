@@ -103,19 +103,25 @@ h2.sec{font-size:15px;color:var(--muted);font-weight:700;margin:0 0 8px}
 .arrears h3{margin:0 0 3px;color:var(--stop);font-size:16.5px}
 .arrears .arhint{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.45}
 /* ---- 打钩待确认：勾选框放大 + 半勾黄圈（2026-12-08 加） ---- */
-.chk{width:20px;height:20px;margin-top:1px;flex:none;cursor:pointer;accent-color:var(--doing)}
+.chk{width:19px;height:19px;margin:2px 0 0;flex:none;cursor:pointer;accent-color:var(--doing);transition:outline-color .15s ease}
 .chk.pend{outline:3px solid color-mix(in srgb,var(--warn) 40%,transparent);outline-offset:1px;border-radius:3px}
 /* ---- 撤销气泡：浮在被点的勾选框右边，3 秒环形倒计时 ---- */
-#undoBubble{position:fixed;z-index:120;display:flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;box-shadow:0 5px 16px rgba(0,0,0,.26);cursor:pointer;border:none;font-family:inherit;line-height:1.2}
-#undoBubble[hidden]{display:none}
-#undoBubble svg{width:30px;height:30px;flex:none}
-#undoBubble .bgc{fill:none;stroke:color-mix(in srgb,var(--bg) 28%,transparent);stroke-width:3}
-#undoBubble .fgc{fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.uchip{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:1px;padding:1px 9px 1px 2px;border-radius:20px;background:var(--ok-bg);border:1px solid color-mix(in srgb,var(--ok) 48%,transparent);color:var(--ok);font-size:12px;font-weight:700;cursor:pointer;line-height:1.45;white-space:nowrap;vertical-align:middle;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.uchip:hover{background:var(--stop-bg);border-color:color-mix(in srgb,var(--stop) 55%,transparent);color:var(--stop)}
+.uchip:focus-visible{outline:2px solid var(--doing);outline-offset:2px}
+.uchip svg{width:18px;height:18px;flex:none}
+.uchip .bgc{fill:none;stroke:color-mix(in srgb,var(--ok) 24%,transparent);stroke-width:2.6}
+.uchip .fgc{fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.uchip:hover .fgc{stroke:var(--stop)}
+.uchip .num{font-size:10px;font-weight:700;fill:currentColor}
 /* ---- 折叠标题（欠账区 / 已完成区共用） ---- */
-.foldhead{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.foldhead .caret{display:inline-block;transition:transform .18s ease;font-size:12px;color:var(--muted);flex:none}
-.foldhead[aria-expanded="false"] .caret{transform:rotate(-90deg)}
-.foldhead .fcount{font-size:12.5px;font-weight:400;color:var(--muted)}
+.foldhead{display:flex;align-items:center;gap:9px;width:100%;background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.foldhead:focus-visible{outline:2px solid var(--doing);outline-offset:3px;border-radius:6px}
+.foldhead h3{flex:1;min-width:0;margin:0;font-size:15.5px;font-weight:700}
+.foldhead .fcount{flex:none;font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
+.foldhead .ic{width:15px;height:15px;flex:none;color:var(--muted);transition:transform .2s ease}
+.foldhead:hover .ic{color:var(--ink)}
+.foldhead[aria-expanded="false"] .ic{transform:rotate(-90deg)}
 /* ---- 已完成区 ---- */
 .donebox{margin:0 0 18px;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:14px;background:var(--ok-bg);padding:12px 14px}
 .donebox h3{margin:0;color:var(--ok);font-size:16.5px}
@@ -132,7 +138,8 @@ h2.sec{font-size:15px;color:var(--muted);font-weight:700;margin:0 0 8px}
 .arlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px}
 .ar{background:var(--card);border:1px solid var(--hair);border-left:4px solid var(--stop);border-radius:10px;padding:9px 11px}
 .ar.w2{border-left-color:var(--warn)}
-.ar h4{margin:0 0 4px;font-size:14.5px;line-height:1.35;font-weight:700}
+.ar h4{display:flex;align-items:flex-start;gap:9px;margin:0 0 4px;font-size:14.5px;line-height:1.35;font-weight:700}
+.ar h4 .tname{flex:1;min-width:0}
 .ar h4.doneit{text-decoration:line-through;color:var(--muted);font-weight:500}
 .ar .meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 5px}
 .ar .meta span{font-size:11.5px;padding:1px 6px;border-radius:999px;background:var(--chip);color:var(--muted)}
@@ -453,14 +460,6 @@ section[hidden]{display:none}
 
   <p class="foot"><b>关卡</b>＝不检查合格不准往下做，妈妈在现场看过、拍照后才付款。除已完成的以外，日期都是估算，各家给出准确日期后会更新。</p>
 </div>
-
-<button id="undoBubble" type="button" hidden aria-live="polite">
-  <svg viewBox="0 0 36 36" aria-hidden="true">
-    <circle class="bgc" cx="18" cy="18" r="15"></circle>
-    <circle class="fgc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"></circle>
-  </svg>
-  <span id="undoTxt">撤销</span>
-</button>
 
 <script>
 /* ============================================================
@@ -1162,6 +1161,9 @@ function renderNow(){
   el.innerHTML = `<span class="nw1">${DATA.now}</span><span class="nw2">${second}</span>`;
 }
 
+/* ---------- 折叠图标（chevron，展开朝下、收起朝右） ---------- */
+const CARET = `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
 /* ---------- 折叠状态：欠账区 / 已完成区共用，记在本机 localStorage ---------- */
 const foldState = (k, dflt) => { try { const o = JSON.parse(localStorage.getItem("hp-fold") || "{}"); return (k in o) ? !!o[k] : dflt; } catch (e) { return dflt; } };
 function setFold(k, v){ try { const o = JSON.parse(localStorage.getItem("hp-fold") || "{}"); o[k] = v; localStorage.setItem("hp-fold", JSON.stringify(o)); } catch (e) {} }
@@ -1176,12 +1178,12 @@ function toggleFold(k){
    同一时刻只挂一个：连点下一件时，前一件立即生效，避免连点要等一串 3 秒。 */
 const pendMap = new Map();
 const UNDO_MS = 3000;
-let undoRaf = 0;
+let undoIv = 0;
 
 function togglePlan(x, el){
   if (x.done) return;                                  // 已写进文件的不在页面上改
   const k = planKey(x);
-  if (pendMap.has(k)) { commitPending(k); return; }    // 再点同一行＝提前确认
+  if (pendMap.has(k)) { cancelPending(k); return; }    // 再点同一行＝撤销，和点气泡一个意思
   [...pendMap.keys()].forEach(kk => commitPending(kk));// 连点下一件：前一件立即生效
   const rect = el ? el.getBoundingClientRect() : null;
   pendMap.set(k, { t0: Date.now(), rect });
@@ -1203,44 +1205,52 @@ function cancelPending(k){
   pendMap.delete(k); hideUndo(); refreshPlan();
 }
 
-function hideUndo(){
-  cancelAnimationFrame(undoRaf);
-  const b = document.getElementById("undoBubble");
-  if (b) b.hidden = true;
+function hideUndo(){ clearInterval(undoIv); undoIv = 0; }
+
+/* 行内撤销胶囊：紧跟勾选框、把它后面的文字往右挤，不遮挡任何内容 */
+const UNDO_C = 56.55;                                   // 2πr，r = 9
+function renderUndoChip(x){
+  const k = planKey(x), v = pendMap.get(k);
+  if (!v) return "";
+  const el = Date.now() - v.t0;
+  const left = Math.max(1, Math.ceil((UNDO_MS - el) / 1000));
+  const p = Math.min(1, el / UNDO_MS);
+  return `<span class="uchip" data-uk="${encodeURIComponent(k)}" role="button" tabindex="0" title="点这里撤销（也可以再点一次勾选框）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="bgc" cx="12" cy="12" r="9"></circle><circle class="fgc" cx="12" cy="12" r="9" stroke-dasharray="${UNDO_C}" stroke-dashoffset="${(UNDO_C * p).toFixed(1)}"></circle><text class="num" x="12" y="12.5" text-anchor="middle" dominant-baseline="central">${left}</text></svg>撤销</span>`;
 }
 
 function showUndo(k){
-  const b = document.getElementById("undoBubble");
   const v = pendMap.get(k);
-  if (!b || !v) return;
-  b.hidden = false;
-  const C = 94.25;                                     // 2πr，r = 15
-  const ring = b.querySelector(".fgc");
-  if (ring) ring.setAttribute("stroke-dashoffset", "0");
-  /* 定位：贴在勾选框右侧；右边放不下就翻到左边，上下不出屏 */
-  const bw = b.offsetWidth || 92, bh = b.offsetHeight || 38, r = v.rect;
-  let left = r ? r.right + 10 : innerWidth / 2 - bw / 2;
-  let top = r ? r.top + r.height / 2 - bh / 2 : 100;
-  if (left + bw > innerWidth - 8) left = Math.max(8, (r ? r.left : 60) - bw - 10);
-  top = Math.max(8, Math.min(top, innerHeight - bh - 8));
-  b.style.left = left + "px";
-  b.style.top = top + "px";
+  if (!v) return;
+  /* 用 setInterval 而不是 requestAnimationFrame：切到别的标签页时 rAF 会停，
+     数字和进度环就卡住不走了；定时器只会被节流，到点照样提交。 */
   const tick = () => {
-    if (!pendMap.has(k)) return;
-    const p = Math.min(1, (Date.now() - v.t0) / UNDO_MS);
-    if (ring) ring.setAttribute("stroke-dashoffset", (C * p).toFixed(2));
-    if (p < 1) undoRaf = requestAnimationFrame(tick);
+    if (!pendMap.has(k)) { clearInterval(undoIv); undoIv = 0; return; }
+    /* 同一条任务可能同时出现在欠账区和 7 天表，两处胶囊都要跟着走 */
+    const chips = document.querySelectorAll(".uchip");
+    if (!chips.length) return;
+    const el = Date.now() - v.t0;
+    const p = Math.min(1, el / UNDO_MS);
+    const txt = String(Math.max(1, Math.ceil((UNDO_MS - el) / 1000)));
+    chips.forEach(chip => {
+      const ring = chip.querySelector(".fgc");
+      const numEl = chip.querySelector(".num");
+      if (ring) ring.setAttribute("stroke-dashoffset", (UNDO_C * p).toFixed(1));
+      if (numEl) numEl.textContent = txt;
+    });
   };
-  cancelAnimationFrame(undoRaf); tick();
+  clearInterval(undoIv);
+  tick();
+  undoIv = setInterval(tick, 100);
   setTimeout(() => { if (pendMap.has(k) && Date.now() - v.t0 >= UNDO_MS - 40) commitPending(k); }, UNDO_MS);
 }
 
-/* 点气泡＝撤销最后一个待确认 */
-document.addEventListener("DOMContentLoaded", () => {});
-const undoBtn = document.getElementById("undoBubble");
-if (undoBtn) undoBtn.addEventListener("click", () => {
-  const ks = [...pendMap.keys()];
-  if (ks.length) cancelPending(ks[ks.length - 1]);
+/* 点胶囊＝撤销 */
+document.addEventListener("click", e => {
+  const c = e.target.closest && e.target.closest(".uchip");
+  if (!c) return;
+  e.preventDefault(); e.stopPropagation();
+  const k = decodeURIComponent(c.dataset.uk || "");
+  if (k) cancelPending(k);
 });
 
 /* ---------- 已完成区：按完成日期倒序分组，可折叠 ---------- */
@@ -1262,9 +1272,8 @@ function renderDoneBox(){
     ? md(d) + (d === t ? " · 今天" : (d === addDays(t, -1) ? " · 昨天" : ""))
     : "日期不明";
   let html = `<button class="foldhead" onclick="toggleFold('done')" aria-expanded="${open}">
-      <span class="caret">▾</span>
-      <h3 style="margin:0">✓ 已完成 ${rows.length} 件</h3>
-      <span class="fcount">${open ? "点标题折叠" : "点标题展开，翻之前做完的"}</span>
+      <h3>✓ 已完成 ${rows.length} 件</h3>
+      <span class="fcount">${open ? "收起" : "展开"}</span>${CARET}
     </button>`;
   if (open){
     html += `<p class="dhint">按完成日期倒序，最新在前。划线＝标了「不做了」（没做，但不算欠账）。</p>`;
@@ -1332,16 +1341,15 @@ function renderDebt(){
   box.style.borderColor = "";
   const aOpen = foldState("arrears", true);
   box.innerHTML = `<button class="foldhead" onclick="toggleFold('arrears')" aria-expanded="${aOpen}">
-      <span class="caret">▾</span>
-      <h3 style="margin:0">⚠️ 欠账 ${od.length} 件${myOd.length ? `（我 ${myOd.length} 件）` : ""}：日子过完了，事还没做完</h3>
-      <span class="fcount">${aOpen ? "点标题折叠" : "点标题展开"}</span>
+      <h3>⚠️ 欠账 ${od.length} 件${myOd.length ? `（我 ${myOd.length} 件）` : ""}</h3>
+      <span class="fcount">${aOpen ? "收起" : "展开"}</span>${CARET}
     </button>
     <div id="arBody"${aOpen ? "" : " hidden"}>
-    <p class="arhint" style="margin-top:9px">先排<b>关卡</b>（卡着后面工序的），再按拖得久排。不完成就一直挂在这里。<b>点任务名可以回话</b>：完成 / 改期 / 不做了 / 记结果。改期只改这一条，不会再冒出一条新的。欠 ≤2 天黄边，≥3 天红边。</p>
+    <p class="arhint" style="margin-top:9px">日子过完了、事还没做完的都在这里。先排<b>关卡</b>（卡着后面工序的），再按拖得久排。不完成就一直挂在这里。<b>点任务名可以回话</b>：完成 / 改期 / 不做了 / 记结果。改期只改这一条，不会再冒出一条新的。欠 ≤2 天黄边，≥3 天红边。</p>
     <div class="arlist">${[...od].sort((a, b) => (b.gate ? 1 : 0) - (a.gate ? 1 : 0) || lateDays(b) - lateDays(a)).map(x => {
       const n = lateDays(x), w = waitDays(x), sl = slipOf(x), nt = noteOf(x);
       return `<div class="ar ${n >= 3 ? "" : "w2"}">
-        <h4 class="${isDone(x) ? "doneit" : ""}"><input class="chk${pendMap.has(planKey(x)) ? " pend" : ""}" type="checkbox" data-k="${encodeURIComponent(planKey(x))}"${(isDone(x) || pendMap.has(planKey(x))) ? " checked" : ""}${x.done ? " disabled" : ""}><button class="tname" data-k="${encodeURIComponent(planKey(x))}">${esc(x.name)}</button></h4>
+        <h4 class="${isDone(x) ? "doneit" : ""}"><input class="chk${pendMap.has(planKey(x)) ? " pend" : ""}" type="checkbox" data-k="${encodeURIComponent(planKey(x))}"${(isDone(x) || pendMap.has(planKey(x))) ? " checked" : ""}${x.done ? " disabled" : ""}>${renderUndoChip(x)}<button class="tname" data-k="${encodeURIComponent(planKey(x))}">${esc(x.name)}</button></h4>
         <div class="meta"><span class="bad">欠 ${n} 天</span><span>原定 ${md(origOf(x))}${sl ? ` · 改期 ${sl} 次` : ""}</span>${x.nudge ? `<span>已催 ${x.nudge} 次</span>` : ""}<span>${esc(x.area || "")}</span><span>${esc(x.owner || "")}</span>${x.gate ? `<span class="pill gate">关卡</span>` : ""}${w >= 2 ? `<span class="warnc">已发出 ${w} 天没回话，去催</span>` : ""}</div>
         ${nt ? `<p class="fbnote">💬 ${esc(nt)}</p>` : ""}<p>${esc(plain(x.tip || x.output || ""))}</p></div>`;
     }).join("")}</div></div>`;
@@ -1372,7 +1380,7 @@ function renderWeekPlan(){
     if (!mine.length) return `<span class="weekempty">—</span>`;
     return `<ul>${mine.map(x => {
       const w = waitDays(x);
-      return `<li class="${isDone(x) ? "doneit" : ""}"><input class="chk${pendMap.has(planKey(x)) ? " pend" : ""}" type="checkbox" data-k="${encodeURIComponent(planKey(x))}"${(isDone(x) || pendMap.has(planKey(x))) ? " checked" : ""}${x.done ? " disabled" : ""}><span class="tx"><button class="tname" data-k="${encodeURIComponent(planKey(x))}">${esc(x.name)}</button>${x.gate ? ` <span class="pill gate">关卡</span>` : ""}${x.kind === "wait" ? ` <span class="pill ${w >= 2 ? "risk" : "todo"}">${w >= 2 ? `等 ${w} 天·催` : "等回话"}</span>` : ""}${x.effort ? ` <span class="eff">${EFF_SHORT[x.effort] || x.effort}</span>` : ""}${dropOf(x) ? ` <span class="pill todo">不做了</span>` : ""}${slipOf(x) ? ` <span class="eff">改期${slipOf(x)}次</span>` : ""}${noteOf(x) ? ` <span class="eff">💬${esc(noteOf(x).slice(0, 20))}</span>` : ""}</span></li>`;
+      return `<li class="${isDone(x) ? "doneit" : ""}"><input class="chk${pendMap.has(planKey(x)) ? " pend" : ""}" type="checkbox" data-k="${encodeURIComponent(planKey(x))}"${(isDone(x) || pendMap.has(planKey(x))) ? " checked" : ""}${x.done ? " disabled" : ""}>${renderUndoChip(x)}<span class="tx"><button class="tname" data-k="${encodeURIComponent(planKey(x))}">${esc(x.name)}</button>${x.gate ? ` <span class="pill gate">关卡</span>` : ""}${x.kind === "wait" ? ` <span class="pill ${w >= 2 ? "risk" : "todo"}">${w >= 2 ? `等 ${w} 天·催` : "等回话"}</span>` : ""}${x.effort ? ` <span class="eff">${EFF_SHORT[x.effort] || x.effort}</span>` : ""}${dropOf(x) ? ` <span class="pill todo">不做了</span>` : ""}${slipOf(x) ? ` <span class="eff">改期${slipOf(x)}次</span>` : ""}${noteOf(x) ? ` <span class="eff">💬${esc(noteOf(x).slice(0, 20))}</span>` : ""}</span></li>`;
     }).join("")}</ul>`;
   };
 
