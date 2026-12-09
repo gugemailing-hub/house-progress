@@ -1,5 +1,8 @@
 {
  "v": 1,
  "items": {},
- "meta": {}
+ "meta": {
+  "aiReadAt": "2026-12-10 01:16",
+  "aiNote": "处理了 1 条，还剩 3 条 --api http://127.0.0.1:8766/api --owner o --repo r --token-file /private/tmp/claude-501/s/311208222150/scratchpad/tok --pass-file /private/tmp/claude-501/s/311208222150/scratchpad/pass"
+ }
 }
