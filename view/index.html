@@ -132,8 +132,138 @@ body.walking nav{padding-bottom:8px}
 #draftResult{font-size:12px;margin-top:5px;color:#146858}
 #draftResult:empty{display:none}
 body.walking #draftDiff{display:none}
+#tileOpen{padding:6px 12px;border-color:#a3cabb;background:#edf6f2;color:#115c4c;font-weight:600}
+#tileDialog{padding:0;width:min(810px,96vw);max-width:none;max-height:94vh;max-height:94dvh;border:0;border-radius:16px;color:#203e38;background:white;box-shadow:0 16px 80px #0c302c42;font-variant-numeric:tabular-nums}
+#tileDialog[open]{display:flex;flex-direction:column}
+#tileDialog::backdrop{background:#122e2c88}
+.tileHead{padding:18px 24px 12px;border-bottom:1px solid #d8e6df;background:#f3f8f5}
+.tileHead .sp>div{margin-right:auto}
+.tileHead p{font-size:13px;margin:9px 0;color:#854b14}
+.tileFilters{display:grid;grid-template-columns:1.6fr 1fr auto;gap:8px;margin:12px 0}
+#tileCounts{font-weight:600;color:#196653;font-size:13px}
+#tileList{padding:0 24px;overflow:auto;overscroll-behavior:contain;min-height:90px}
+#tileList details{border-bottom:1px solid #e3ebe5;padding:0;margin:0;background:white;border-radius:0}
+#tileList summary,.tileLine{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 0}
+#tileList summary{cursor:pointer;position:relative;padding-left:22px;list-style:none}
+#tileList summary::-webkit-details-marker{display:none}
+#tileList summary:before{content:'›';position:absolute;left:4px;top:50%;transform:translateY(-55%);color:#467a68;font-size:22px}
+#tileList details[open]>summary:before{transform:translateY(-50%) rotate(90deg)}
+#tileList summary:hover{background:#f3f8f5}
+#tileList summary b{font-size:16px}
+#tileList small{display:block;font-weight:400}
+.tileAmount,.tileValue{text-align:right}
+.tileAmount strong{font-size:18px;color:#146858}
+.tileLine{padding:11px 12px;background:#f8faf7;border-top:1px solid #e1e8df;overflow-wrap:anywhere;font-size:13px}
+.tileLine p{margin:3px 0}
+.tileNote{color:#8c5015}
+.tileValue button{font-size:12px;padding:3px 7px;margin-top:5px;color:#165f51}
+.tileFoot{padding:12px 24px;border-top:1px solid #d8e6df;font-size:12px;color:#536760}
+@media(max-width:760px){
+ #tileOpen{font-size:12px;padding:6px 8px}
+ #tileDialog{width:100vw;max-height:100dvh;border-radius:0}
+ .tileHead,.tileFoot{padding:10px 12px}
+ #tileList{padding:0 12px}
+ #tileList summary{padding-left:16px;gap:5px;grid-template-columns:1.1fr 1fr}
+ #tileList summary b,.tileAmount strong{font-size:14px}
+ .tileHead h2{font-size:17px}
+ .tileHead button,.tileHead select{font-size:12px;padding:7px}
+ .tileHead p,.tileHead small,#tileCounts,#tileList small{font-size:11px}
+ .tileLine{padding:9px 6px}
+}
+@media(max-width:390px){header #mode{display:none}#tileOpen{margin-left:auto}.tileHead .sp>small{display:none}}
+@media(max-height:500px){.tileFoot{display:none}.tileHead{padding:4px 12px}.tileHead p,.tileFilters{margin:3px 0}.tileHead .sp>div>small{display:none}}
+#trial{padding:0;width:min(1140px,97vw);max-width:none;height:min(850px,94dvh);max-height:100dvh;border:0;border-radius:16px;background:#fcfcf9;color:#213f3b;font-variant-numeric:tabular-nums}
+#trial::backdrop{background:#102925aa}
+#trial[open]{display:flex;flex-direction:column}
+#trial [hidden]{display:none!important}
+#trial .trHead,.trRow,.trLegend{display:flex;align-items:center;gap:8px}
+.trHead{border-bottom:1px solid #dce5df;padding:14px 22px}
+.trHead>div{margin-right:auto}
+.trRow{justify-content:space-between}
+.trGrid{display:grid;grid-template-columns:minmax(0,1fr) 370px;min-height:0;flex:1}
+.trMain,.trSide{padding:18px 22px;min-width:0;overflow:auto}
+.trMain{display:flex;flex-direction:column;gap:12px;background:white}
+.trSide{border-left:1px solid #dce5df;background:#f6f8f4}
+#trial select,#trial button,#trial input{font-size:13px;padding:7px 10px}
+#trIndex,#trZoom{min-width:0;width:0;flex:1 1 0}
+#trNarrow{flex:none}
+#trDims{max-width:46%}
+#trRoom{font-weight:600;flex:auto}
+.trToggle{display:flex;gap:3px}
+#trDims{font-size:12px;color:#506961}
+#trStage{position:relative;flex:1;min-height:280px;isolation:isolate;border-radius:12px;overflow:hidden;background:#f2f4f0}
+#trMap,#trCanvas{display:block;position:absolute;inset:0;height:100%;width:100%;touch-action:manipulation}
+#trMap g[data-code]{cursor:pointer}
+#trMap g[data-code]:hover{filter:brightness(.93)}
+#trMap text{pointer-events:none}
+.trLegend{font-size:12px;justify-content:center;flex-wrap:wrap}
+.trLegend i{height:11px;width:11px;border-radius:3px;background:#9dcab8}
+.trLegend i:nth-child(2){background:#efce8d}
+.trLegend i:nth-child(3){background:#99bddf}
+.trLegend i:nth-child(4){background:#ee9887}
+#trPiece{background:#eef5f1;padding:12px 14px;border-radius:10px;line-height:1.65;min-height:78px}
+#trPiece button{margin:3px 6px 0 0}
+.trHint,#trial details p,#trCaveat,#trStats p{font-size:12px;color:#526a61;line-height:1.6}
+#trParams,#trExtra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#trial label{min-width:0;display:block;color:#516860;font-size:12px}
+#trial label>*{width:100%;display:block;margin-top:3px;color:#174c40}
+.trWide{grid-column:1/-1}
+#trial summary{font-size:13px;font-weight:600;cursor:pointer;padding:6px 0;color:#175b50}
+#trial details{border:0;background:none;margin:6px 0;padding:0}
+#trError:not(:empty),#trCaveat{color:#88451a;background:#fff2dc;padding:10px;border-radius:8px}
+.trBill{padding:12px;margin:10px 0;background:white;border:1px solid #dae4de;border-radius:10px}
+.trBill table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.trBill td,.trBill th{padding:5px 0;text-align:right;border-bottom:1px solid #ebefec}
+.trBill :is(td,th):first-child{text-align:left}
+.trBill th{font-weight:400;color:#63756e;font-size:12px}
+.trBill td:last-child{font-weight:600;color:#11644f}
+#trial #trStats p{margin:3px 0}
+#trStart{color:white;background:#156453;border-color:#156453}
+@media(max-width:810px){
+ #trial{width:100vw;height:100dvh;border-radius:0}
+ .trHead{padding:10px 12px}
+ .trGrid{display:block;overflow:auto}
+ .trSide,.trMain{padding:12px;overflow:visible;border-left:0}
+ .trMain{gap:8px}
+ #trStage{min-height:clamp(235px,42dvh,400px)}
+ #trial select,#trial button{font-size:12px;padding:7px}
+ #trialTitle{font-size:16px}
+ .trHead small{font-size:10px}
+ #trDims,.trLegend{font-size:11px}
+ #tileDialog #trStart{padding-inline:6px}
+ .trLegend{gap:5px}
+ #trPiece{font-size:13px}
+}
+@media(max-width:440px){
+ #tileDialog .tileHead .sp:first-child{display:grid;grid-template-columns:1fr auto auto}
+ #tileDialog .tileHead .sp:first-child>div{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+ #tileDialog .tileHead .sp:first-child>div h2{font-size:15px}
+}
+.finishRow{display:flex;align-items:center;gap:10px;padding:8px 20px;border-bottom:1px solid #d8e6df}
+#showFinish,#trLocate{background:#156453;color:white}
+#trReference{font-size:12px;color:#5b6c63;margin-top:8px}
+#trRoom{width:1px}
+#trFace{max-width:65%}
+#trStage{min-height:240px}
+#trMap .zone{font-weight:600;letter-spacing:.5px;fill:#163934;stroke:#fcf9f1;stroke-width:58;paint-order:stroke;stroke-linejoin:round}
+#finishOff{position:absolute;top:62px;left:14px;z-index:4;background:#174d42;color:white;border-color:transparent;font-size:12px}
+#finishOff[hidden]{display:none}
+@media(max-width:760px){
+ #finishOff{top:auto;bottom:54px;left:7px;font-size:11px;padding:5px}
+ .finishRow{padding:6px 10px}
+ .finishRow button{font-size:12px;padding:6px}
+ .trHead{flex-wrap:wrap}
+ .trHead>div{width:100%;display:flex;justify-content:space-between;align-items:center;flex-direction:row-reverse}
+ .trHead button{flex:1}
+ #trFace{max-width:57%}
+}
+
+#trCompare{margin-top:10px;background:#e3f0e8;border-radius:10px;padding:10px}
+#trCompare button{color:#135849;font-weight:600}
+#trCompare p{margin:6px 0 0;font-size:12px;line-height:1.6}
+
 </style>
-<header><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 28V13l11-6 17 7v16L13 24V7m0 17L3 29m15-17v14m6-12v14M3 19l10-6 18 7M3 24l10-6 18 7"/></svg><b>彭府 · 三维看房</b><small>2026-12-15</small><span id="mode" class="tag">本地草模 · 禁止放样</span><button id="export" class="desk">导出 GLB</button></header>
+<header><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 28V13l11-6 17 7v16L13 24V7m0 17L3 29m15-17v14m6-12v14M3 19l10-6 18 7M3 24l10-6 18 7"/></svg><b>彭府 · 三维看房</b><small>2026-12-15</small><span id="mode" class="tag">本地草模 · 禁止放样</span><button id="tileOpen" aria-haspopup="dialog">瓷砖算量</button><button id="export" class="desk">导出 GLB</button></header>
 <main><section id="stage"><canvas id="view"></canvas><svg id="edgeView" aria-hidden="true"></svg><svg id="ruler" role="img" aria-label="选中构件尺寸标注"></svg><div id="walkMap" hidden role="button" tabindex="0" aria-expanded="true" title="收起或展开小地图"><div class="sp"><b id="walkLabel"></b><small>北 ↑</small></div>
 <svg viewBox="-1600 -11300 16200 13800" aria-label="小地图，北向上，橙色箭头为视线方向">
 <g id="walkPlan"></g><g id="walkArrow"><path d="M0 -4050L2300 -350L-2300 -350Z" fill="#dd712e" opacity=".18" transform="rotate(180 0 -2200)"/><circle r="520" fill="#fff"/><path d="M0 -1080L520 440L0 210L-520 440Z" fill="#ce5016"/></g></svg>
@@ -195,6 +325,76 @@ body.walking #draftDiff{display:none}
 <div class="box"><h3>喷漆前逐面核对</h3><p>妈妈在安全位置拍室内、室外同一段墙的全景和卷尺近照。空调师傅标出内外机和排水路径。外墙师傅核对线条、支架、套管和收口。儿子汇总签认意见。</p><small>依据为项目进度、2026-08-25 开孔核对表和 2026-12-13 业主反馈。旧表与后续记录冲突处待确认。未接入水电点位图。</small></div>
 </div>
 </aside></main><div id="report"></div>
+<dialog id="tileDialog" aria-labelledby="tileTitle">
+ <div class="tileHead">
+  <div class="sp"><div><small>彭府　/　2026-12-15</small><h2 id="tileTitle">瓷砖铺贴面积</h2></div>
+   <button id="trStart">全屋试排</button><button id="tileCSV">导出明细</button><button id="tileClose" autofocus>返回看房</button></div>
+  <p>小计含暂估，按未舍入值汇总，待补项留空。未加切割损耗、施工备用和整箱余量，未抵扣余料，不能直接下单。</p>
+  <div class="tileFilters"><select id="tileScope" aria-label="楼层或空间"><option value="">全屋</option><option value="1F">1F 一层</option><option value="2F">2F 二层</option><option value="3F">3F 三层</option></select>
+   <select id="tileStatus" aria-label="核算状态"><option value="">全部状态</option><option>可算</option><option>暂估</option><option>待补</option></select>
+   <button id="tileReset">重置</button></div>
+  <div class="sp"><span id="tileCounts" aria-live="polite"></span><small>展开看算式 · mm / ㎡</small></div>
+ </div>
+ <div class="finishRow"><button id="showFinish">回到模型看铺贴</button><small>材质示意 · 不改原模型</small></div>
+ <div id="tileList"></div>
+ <div class="tileFoot">按卡米亚 V1 修改意见及实测记录核算，模型试改不参与。1F-POR 门廊、3F-ROOF 天台不在本次范围。请师傅核净尺，设计师补分区明细。</div>
+</dialog>
+<dialog id="trial" aria-labelledby="trialTitle">
+ <div class="trHead">
+  <div><small id="trSpec">彭府　/　2026-12-15</small><h2 id="trialTitle">全屋瓷砖试排</h2></div>
+  <button id="trLocate">看整层</button><button id="trExport">逐片明细</button><button id="trClose" autofocus>返回算量</button>
+ </div>
+ <div class="trGrid">
+  <div class="trMain">
+   <div class="trRow"><select id="trRoom" aria-label="试排空间"></select>
+    <div class="trToggle"><button id="trPlan">排砖图</button><button id="trModel">三维</button></div>
+   </div>
+   <div class="trRow"><select id="trFace" aria-label="铺贴面"></select><select id="trZoom" aria-label="放大房间或门洞" hidden></select><span id="trDims"></span></div>
+   <div id="trStage"><svg id="trMap" role="img" aria-label="试排平面及墙面图"></svg><canvas id="trCanvas" hidden></canvas></div>
+   <div class="trLegend"><i></i>整砖<i></i>裁切<i></i>可配对<i></i>窄边提醒</div>
+   <div class="trRow"><select id="trIndex" aria-label="逐片查看"></select><button id="trNarrow">查看窄边</button></div>
+   <div id="trPiece" aria-live="polite"></div>
+   <p class="trHint" id="trHint"></p>
+  </div>
+  <div class="trSide">
+   <div class="trRow"><h3>起铺与备料</h3><button id="trReset">恢复本区默认</button></div>
+   <div id="trParams">
+    <label data-layout class="trWide">起铺基准<select id="trLayout"><option value="pipe">对齐包管西边</option><option value="edge">西北角整砖</option><option value="balanced">对称留边</option><option value="custom">指定西北首砖</option></select></label>
+    <label data-wood class="trWide">木纹砖错缝循环<select id="trPattern"><option value="400">400 / 800 / 1200 mm · 卡米亚图示</option><option value="300">300 / 600 / 900 / 1200 mm · 对比</option></select></label>
+    <label data-corner>西端至第一转折 mm<input id="trCorner1" type="number" min="1" max="1939" placeholder="待补"></label>
+    <label data-corner>西端至第二转折 mm<input id="trCorner2" type="number" min="2" max="1939" placeholder="待补"></label>
+    <label data-custom>西侧首宽 mm<input id="trFirstX" type="number" min="1" step="0.5"></label>
+    <label data-custom>北侧首深 mm<input id="trFirstY" type="number" min="1" step="0.5"></label>
+    <label>砖缝 mm<input type="number" id="trGap" step="0.5" min="1" max="6"></label>
+    <label>施工备用 %<input type="number" id="trReserve" min="0" max="30"></label>
+   </div>
+   <details id="trMore"><summary>洞口、包管与切割参数</summary><div id="trExtra">
+    <label data-stair>单级踏面进深 mm<input id="trRun" type="number" min="1" max="600" placeholder="实测后输入"></label>
+    <label data-stair>单级立板高 mm<input id="trRise" type="number" min="1" max="500" placeholder="实测后输入"></label>
+    <label data-otherbath>面向门的左墙 mm<input id="trDoorLeft" type="number" min="0" step="0.5"></label>
+    <label data-pipe>包管距西墙 mm<input id="trPipeX" type="number" min="1" max="2399"></label>
+    <label data-door>门洞高 mm<input id="trDoorH" type="number" min="1" max="2800"></label>
+    <label data-bath>窗距北墙 mm<input id="trWindowY" type="number" min="0" max="700"></label>
+    <label data-bath>窗台高 mm<input id="trSill" type="number" min="0" max="1600"></label>
+    <label data-bath class="trWide">B、D 墙<select id="trCross"><option value="vertical">竖铺，主缝内加缝</option><option value="horizontal">横铺，跟随地缝</option></select></label>
+    <label data-outdoor class="trWide">另试一段防水坎净长 mm<input id="trCurbLength" type="number" min="1" max="20000" placeholder="不填则不计"></label>
+    <label data-outdoor>压顶宽 mm<input id="trCurbWidth" type="number" readonly></label>
+    <label>锯缝 mm<input type="number" id="trKerf" min="0" max="8" step="0.5"></label>
+   </div></details>
+   <div id="trCompare" hidden><button id="trSwap"></button><p id="trDelta"></p></div>
+   <div id="trReference"></div>
+   <p id="trError" role="alert"></p>
+   <div id="trStats"></div>
+   <p id="trCaveat"></p>
+   <details><summary>怎么算用量与损耗</summary>
+    <p>不复用按每件各开一片。直条配对只在同一面找同向、等边长的矩形，另一边合计加一道锯缝不得超过原砖。每片最多出两件，不跨面、不配异形件，木纹砖另排除窄边，原厂边和纹理待师傅核对。</p>
+    <p>切损估算＝（开砖面积 − 实铺砖材面积）÷ 实铺砖材面积。实铺砖材面积不含砖缝。未用余料按本面未利用计，比例可能超过 100%，不等于实际报废率。</p>
+    <p>施工备用按各类开砖片数乘所选比例向上取整，5% 是试算示例。未含维修备砖、整箱取整和未测部位。小于 100 mm 的边条或缺口附近细段标红，阈值仅便于找窄边。</p>
+   </details>
+  </div>
+ </div>
+</dialog>
+
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -6536,6 +6736,7 @@ const quad=new T.Mesh(new T.PlaneGeometry(2,2),horizontal);overlay.add(quad);
 function draw(){
  if(!renderer)return;
  syncCameraDepth();
+ window.syncTileProjection?.();
  renderer.render(scene,camera);
  drawEdges(helper);drawRuler();requests.draw();
  if(!helper||solo||!helper.visible)return;
@@ -7717,6 +7918,1109 @@ function reviewDimension(){
 }
 reviewDimension();
 window.addEventListener('hashchange',reviewDimension);
+</script>
+<script>// 面积统一用整数 mm²。只读取正式记录，禁止从 room.box、门窗订单或本机试改推导铺贴尺寸。
+// 两个试排空间与面积明细共享排砖值。试排时的改值不回写。
+function trialSource(db){
+ const [width,depth]=db.rooms['3F-PBTH'].measured;
+ const d=db.rooms['3F-HAL'].basinTileLayout;
+ return {width,depth,height:2800,pipe:db.ceilings.pipe3F,door:d.openingWidth,north:d.northReturn,
+  doorHeight:2000,windowWidth:800,windowHeight:1200,wing:4160,main:3560,short:4650,long:6590};
+}
+function tileLedger(db){
+ const trial=trialSource(db);
+ const groups={
+  wood:['木纹地砖','古森伦 · 200×1200 · 东西向 369 错缝通铺'],
+  skirt:['房间踢脚线','同款木纹砖切条 · 高 100 · 单列加工面'],
+  bathFloor:['卫生间地砖','600×1200 · 竖铺，墙地对缝'],
+  bathWall:['卫生间墙砖','600×1200 · 与地砖是否同款待核'],
+  kitchen:['厨房墙砖','600×1200 · KEG26099'],
+  wash:['洗晾角及洗手池墙砖','600×1200 · 款号待核'],
+  outside:['阳台及露台地砖','600×1200 · 款号待核'],
+  curb:['防水坎内侧及压顶','同款室外砖 · 外侧和发泡陶瓷外挑不贴砖'],
+  landing:['楼梯转台','600×1200 · 分层单列'],
+  tread:['楼梯踏面','净长 1200 · 每层 23 级，共 69 级'],
+  riser:['楼梯立板','款号及分级尺寸待核'],
+  stairTrim:['楼梯踢脚线','白色 400×800 切三角 · 待核单侧或双侧']
+ };
+ const rows=[],seen=new Set();
+ function add(group,id,face,source,parts,reason='',length=null){
+  const key=id+'/'+face;
+  if(!groups[group]||!db.rooms[id]||seen.has(key))throw Error('铺贴面缺少归属或重复：'+key);
+  seen.add(key);
+  let net=null,gross=null,deduct=null,formula='';
+  if(Number.isSafeInteger(parts)&&parts>0){
+   gross=net=parts;deduct=0;formula='图纸面积 '+parts/1e6+' ㎡';
+  }else if(Array.isArray(parts)){
+   gross=deduct=0;
+   for(const [a,b,count=1,label=''] of parts){
+    if(![a,b,Math.abs(count)].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('尺寸无效：'+key);
+    if(count>0)gross+=a*b*count;else deduct-=a*b*count;
+    formula+=(count<0?' − ':formula?' + ':'')+label+a+'×'+b+(Math.abs(count)>1?'×'+Math.abs(count):'');
+   }
+   net=gross-deduct;
+   if(net<=0)throw Error('铺贴面扣减异常：'+key);
+  }else if(parts!==null||!reason)throw Error('缺少待补原因：'+key);
+  rows.push({group,id,face,source,gross,deduct,net,formula,reason,length,
+   status:net===null?'待补':reason?'暂估':'可算'});
+ }
+ const page=n=>'12-15 批注第 '+n+' 页';
+ const dry={
+  '1F-LIV':4055,'1F-DIN':2365,'1F-BR1':1382,'1F-BR2':1500,
+  '2F-HAL':4315,'2F-MBR':1900,'2F-BR3':1382,'2F-BR4':2025,'2F-STO':1135,
+  '3F-HAL':2290,'3F-BR5':1560,'3F-BR6':1135
+ };
+ // 图纸只给净空面积，按百分之一平方米录入，不虚构长宽。
+ for(const [id,hundredths] of Object.entries(dry)){
+  const conflict=id==='3F-BR5',note={
+   '1F-LIV':'含 1F-ENT 玄关。1F-ISL 半岛与 1F-BAR 吧台在客餐厅内，不另加。',
+   '2F-MBR':'含衣柜过道。','3F-HAL':'洗手池凹口另列。',
+   '3F-BR5':'登记 19 ㎡可能含凹口，暂用主体约 15.6 ㎡，待核边界。'
+  }[id]||'';
+  add('wood',id,'室内地面',conflict?'11-16 房间尺寸表 §四':'空间主数据 §三',hundredths*10000,note+'待核批荡后净空。');
+ }
+ const {east:e,south:s,west:w}=db.kitchen,kit='1F-KIT',laundry='1F-LDY',hall='3F-HAL';
+ const kWide=s.left+s.width+s.right,kEast=e.left+e.width+e.right,kWest=w.left+w.width+w.right;
+ const kNote='东西墙相差 '+Math.abs(kEast-kWest)+' mm，北墙另量，统一完成面标高。';
+ add('wood',kit,'厨房地面',page(2),[[kWide,kEast]],'暂按南、东墙。'+kNote);
+ const [ll,lw]=db.rooms[laundry].measured;
+ add('wood',laundry,'洗晾角地面',page(3),[[ll,lw]],'与东侧走道边界待核，不另加走道。');
+ const tile=db.rooms[hall].basinTileLayout,post=db.basinPost,bw=tile.wallWidthBothSides,bl=2500;
+ add('wood',hall,'洗手池凹口地面',page(9),[[bl,bw],[post.width,post.depth,-1,'柱脚 ']],'按排砖宽度，柱脚按全截面扣。凹口归属待核。');
+ add('wood','1F-STA','梯下地面',page(1),null,'待定梯下铺贴范围，楼梯图案不直接算木纹砖。');
+ // 12-07 卡米亚测算表「踢脚线算量」第 6–19 行。门洞、柜体、连通口按原表分别扣除。
+ const skirting=[
+  ['1F-LIV',8500,5100,1500,1200,5400],['1F-DIN',4200,5500,0,0,6900],
+  ['1F-BR1',4100,3500,1000,2000,0],['1F-BR2',4100,3800,1000,2000,0],
+  ['2F-HAL',4200,10800,5000,0,2700],['2F-MBR',4100,3800,1000,2400,0],
+  ['2F-MBR',2400,1500,0,0,1500,'衣柜过道'],['2F-BR3',4100,3500,1000,2000,0],
+  ['2F-BR4',4100,5100,1000,2000,0],['2F-STO',4100,2800,1000,4100,0],
+  ['3F-HAL',4200,5500,3000,0,2700],['3F-BR5',4100,3800,1000,2000,0],
+  ['3F-BR6',4100,2800,1000,2000,0]
+ ];
+ for(const [id,l,b,door,cabinet,gap,suffix=''] of skirting){
+  const len=2*(l+b)-door-cabinet-gap;
+  add('skirt',id,suffix+'踢脚线','12-07 踢脚线算量',[[len,100]],
+   '原表周长 2×('+l+'+'+b+')，扣门 '+door+'、柜 '+cabinet+'、连通 '+gap+'。待逐段核实。',len);
+ }
+ add('skirt',hall,'洗手池凹口踢脚线',page(9),null,'旧表含此段，四墙改贴砖后先剔除，待核是否另做踢脚线。');
+
+ // 同一门洞各墙面各扣一次，洞口侧壁只单列一次。暂借登记门高的墙面始终归入暂估。
+ const doors={'1F-ID03':[820,1960],'2F-ID05':[800,2000],'2F-ID06':[800,2000],[tile.door]:[trial.door,trial.doorHeight]};
+ const opening=key=>[...doors[key],-1,key+' '],doorNote='门宽按排砖值，门高暂借登记 2000，待核完成地面至洞顶。';
+ const pipe=db.ceilings.pipe3F;
+ for(const [id,height,key,doorWall,win,n] of [
+  ['1F-BTH',2900,'1F-ID03','C','1F-W04',4],['2F-PBTH',2900,'2F-ID06','B','2F-W04',6],
+  ['2F-MBTH',2800,'2F-ID05','A','2F-W03',7],['3F-PBTH',trial.height,tile.door,'B','3F-W03',10]
+ ]){
+  const [l,b]=db.rooms[id].measured,third=id==='3F-PBTH',first=id==='1F-BTH';
+  const bottom=[[l,b]];
+  if(third)bottom.push([pipe.width,pipe.depth,-1,'包管 ']);
+  add('bathFloor',id,'地面（含淋浴区）',page(n),bottom,third?'':'包管占地未扣，待核净占地。');
+  for(const wall of 'ABCD'){
+   const parts=[['AC'.includes(wall)?l:b,height]];
+   let note='';
+   if(wall===doorWall){parts.push(opening(key));if(!first)note=doorNote}
+   if(wall==='D')parts.push([third?trial.windowWidth:800,third?trial.windowHeight:first?1220:1200,-1,win+' ']);
+   if(wall==='A'){
+    if(third)parts.push([pipe.width,height,-1,'包管背面 ']);
+    else note+='包管遮挡及展开面待核。';
+   }
+   add('bathWall',id,wall+' 墙',page(n),parts,note);
+  }
+  if(third)add('bathWall',id,'包管外露面',page(n),[[pipe.width,height],[pipe.depth,height,2]],'暂按通高、正面及两侧外露。');
+  else add('bathWall',id,'包管展开调整',page(n),null,'核实占地、遮墙和外露面后同步修正地面与墙面。');
+  add('bathWall',id,'洞口收边',page(n),null,key+' 与 '+win+' 侧壁、窗台等贴砖范围及深度待核。共用门洞收边仅在此登记。');
+ }
+ const high=3300,low=2500;
+ add('kitchen',kit,'A 北墙',page(2),[[kWide,low]],'暂借南墙宽。'+kNote);
+ add('kitchen',kit,'B 东墙',page(2),[[kEast,high],[e.band,e.drop,-1,'低顶 '],[e.width,e.height,-1,'1F-W08 ']],kNote);
+ add('kitchen',kit,'C 南墙',page(2),[[kWide,high],[s.width,s.height,-1,'通客厅 ']],'洞高为贴砖前记录，待统一起算面并核封板。');
+ add('kitchen',kit,'D 西墙',page(2),[[kWest,high],[e.band,e.drop,-1,'低顶 '],[w.width,w.height,-1,'1F-ID04 ']],'门右按实测 '+w.right+' mm。'+kNote);
+ add('kitchen',kit,'门窗与通道收边',page(2),null,'待核洞口侧壁及窗台铺贴范围与深度。');
+ add('wash',laundry,'A 短墙',page(3),[[2810,3150],opening('1F-ID03')],'原图短墙长度及门边距待核。');
+ add('wash',laundry,'C 墙',page(3),[[ll,3150]]);
+ add('wash',laundry,'D 西墙',page(3),[[lw,3150],[1100,1840,-1,'1F-W03 ']]);
+ add('wash',laundry,'西窗收边',page(3),null,'待核窗侧壁及窗台贴砖范围。');
+ const h=3030;
+ add('wash',hall,'洗手池 A 墙',page(9),[[bl,h]],'按对墙同长估算，待核实际墙段。');
+ add('wash',hall,'洗手池 B 墙',page(9),null,'排砖宽 '+bw+'，柱深 '+post.depth+'，待核开口及实际贴砖范围。');
+ add('wash',hall,'洗手池 C 南墙',page(9),[[bl,h],[1580,1840,-1,'3F-W02 '],[post.width,h,-1,'柱背 ']],'按批注归属扣窗，登记归属不同。柱暂按通高。');
+ add('wash',hall,'洗手池柱面',page(9),[[post.width,h],[post.depth,h]],'暂按角柱正面与一侧，待核与 B 墙交接。');
+ add('wash',hall,'洗手池 D 墙',page(9),[[bw,h],opening(tile.door)],doorNote);
+ add('wash',hall,'洗手池窗边',page(9),null,'待核窗侧壁及窗台贴砖范围。');
+
+ for(const id of ['2F-BAL1','2F-LDY','2F-BAL2','3F-BAL3','3F-BAL4','3F-TER']){
+  const terrace=id==='3F-TER',src=page(id[0]==='2'?5:8);
+  if(terrace){
+   add('outside',id,'连续地面',src,[[trial.wing,trial.short,2,'东西段 '],[trial.main,trial.long,1,'中段 ']],'按确认轮廓，无需重测外框。3F-PAV 棚架两柱 610×190、柱墩与门轨只扣实际侵入部分，位置待核。');
+  }else if(id==='2F-BAL2'){
+   add('outside',id,'转折地面',src,null,'长 3880，宽 1510、1780、1970，缺各转折距端点位置，禁用均宽。');
+  }else{
+   const [length,width]=db.rooms[id].measured;
+   add('outside',id,'阳台地面',src,[[length,width]],'按净矩形，柱墩、门轨侵入量待核。');
+  }
+  for(const [label,width] of [['内立面',200],['压顶',terrace?300:200]]){
+   add('curb',id,'防水坎'+label,page(11),null,(label==='压顶'?'宽 ':'高 ')+width+' mm，待核分段净长、转角搭接及柱墩缺口。');
+  }
+ }
+ for(const f of [1,2,3]){
+  const id=f+'F-STA',src=page([0,1,5,8][f]);
+  add('landing',id,'转台',src,[[1200,2420]],'暂按每层一处，待卡米亚补图。');
+  add('tread',id,'踏面',src,null,'净长 1200，进深记录 250–270。核实实际踏面数并剔除转台。');
+  add('riser',id,'立板',src,null,'高度记录 150–160，待补立板净尺寸和数量。');
+  add('stairTrim',id,'楼梯踢脚线','12-07 踢脚线算量',null,'按实际贴砖侧数、分级与转台收口核量，不用成品砖整片面积。');
+ }
+ return {groups,rows};
+}
+
+// 独立于三维网格和个人草稿。按用途拆分，未核实同款前不合并原砖。
+(()=>{
+ const {rows,groups}=tileLedger(DB);
+ const dlg=$('tileDialog'),scope=$('tileScope'),filter=$('tileStatus'),list=$('tileList');
+ const room=id=>id+' '+DB.rooms[id].name;
+ const fmt=(n,digits=2)=>(n/1e6).toFixed(digits);
+ const sum=a=>a.reduce((s,r)=>s+r.net,0);
+ const statuses=['可算','暂估','待补'];
+ const matching=()=>rows.filter(r=>r.id.startsWith(scope.value)&&(!filter.value||r.status===filter.value));
+ for(const id of [...new Set(rows.map(r=>r.id))].sort())scope.add(new Option(room(id),id));
+ function render(){
+  const current=matching(),counts=statuses.map(s=>current.filter(r=>r.status===s).length);
+  $('tileCounts').textContent=counts.map((n,i)=>statuses[i]+' '+n+' 项').join('　·　');
+  list.replaceChildren();
+  if(!current.length)list.textContent='此范围没有符合条件的项目。';
+  $('tileCSV').disabled=!current.length;
+  for(const [key,[name,spec]] of Object.entries(groups)){
+   const items=current.filter(r=>r.group===key);
+   if(!items.length)continue;
+   const known=items.filter(r=>r.net!==null),missing=items.length-known.length;
+   const estimated=known.filter(r=>r.reason),fixed=known.filter(r=>!r.reason);
+   const length=known.reduce((s,r)=>s+r.length,0);
+   let title=known.length?fmt(sum(known))+' ㎡':'待补';
+   const parts=[];
+   if(fixed.length)parts.push('可算 '+fmt(sum(fixed)));
+   if(estimated.length)parts.push('暂估 '+fmt(sum(estimated)));
+   if(missing)parts.push('待补 '+missing+' 项');
+   if(length)parts.unshift('净长 '+length/1000+' m');
+   const el=document.createElement('details');
+   el.dataset.tile=key;
+   el.open=scope.value.length>2||filter.value==='待补';
+   el.innerHTML='<summary><span><b>'+name+'</b><small>'+spec+'</small></span>'+
+    '<span class="tileAmount"><strong>'+title+'</strong><small>'+parts.join(' · ')+'</small></span></summary>';
+   for(const r of items){
+    const line=document.createElement('div');
+    line.className='tileLine';
+    line.innerHTML='<div><b>'+room(r.id)+' · '+r.face+'</b><p>'+(r.formula?esc(r.formula)+'　':'')+
+     '<small>'+r.source+'</small></p>'+(r.reason?'<p class="tileNote">'+esc(r.reason)+'</p>':'')+'</div>'+
+     '<div class="tileValue"><b>'+ (r.net===null?'待补':fmt(r.net,4)+' ㎡')+'</b>'+
+     '<small>'+r.status+(r.net===null?' · 未计入':'')+'</small><button type="button" data-room="'+r.id+'">看空间 ↗</button></div>';
+    el.append(line);
+   }
+   list.append(el);
+  }
+  list.scrollTop=0;
+ }
+ list.onclick=event=>{
+  const id=event.target.closest('button')?.dataset.room;
+  if(!id)return;
+  dlg.close();choose(id,true);frame('top');
+  say(room(id)+' · 仅定位，算量按铺贴记录');
+ };
+ $('tileCSV').onclick=()=>{
+  const fields=[['空间编号','空间名称','用砖部位','规格与做法（mm）','铺贴面','状态','加项面积（㎡）','扣减面积（㎡）','本行净面积（㎡，不含备损）','净长（m）','计算式（尺寸 mm）','依据（2026 年）','待核内容']];
+  for(const r of matching())fields.push([r.id,DB.rooms[r.id].name,...groups[r.group],r.face,r.status,
+   ...[r.gross,r.deduct,r.net].map(x=>x===null?'':x/1e6),r.length===null?'':r.length/1000,r.formula,r.source,r.reason]);
+  const csv=fields.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  download('瓷砖铺贴面积明细_'+(scope.value||'全屋')+'_'+(filter.value||'全部状态')+'_20261215.csv','\uFEFF'+csv);
+ };
+ scope.onchange=filter.onchange=render;
+ $('tileReset').onclick=()=>{scope.value=filter.value='';render()};
+ $('tileClose').onclick=()=>dlg.close();
+ dlg.onkeydown=e=>e.stopPropagation();
+ function openTiles(){
+  const id=selected.split(':').find(k=>rows.some(r=>r.id===k));
+  scope.value=id||'';filter.value='';
+  render();dlg.showModal();
+ }
+ $('tileOpen').onclick=openTiles;
+ if(location.hash==='#tiles')openTiles();
+ window.addEventListener('hashchange',()=>{if(location.hash==='#tiles'&&!dlg.open)openTiles()});
+})();
+</script>
+<script>// 木纹通铺使用草模坐标，不把示意边界回填给面积底表。局部原点为本层主体净空西北角。
+function woodOutline(db,f){
+ const west=200,north=10800,W=12600,D=f===3?5400:10600;
+ const blocks=[],doors=[],rooms=[];
+ const local=([x,y,u,v])=>[x-west,north-v,u-west,north-y];
+ function block(rect){
+  const [x,y,u,v]=local(rect),q=[Math.max(0,x),Math.max(0,y),Math.min(W,u),Math.min(D,v)];
+  if(q[2]>q[0]&&q[3]>q[1])blocks.push(q);
+ }
+ if(f<3)block([4200,200,8800,620]);
+ block([f===1?8590:8600,8200,12800,10800]);
+ if(f===1)block([200,5200,3000,7100]);
+ if(f===2){block([200,3800,3000,5200]);block([200,5400,1900,6900])}
+ if(f===3){
+  block([200,5400,1870,6900]);
+  const p=db.basinPost;
+  block([p.centerX-p.width/2,p.south,p.centerX+p.width/2,p.south+p.depth]);
+ }
+ const passageIds=[[],['1F-ID01','1F-ID02','1F-ID04'],['2F-ID01','2F-ID02','2F-ID03','2F-ID04'],['3F-ID01','3F-ID02']][f];
+ for(const wall of db.walls.filter(w=>w.f===f)){
+  const {start,end,c,thickness}=wall,r=thickness/2;
+  const rect=(a,b)=>wall.axis==='x'?[a,c-r,b,c+r]:[c-r,a,c+r,b];
+  const through=wall.openings.filter(op=>passageIds.includes(op[0]));
+  if(wall.passage)through.push(['厨房通道',...wall.passage]);
+  let from=start;
+  for(const [id,m,w] of through.sort((a,b)=>a[1]-b[1])){
+   block(rect(from,m-w/2));from=m+w/2;
+   doors.push({id,box:local(rect(m-w/2,from))});
+  }
+  block(rect(from,end));
+ }
+ if(doors.length!==passageIds.length+(f===1?1:0))throw Error('通铺门洞归属待核');
+ for(const [id,room] of Object.entries(db.rooms)){
+  if(+id[0]!==f||/BTH|BAL|POR|TER|STA|ROOF|2F-LDY/.test(id))continue;
+  rooms.push({id,name:room.name,box:local(room.box)});
+ }
+ // 只为跨区切件归属和定位补充连通口；不将额外矩形重复计入面积。
+ const extra=(id,q)=>rooms.push({id,box:local(q)});
+ if(f===1){
+  extra('1F-LIV',[8800,200,12800,620]);extra('1F-LIV',[4400,5200,12800,5210]);
+  extra('1F-DIN',[3000,5200,4400,6900]);extra('1F-LDY',[4200,3800,4400,5200]);
+ }
+ if(f===2){extra('2F-HAL',[3000,3800,4400,5200]);extra('2F-MBR',[1900,5400,4200,6900])}
+ if(f===3)extra('3F-HAL',[1870,5400,4400,6900]);
+ return {west,north,W,D,blocks,rooms,doors};
+}
+
+function wholeTileJobs(db){
+ const jobs={};
+ const add=(key,type,label,attrs={})=>jobs[key]={key,type,label,...attrs};
+ for(let f=1;f<=3;f++)add('wood'+f,'wood',f+'F 整层木纹通铺',{f,...woodOutline(db,f)});
+ for(const [key,h,wall,door,doorH,left,sill,windowH] of [
+  ['1F-BTH',2900,'C',820,1960,55,1460,1220],
+  ['2F-PBTH',2900,'B',800,2000,265,1540,1200],
+  ['2F-MBTH',2800,'A',800,2000,1040,1550,1200]]){
+  const [W,D]=db.rooms[key].measured;
+  add(key,'bath',key+' '+db.rooms[key].name,{W,D,h,wall,door,doorH,left,sill,windowH});
+ }
+ add('bath','bath','3F-PBTH 三层公卫',{original:true});
+ add('1F-KIT','wall','1F-KIT 厨房墙面',{W:4010,D:2790,h:3300});
+ add('1F-LDY','wall','1F-LDY 洗晾角墙面',{W:4230,D:1370,h:3150});
+ add('3F-HAL','wall','3F-HAL 休闲厅洗手池墙面',{W:2500,D:1500,h:3030});
+ for(const id of ['2F-BAL1','2F-LDY','2F-BAL2','3F-BAL3','3F-BAL4']){
+  const [length,width]=db.rooms[id].measured||[3880,null];
+  add(id,'balcony',id+' '+db.rooms[id].name,{W:id==='2F-BAL2'?length:width,D:id==='2F-BAL2'?1970:length});
+ }
+ add('terrace','terrace','3F-TER 露台',{original:true});
+ for(const id of ['1F-STA','2F-STA','3F-STA'])add(id,'stair',id+' '+db.rooms[id].name+' · 转台',{W:1200,D:2420});
+ const ledger=tileLedger(db).rows;
+ for(let f=1;f<=3;f++){
+  const lines=ledger.filter(r=>r.group==='skirt'&&r.length&&+r.id[0]===f);
+  add('skirt'+f,'skirt',f+'F 房间踢脚线',{f,lines,W:Math.max(...lines.map(r=>r.length)),D:lines.length*200});
+ }
+ return jobs;
+}
+
+function wholeDefaults(job){
+ const outside=['balcony','terrace'].includes(job.type),wood=job.type==='wood';
+ return {layout:job.key==='bath'?'pipe':outside||wood?'edge':'balanced',
+  firstX:outside||wood?1200:598,firstY:wood?200:outside?600:1200,gap:outside?3:2,
+  kerf:3,reserve:5,pipeX:1200,windowY:job.D?(job.D-800)/2:350,sill:job.sill||1560,
+  doorH:job.doorH||2000,cross:'vertical',doorLeft:job.left||0,pattern:'400',
+  run:'',rise:'',corner1:'',corner2:'',curbLength:'',curbWidth:job.key==='terrace'?300:200};
+}
+
+// 现场缺项不自动补齐。南向转折仅在输入两处分段位置后按指定阶梯假设试排。
+function buildWholeFaces(db,job,o,api){
+ const {face,axis,mirror,clip,offset}=api,{type,key,W,D,h:H}=job;
+ const g=o.gap;
+ const vertical=(len,height=1200)=>mirror(axis(len,height,height),len);
+ const band=(id,name,w,holes=[],origin=[0,0],delta=[1,0],height=H,rows=vertical(height))=>
+  face(id,name,w,height,600,1200,axis(w,600,offset(o.firstX,600)),rows,holes,origin,delta);
+ if(type==='wood'){
+  const xs=axis(W,1200,offset(o.firstX,1200)),ys=axis(D,200,offset(o.firstY,200));
+  const cycle=+o.pattern===400?3:4;
+  const rows=ys.map((_,i)=>{
+   const n=i%cycle;
+   if(n===0)return xs;
+   let first=(xs[0][1]+n*(+o.pattern))%1200;
+   if(first===0||first>1200)first=1200;
+   return axis(W,1200,first);
+  });
+  const f=face('F',job.label,W,D,1200,200,xs,ys,job.blocks,[0,0],[1,0],rows);
+  const overlap=(r,s)=>r[2]>s[0]&&r[0]<s[2]&&r[3]>s[1]&&r[1]<s[3];
+  for(const t of f.tiles){
+   const tags=job.rooms.concat(job.doors).filter(r=>t.rects.some(s=>overlap(s,r.box)));
+   t.zones=[...new Set(tags.map(r=>r.id))].join(' / ')||'连通区';
+  }
+  return;
+ }
+ if(type==='skirt'){
+  job.lines.forEach((r,i)=>{
+   const f=face('S'+(i+1)+'-',r.id+' '+db.rooms[r.id].name+' '+r.face,r.length,100,1200,100,
+    axis(r.length,1200,null),[[0,100]]);
+   f.flat=true;f.shift=i*200;f.zone=r.id;
+  });
+  return;
+ }
+ if(type==='stair'||type==='balcony'){
+  const stair=type==='stair',holes=[];
+  if(key==='2F-BAL2'){
+   const {corner1:a,corner2:b}=o;
+   if(!(a>0&&a<b&&b<W))throw Error('请先输入西侧两处转折距西端的距离，且第二处大于第一处');
+   if(b>=W/2)throw Error('此试排仅支持左右对称且中段有净宽的假设');
+   holes.push([0,1510,a,D],[a,1780,b,D],[W-a,1510,W,D],[W-b,1780,W-a,D]);
+  }
+  const tw=stair?600:1200,th=stair?1200:600;
+  face('F',stair?'转台':'阳台地面',W,D,tw,th,axis(W,tw,offset(o.firstX,tw)),axis(D,th,offset(o.firstY,th)),holes);
+  return;
+ }
+ if(type==='wall'){
+  if(key==='1F-KIT'){
+   const {east:e,south:s,west:w}=db.kitchen,lo=H-e.drop,ww=w.left+w.width+w.right;
+   band('A','A 北墙 · 低顶',W,[],[0,0],[1,0],lo,clip(vertical(H),H-lo,H)).top=lo;
+   band('B','B 东墙',D,[[0,0,e.band,e.drop],[e.left,H-e.sill-e.height,e.left+e.width,H-e.sill]],[W,0],[0,1]);
+   band('C','C 南墙',W,[[s.left,H-s.height,s.left+s.width,H]],[W,D],[-1,0]);
+   band('D','D 西墙',ww,[[ww-e.band,0,ww,e.drop],[w.left,H-w.height,w.left+w.width,H]],[0,D],[0,-1]);
+  }else if(key==='1F-LDY'){
+   const m=2700-55-820;
+   band('A','A 北侧短墙',2810,[[m,H-1960,m+820,H]]);
+   band('C','C 南墙',W,[],[W,D],[-1,0]);
+   band('D','D 西墙',D,[[135,H-820-1840,1235,H-820]],[0,D],[0,-1]);
+  }else{
+   const {width:w,depth:d}=db.basinPost;
+   band('A','A 北墙',W);
+   band('C','C 南墙',W,[[0,0,w,H],[W-60-1580,H-820-1840,W-60,H-820]],[W,D],[-1,0]);
+   band('D','D 西墙',D,[[560,H-o.doorH,1360,H]],[0,D],[0,-1]);
+   band('P','柱正面',w,[],[W,D-d],[-1,0]);
+   band('L','柱西侧',d,[],[W-w,D-d],[0,1]);
+  }
+  return;
+ }
+ if(type==='bath'){
+  const {wall,door,windowH}=job,{doorLeft:left,doorH,sill,windowY}=o;
+  if(left<0||left+door>(wall==='B'?D:W)||doorH>H||sill+windowH>H||windowY+800>D)
+   throw Error('门窗超出对应墙面');
+  const xs=axis(W,600,offset(o.firstX,600)),ys=axis(D,1200,offset(o.firstY,1200));
+  const levels=vertical(H),cross=o.cross==='horizontal';
+  const sx=cross?ys:ys.flatMap(([a,b])=>b-a<=600?[[a,b]]:[[a,(a+b-g)/2],[(a+b+g)/2,b]]);
+  const sy=cross?vertical(H,600):levels,tw=cross?1200:600,th=cross?600:1200;
+  const opening=id=>id===wall?[[left,H-doorH,left+door,H]]:[];
+  face('F','卫生间地面',W,D,600,1200,xs,ys);
+  face('A','A 北墙',W,H,600,1200,xs,levels,opening('A'));
+  face('B','B 东墙',D,H,tw,th,sx,sy,opening('B'),[W,0],[0,1]);
+  face('C','C 南墙',W,H,600,1200,mirror(xs,W),levels,opening('C'),[W,D],[-1,0]);
+  face('D','D 西墙',D,H,tw,th,mirror(sx,D),sy,[[D-windowY-800,H-sill-windowH,D-windowY,H-sill]],[0,D],[0,-1]);
+ }
+}
+
+// 整栋预览独立于 house。仅用试排件生成显示层，模型内对位不回写任何算量。
+function setupTileProjection(jobs,settings){
+ const root=new T.Group(),off=document.createElement('button');
+ root.name='全屋铺贴预览';root.visible=false;scene.add(root);
+ off.id='finishOff';off.textContent='退出铺贴预览';off.hidden=true;$('stage').append(off);
+ const buckets=new Map(),materials=new Map();
+ let active=false;
+ // 固定纹理种子。木纹顺长边，颜色只用于比对铺向。
+ function material(kind){
+  if(materials.has(kind))return materials.get(kind);
+  const wood=kind==='wood',c=document.createElement('canvas');
+  c.width=512;c.height=wood?128:256;
+  const ctx=c.getContext('2d'),img=ctx.createImageData(c.width,c.height);
+  let seed=365;
+  const rnd=()=>((seed=1664525*seed+1013904223>>>0)/4294967296);
+  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+   const row=y+1.8*Math.sin(x*.016+y*.027)+.7*Math.cos(x*.04-y*.063);
+   const noise=wood?4*Math.sin(row*.55)+3*Math.sin(row*2.3)+2*Math.cos(row*1.18)+10*(rnd()-.5):
+    2*Math.sin(x*.04+y*.028)+1.7*Math.cos(x*.022-y*.045)+5*(rnd()-.5);
+   const i=(y*c.width+x)*4;
+   for(let k=0;k<3;k++)img.data[i+k]=237+noise;
+   img.data[i+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+  const map=new T.CanvasTexture(c);
+  map.wrapS=map.wrapT=T.RepeatWrapping;map.colorSpace=T.SRGBColorSpace;
+  const m=new T.MeshStandardMaterial({map,vertexColors:true,roughness:.86,side:T.DoubleSide});
+  materials.set(kind,m);return m;
+ }
+ function batch(f,kind,layer){
+  const key=f+kind+layer;
+  if(!buckets.has(key))buckets.set(key,{f,kind,layer,points:[],colors:[],uv:[],lines:[]});
+  return buckets.get(key);
+ }
+ function paint(b,rects,edges,P,code,tw,th){
+  let i=19;
+  for(const c of code)i=(31*i+c.charCodeAt(0))%99991;
+  const wood=b.kind==='wood',color=new T.Color(({wood:0xd2ac82,wall:0xeee6d8,bath:0xd5d3c8,stone:0xb5b4a8,stair:0xcdc3ac})[b.kind]);
+  color.multiplyScalar((wood?.81:.94)+(i*73%100)/100*(wood?.32:.10));
+  for(const [a,y,u,v] of rects){
+   for(const [x,z] of [[a,y],[u,v],[u,y],[a,y],[a,v],[u,v]]){
+    b.points.push(...P(x,z).toArray());b.colors.push(...color.toArray());b.uv.push(x/tw+i*.17,z/th+i*.31);
+   }
+  }
+  for(const [a,y,u,v] of edges)b.lines.push(...P(a,y).toArray(),...P(u,v).toArray());
+ }
+ function panel(b,w,h,P,id){
+  paint(b,[[0,0,w,h]],[[0,0,w,0],[w,0,w,h],[w,h,0,h],[0,h,0,0]],P,id,1200,600);
+ }
+ // 立面根据实际墙网格裁去预览门窗范围，避免试排尺寸覆盖已有开口。
+ function masks(f,along,c,start,sign,top){
+  const out=[];
+  DB.walls.forEach((w,i)=>{
+   if(w.f!==f||w.axis!==along||Math.abs(Math.abs(w.c-c)-w.thickness/2)>1)return;
+   for(const m of objects['wall:'+i].children){
+    const mid=along==='x'?6500+m.position.x*1000:4750-m.position.z*1000;
+    const half=(along==='x'?m.scale.x:m.scale.z)*500;
+    const z=m.position.y*1000-lev(f),dz=m.scale.y*500;
+    out.push([(mid-start)*sign-half,top-z-dz,(mid-start)*sign+half,top-z+dz]);
+   }
+  });
+  return out;
+ }
+ function surface(job,plan){
+  const key=job.key,id=key==='bath'?'3F-PBTH':key==='terrace'?'3F-TER':key;
+  const f=job.f||+id[0],z=lev(f),wood=job.type==='wood';
+  const [a,b,u,v]=wood?[200,10800-plan.D,12800,10800]:key==='3F-HAL'?[1870,5400,4370,6900]:DB.rooms[id].box;
+  for(const face of plan.faces){
+   if(face.sample)continue;
+   const ground=face.id==='F',wall=!ground;
+   const layer=ground?'空间':'内墙';
+   const kind=wood?'wood':wall?'wall':job.type==='bath'?'bath':'stone';
+   const target=batch(f,kind,layer),top=face.top||plan.H;
+   let map,boxes;
+   if(ground){
+    const dx=(u-a)/plan.W,dy=(v-b)/plan.D;
+    // 露台按三段排砖轮廓对齐北沿，保留外缘示意差异。
+    map=key==='terrace'?(x,y)=>pos(6500-plan.W/2+x,5200-y,z+12):
+     (x,y)=>pos(a+x*dx,v-y*dy,z+12);
+   }else{
+    const [ox,oy]=face.origin,[dx,dy]=face.delta;
+    const radius=3;
+    const sx=face.id==='B'?u:a+ox,sy=face.id==='C'?b:v-oy;
+    map=(x,y)=>pos(sx+dx*x-dy*radius,sy-dy*x-dx*radius,z+top-y+8);
+    if('ABCD'.includes(face.id))boxes=masks(f,dx?'x':'y',dx?sy:sx,dx?sx:sy,dx||-dy,top);
+   }
+   for(const t of face.tiles){
+    let rects=t.rects,edges=t.edges;
+    if(boxes){
+     rects=rects.flatMap(([l,t,r,b])=>boxes.map(([x,y,u,v])=>[Math.max(l,x),Math.max(t,y),Math.min(r,u),Math.min(b,v)]))
+      .filter(([x,y,u,v])=>u-x>.1&&v-y>.1);
+     edges=rects.flatMap(([x,y,u,v])=>[[x,y,u,y],[u,y,u,v],[u,v,x,v],[x,v,x,y]]);
+    }
+    paint(target,rects,edges,map,id+t.code,face.tw,face.th);
+   }
+  }
+ }
+ function stairs(job,plan){
+  const f=+job.key[0],target=batch(f,'stair','结构');
+  objects['stair'+f].children.forEach((m,i)=>{
+   const w=m.scale.x*1000,d=m.scale.z*1000,x=m.position.x*1000+6500-w/2,
+    y=4750-m.position.z*1000+d/2,z=(m.position.y+m.scale.y/2)*1000;
+   if(m.name==='楼梯转台'){
+    for(const t of plan.tiles)paint(target,t.rects,t.edges,(a,b)=>pos(x+a*w/plan.W,y-b*d/plan.D,z+2),t.code,600,1200);
+   }else{
+    panel(target,d,w,(a,b)=>pos(x+b,y-a,z+2),'踏步'+i);
+    const stepX=i<DB.stair.landingStep-1?x-1:x+w+1;
+    panel(target,d,m.scale.y*1000,(a,b)=>pos(stepX,y-a,z-b),'立板'+i);
+   }
+  });
+ }
+ function skirts(job){
+  const f=job.f,z=lev(f),target=batch(f,'wood','内墙');
+  // 按可见墙脚示意；柜体未建模，柜背长度不能从显示层取量。
+  const eligible=new Set(job.lines.map(r=>r.id));
+  DB.walls.forEach((w,i)=>{
+   if(w.f!==f)return;
+   for(const m of objects['wall:'+i].children){
+    if(Math.abs((m.position.y-m.scale.y/2)*1000-z)>1)continue;
+    const hor=w.axis==='x',mid=hor?6500+1000*m.position.x:4750-1000*m.position.z;
+    const half=(hor?m.scale.x:m.scale.z)*500;
+    for(const id of eligible){
+     const [x,y,u,v]=DB.rooms[id].box;
+     for(const side of [-1,1]){
+      const c=w.c+side*w.thickness/2;
+      if(Math.abs(c-(hor?(side===1?y:v):(side===1?x:u)))>1)continue;
+      const end=Math.min(mid+half,hor?u:v);
+      for(let l=Math.max(mid-half,hor?x:y);l<end;l+=1202){
+       const at=c+side*4;
+       panel(target,Math.min(1200,end-l),100,(a,b)=>hor?pos(l+a,at,z+112-b):pos(at,l+a,z+112-b),id+l);
+      }
+     }
+    }
+   }
+  });
+ }
+ function rebuild(){
+  for(const m of root.children){m.geometry.dispose();if(m.isLineSegments)m.material.dispose()}
+  root.clear();buckets.clear();
+  for(const j of Object.values(jobs)){
+   const o=settings[j.key];
+   if(j.key==='2F-BAL2'&&(!o.corner1||!o.corner2))continue;
+   if(j.type==='skirt'){skirts(j);continue}
+   const plan=trialPlan(DB,j.key==='terrace',o,j);
+   if(j.type==='stair')stairs(j,plan);else surface(j,plan);
+  }
+  for(const b of buckets.values()){
+   const geometry=new T.BufferGeometry();
+   for(const [key,values,n] of [['position',b.points,3],['color',b.colors,3],['uv',b.uv,2]])
+    geometry.setAttribute(key,new T.Float32BufferAttribute(values,n));
+   geometry.computeVertexNormals();
+   const m=new T.Mesh(geometry,material(b.kind));m.receiveShadow=true;
+   const lines=new T.BufferGeometry();lines.setAttribute('position',new T.Float32BufferAttribute(b.lines,3));
+   const edge=new T.LineSegments(lines,new T.LineBasicMaterial({color:0x665742,transparent:true,opacity:.42,depthWrite:false}));
+   for(const obj of [m,edge]){obj.userData={f:b.f,layer:b.layer};root.add(obj)}
+  }
+  buckets.clear();
+ }
+ window.syncTileProjection=()=>{
+  root.visible=active&&!solo&&!checking&&!ceilingMenu.value&&!kitchenFace;
+  if(!root.visible)return;
+  for(const m of root.children){
+   const {f,layer}=m.userData;
+   m.visible=(!floor||floor===f)&&vis[layer]&&(layer!=='内墙'||(!ghost&&vis['外墙']));
+   m.position.y=spread?(f-1)*3.65:0;
+  }
+ };
+ off.onclick=()=>{active=false;off.hidden=true;draw()};
+ return {open(job){
+  const f=job.f||(job.original?3:+job.key[0]);
+  switchFloor(f);
+  rebuild();active=true;off.hidden=false;
+  vis['空间']=vis['结构']=vis['外墙']=vis['内墙']=true;
+  refresh();frame('top');
+  say('铺贴预览 · 墙地按草模对位，色调和尺寸仅供比较');
+ }};
+}
+
+// 每个面在局部平面上裁切。地面从西北向东、南；墙面从室内朝墙，左上起算。单位 mm。
+function trialPlan(db,terrace,opt,job=null){
+ const extra=job&&!job.original;
+ const src=trialSource(db),{wing,main,short,long,pipe,north,door,windowHeight,windowWidth}=src;
+ const W=extra?job.W:terrace?2*wing+main:src.width,D=extra?job.D:terrace?long:src.depth,H=extra?(job.h||0):src.height;
+ const {gap:g,kerf,reserve,layout,pipeX,sill,windowY,doorH}=opt;
+ if(![g,kerf,reserve].every(Number.isFinite)||g<1||g>6||kerf<0||kerf>8||reserve<0||reserve>30)
+  throw Error('请核对砖缝、锯缝与备用比例');
+ if(!extra&&!terrace&&(![pipeX,sill,windowY,doorH].every(Number.isFinite)||pipeX<=0||pipeX+pipe.width>=W||
+   sill<0||sill+windowHeight>H||windowY<0||windowY+windowWidth>D||doorH<1||doorH>H))
+  throw Error('门窗或包管超出墙面范围');
+ const area=([a,b,c,d])=>(c-a)*(d-b);
+ function subtract([a,b,c,d],[x,y,u,v]){
+  const l=Math.max(a,x),t=Math.max(b,y),r=Math.min(c,u),s=Math.min(d,v);
+  if(l>=r||t>=s)return [[a,b,c,d]];
+  return [[a,b,c,t],[a,s,c,d],[a,t,l,s],[r,t,c,s]].filter(q=>area(q)>0);
+ }
+ // 门、窗、包管可能把同一格切成不相连的两块。相连的 L/U 形只算一块。
+ function connected(p,q){
+  const x=Math.min(p[2],q[2])-Math.max(p[0],q[0]),y=Math.min(p[3],q[3])-Math.max(p[1],q[1]);
+  return x>=0&&y>=0&&(x>0||y>0);
+ }
+ function components(rest){
+  const sets=[];
+  while(rest.length){
+   const set=[rest.pop()];
+   for(const rect of set)for(let i=rest.length-1;i>=0;i--)
+    if(connected(rect,rest[i]))set.push(...rest.splice(i,1));
+   sets.push(set);
+  }
+  return sets;
+ }
+ // 取矩形并集的真实边界。内部相接的线段抵消，不能显示成额外砖缝。
+ function outline(rects){
+  const lines=new Map();
+  for(const [x,y,u,v] of rects){
+   for(const [dir,c,a,b] of [['x',x,y,v],['x',u,y,v],['y',y,x,u],['y',v,x,u]]){
+    const key=dir+c;
+    if(!lines.has(key))lines.set(key,{dir,c,ends:[]});
+    lines.get(key).ends.push(a,b);
+   }
+  }
+  const edges=[];
+  for(const {dir,c,ends} of lines.values()){
+   // 同一直线上连续的外边合成一段，避免把内部裁切节点当成真实窄边。
+   const odd=new Set();
+   for(const v of ends)if(odd.has(v))odd.delete(v);else odd.add(v);
+   ends.splice(0,ends.length,...[...odd].sort((a,b)=>a-b));
+   for(let i=0;i<ends.length;i+=2){
+    const a=ends[i],b=ends[i+1];
+    if(a!==b)edges.push(dir==='x'?[c,a,c,b]:[a,c,b,c]);
+   }
+  }
+  return edges;
+ }
+ // 对称时两头均分一片余量与一片整砖，避免自动生成极窄封边。
+ function axis(len,size,offset){
+  const n=Math.ceil((len+g)/(size+g));
+  const first=offset??(n===1?len:(len-(n-2)*size-(n-1)*g)/2);
+  if(!Number.isFinite(first)||first<=0||first>size)throw Error('首砖尺寸必须在原砖范围内');
+  const spans=[];
+  for(let a=first-size;a<len;a+=size+g)spans.push([Math.max(a,0),Math.min(a+size,len)]);
+  if(spans.at(-1)[1]!==len)throw Error('末端落在砖缝中，请调整首砖尺寸');
+  return spans;
+ }
+ const fw=terrace?1200:600,fh=terrace?600:1200;
+ const offset=(v,max)=>layout==='edge'?max:layout==='custom'?v:null;
+ // 让包管西边落在砖缝左沿，避免从西边整砖起排时包管正面只剩数毫米。
+ const aligned=layout==='pipe'&&!terrace;
+ const first=pipeX%(fw+g);
+ const xs=extra?[]:axis(W,fw,aligned?(first===0||first>fw?fw:first):offset(opt.firstX,fw));
+ const ys=extra?[]:axis(D,fh,aligned?fh:offset(opt.firstY,fh));
+ const mirror=(spans,len)=>spans.map(([a,b])=>[len-b,len-a]).reverse();
+ const clip=(spans,a,b)=>spans.filter(([x,y])=>x<b&&y>a).map(([x,y])=>[Math.max(a,x)-a,Math.min(b,y)-a]);
+ const faces=[],tiles=[];
+ function face(id,label,w,h,tw,th,xx,yy,holes=[],origin=[0,0],delta=[1,0],rowSpans=null){
+  const f={id,label,w,h,tw,th,xx,yy,holes,origin,delta,tiles:[],surface:w*h-holes.reduce((s,q)=>s+area(q),0)};
+  faces.push(f);
+  if(rowSpans){
+   let body=[[0,0,w,h]];
+   for(const q of holes)body=body.flatMap(r=>subtract(r,q));
+   f.surface=body.reduce((s,r)=>s+area(r),0);
+   f.rowSpans=rowSpans;
+  }
+  for(const [i,[y,v]] of yy.entries())for(const [x,u] of rowSpans?rowSpans[i]:xx){
+   let parts=[[x,y,u,v]];
+   for(const hole of holes)parts=parts.flatMap(r=>subtract(r,hole));
+   for(const rects of components(parts)){
+    const min=i=>Math.min(...rects.map(q=>q[i])),max=i=>Math.max(...rects.map(q=>q[i]));
+    const a=min(0),b=min(1),width=max(2)-a,height=max(3)-b;
+    const net=rects.reduce((s,q)=>s+area(q),0),notch=net!==width*height;
+    if(!notch)rects.splice(0,rects.length,[a,b,a+width,b+height]);
+    const edges=outline(rects);
+    const minEdge=Math.min(...edges.map(([x,y,u,v])=>u-x+v-y));
+    const t={edges,minEdge,code:id+String(f.tiles.length+1).padStart(2,'0'),face:id,rects,a,b,width,height,net,notch,
+     full:net===tw*th,narrow:minEdge<100,stock:null};
+    if(width>tw||height>th||net<=0)throw Error('排砖尺寸异常 '+t.code);
+    f.tiles.push(t);tiles.push(t);
+   }
+  }
+  return f;
+ }
+ if(extra)buildWholeFaces(db,job,opt,{face,axis,mirror,offset,clip});
+ else {
+ const right=pipeX+pipe.width,depth=pipe.depth;
+ const holes=terrace?[[0,short,wing,D],[wing+main,short,W,D]]:[[pipeX,0,right,depth]];
+ face('F',terrace?'露台地面':'公卫地面',W,D,fw,fh,xs,ys,holes);
+ if(!terrace){
+  const z=axis(H,1200,1200); // 底部整砖向上排
+  const levels=mirror(z,H);
+  // B、D 墙沿用地面主缝。竖铺时在超过 600 的分段中加一道缝。
+  const cross=opt.cross==='horizontal',sideW=cross?1200:600,sideH=cross?600:1200;
+  const sideY=cross?mirror(axis(H,600,600),H):levels;
+  const sideX=cross?ys:ys.flatMap(([a,b])=>{
+   if(b-a<=600)return [[a,b]];
+   const middle=(a+b)/2;
+   return [[a,middle-g/2],[middle+g/2,b]];
+  });
+  face('A','A 北墙',W,H,600,1200,xs,levels,[[pipeX,0,right,H]]);
+  face('B','B 东墙',D,H,sideW,sideH,sideX,sideY,[[north,H-doorH,north+door,H]],[W,0],[0,1]);
+  face('C','C 南墙',W,H,600,1200,mirror(xs,W),levels,[],[W,D],[-1,0]);
+  face('D','D 西墙',D,H,sideW,sideH,mirror(sideX,D),sideY,
+   [[D-windowY-windowWidth,H-sill-windowHeight,D-windowY,H-sill]],[0,D],[0,-1]);
+  face('P','包管正面',pipe.width,H,600,1200,clip(xs,pipeX,right),levels,[],[pipeX,depth]);
+  face('L','包管西侧',depth,H,600,1200,clip(sideX,0,depth),levels,[],[pipeX,0],[0,1]);
+  face('R','包管东侧',depth,H,600,1200,mirror(clip(sideX,0,depth),depth),levels,[],[right,depth],[0,-1]);
+ }
+ }
+ // 单条防水坎试排不默认推算周长，也不并入地砖。
+ if(job&&['terrace','balcony'].includes(job.type)&&opt.curbLength>0){
+  const length=opt.curbLength;
+  const spans=axis(length,1200,null);
+  for(const [id,name,width] of [['U','防水坎内立面',200],['V','压顶',opt.curbWidth]]){
+   const f=face(id,name,length,width,1200,600,spans,[[0,width]]);
+   f.sample=true;
+  }
+ }
+ // 仅同一面、同向、有一边等长的矩形条两两配对。每片最多两件，不计异形余料。
+ for(const f of faces){
+  for(const [dim,span] of [['width',f.tw],['height',f.th]]){
+   const other=dim==='width'?'height':'width',buckets=new Map();
+   for(const t of f.tiles){
+    if(job?.type==='wood'&&t.narrow)continue;
+    if(t.full||t.notch||t.mate||t[dim]>=span)continue;
+    if(!buckets.has(t[other]))buckets.set(t[other],[]);
+    buckets.get(t[other]).push(t);
+   }
+   for(const strips of buckets.values()){
+    strips.sort((a,b)=>a[dim]-b[dim]);
+    while(strips.length>1){
+     const big=strips.pop(),small=strips[0];
+     if(big[dim]+small[dim]+kerf>span)continue;
+     strips.shift();big.mate=small.code;small.mate=big.code;
+    }
+   }
+  }
+ }
+ const byId=new Map(tiles.map(t=>[t.code,t]));
+ for(const t of tiles)t.stock=t.mate&&byId.get(t.mate).stock||t.code;
+ const names={wood:'木纹地砖',wall:'墙砖',stair:'转台地砖',balcony:'阳台地砖',skirt:'踢脚线条'};
+ const sets=new Map();
+ for(const f of faces){
+  const name=f.sample?'单段防水坎（独立试算）':terrace?'露台地砖':names[job?.type]||
+    ((job?.type==='bath'&&!job.original?'卫生间':'公卫')+(f.id==='F'?'地砖':'墙砖'));
+  if(!sets.has(name))sets.set(name,[]);
+  sets.get(name).push(f);
+ }
+ const groups=[...sets].map(([name,members])=>{
+  const pieces=members.flatMap(f=>f.tiles),unit=members[0].tw*members[0].th;
+  const installed=pieces.reduce((n,t)=>n+t.net,0),surface=members.reduce((n,f)=>n+f.surface,0);
+  const base=pieces.length,paired=new Set(pieces.map(t=>t.stock)).size;
+  const scenario=n=>({count:n,loss:100*(unit*n-installed)/installed,extra:Math.ceil(n*reserve/100)});
+  return {name,installed,surface,whole:pieces.filter(t=>t.full).length,cut:base-pieces.filter(t=>t.full).length,
+   plain:scenario(base),reuse:scenario(paired)};
+ });
+ return {faces,tiles,groups,W,D,H,xs:faces[0].xx,ys:faces[0].yy};
+}
+
+// 独立试排视图，模型定位、正式房屋数据和导出网格保持原样。
+(()=>{
+ const dlg=$('trial'),map=$('trMap'),canvas=$('trCanvas'),pick=$('trFace'),room=$('trRoom');
+ const jobs=wholeTileJobs(DB),settings={},ledger=tileLedger(DB).rows;
+ let job;
+ for(const j of Object.values(jobs)){
+  room.add(new Option(j.label,j.key));settings[j.key]=wholeDefaults(j);
+ }
+ const finish=setupTileProjection(jobs,settings);
+ const inputs=Object.fromEntries(Object.keys(settings.bath).map(k=>[k,$('tr'+k[0].toUpperCase()+k.slice(1))]));
+ let plan,selectedTile,model=false,outside=false;
+ const zoom=$('trZoom');
+ function zoomBox(){
+  if(job.type!=='wood'||!zoom.value)return;
+  const zone=[...job.rooms,...job.doors].find(z=>z.id===zoom.value);
+  if(!zone)return;
+  const [x,y,u,v]=zone.box,pad=zone.name?400:900;
+  return [x-pad,y-pad,u-x+2*pad,v-y+2*pad];
+ }
+ zoom.onchange=drawPlan;
+ const colors=['#9dcab8','#efce8d','#99bddf','#ee9887'];
+ const shade=t=>colors[t.narrow?3:t.mate?2:t.full?0:1];
+ const areaText=n=>(n/1e6).toFixed(4);
+ const size=t=>t.width+' × '+t.height;
+ const face=()=>plan.faces.find(f=>f.id===pick.value);
+ const note=t=>t.notch?'异形外包':t.full?'整砖':'矩形切件';
+ const sections=t=>t.rects.map(([a,b,x,y])=>'('+a+','+b+') '+(x-a)+'×'+(y-b)).join(' ＋ ');
+ const datum='参数仅用于试排，不可直接下料或订货。';
+ function selectPiece(t){
+  selectedTile=t;
+  if(t)$('trIndex').value=t.code;
+  else $('trIndex').selectedIndex=0;
+  if(!t){
+   $('trPiece').innerHTML=model?'拖动旋转，滚轮或双指缩放，点砖查看切割尺寸。'+(!plan.H?'':'<br>朝向镜头的近墙隐藏，便于查看室内。'):'点任一块砖，查看编号、尺寸和可配对的切件。';
+  }else{
+   const f=plan.faces.find(q=>q.id===t.face);
+   const mate=plan.tiles.find(q=>q.code===t.mate);
+   $('trPiece').innerHTML='<b>'+f.label+'　'+(t.zones?t.zones+'　':'')+t.code+'　'+size(t)+' mm</b>　'+note(t)+' · '+areaText(t.net)+' ㎡'+
+    (t.narrow?' · 最短边段 '+t.minEdge+' mm':'')+'<br>'+(t.notch?'分区（左上坐标、宽×高）'+sections(t):'左上坐标 ('+t.a+', '+t.b+') mm')+
+    (mate?'<br><button id="trMate">同片候选 '+mate.code+' · '+size(mate)+'</button>':'')+
+    (model?'<button id="trFlat">查看此面排砖图</button>':'');
+   if(mate)$('trMate').onclick=()=>zoom.value?showCode(mate.code):selectPiece(mate);
+   if(model)$('trFlat').onclick=()=>{pick.value=t.face;changeView(false);selectPiece(t)};
+  }
+  if(model)paint3d();
+  else map.querySelectorAll('[data-code]').forEach(el=>{
+   const code=el.dataset.code;
+   el.setAttribute('fill',code===t?.code?'#3e766b':code===t?.mate?'#529ae0':el.dataset.color);
+   el.querySelector('text')?.setAttribute('fill',code===t?.code?'white':'#193e35');
+  });
+ }
+ function drawPlan(){
+  const f=face(),floor=f.id==='F',side=f.id==='L'||f.id==='R';
+  const wood=job.type==='wood',strip=f.flat||f.sample;
+  const margin=wood?560:strip?270:outside?Math.min(450,f.w*.08):155,fs=wood?104:strip?65:outside?Math.min(147,f.w*.055):side?54:63;
+  const zoomed=zoomBox();
+  map.setAttribute('viewBox',(zoomed||[-margin,-margin,f.w+2*margin,f.h+2*margin]).join(' '));
+  const text=(x,y,str,font=fs)=>'<text text-anchor="middle" dominant-baseline="central" x="'+x+'" y="'+y+'" font-size="'+font+'">'+str+'</text>';
+  const rect=([a,b,u,v])=>'M'+a+' '+b+'H'+u+'V'+v+'H'+a+'Z';
+  let svg='<g fill="#526b61">'+text(f.w/2,-margin/2,floor?'北 ↑　'+f.w+' mm':f.label+' · '+f.w+' mm')+
+   text(f.w/2,f.h+margin/2,floor?'南':strip?'长度方向':'完成地面')+'</g>';
+  for(const t of f.tiles){
+   const q=t.rects.reduce((best,r)=>(r[2]-r[0])*(r[3]-r[1])>(best[2]-best[0])*(best[3]-best[1])?r:best);
+   const fit=Math.min(fs,(q[2]-q[0])*.42,(q[3]-q[1])*.64);
+   svg+='<g data-code="'+t.code+'" data-color="'+shade(t)+'" fill="'+shade(t)+'"><title>'+t.code+' · '+size(t)+' mm</title>'+
+    '<path d="'+t.rects.map(rect).join('')+'"/><path fill="none" stroke="#f9fbf8" stroke-width="1.3" vector-effect="non-scaling-stroke" d="'+t.edges.map(([x,y,u,v])=>'M'+x+' '+y+'L'+u+' '+v).join('')+'"/>'+
+    (fit>=fs*.46?text((q[2]+q[0])/2,(q[3]+q[1])/2,t.code,fit):'')+'</g>';
+  }
+  if(wood){
+   for(const r of job.rooms.filter(r=>r.name&&!zoomed)){
+    const [x,y,u,v]=r.box;
+    svg+='<g class="zone">'+text((x+u)/2,(y+v)/2,r.name,210)+'</g>';
+   }
+   for(const {box:[a,b,c,d]} of job.doors)svg+='<rect x="'+a+'" y="'+b+'" width="'+(c-a)+'" height="'+(d-b)+'" fill="none" stroke="#26649a" stroke-width="26" stroke-dasharray="62 30" pointer-events="none"/>';
+  }else if(!outside){
+   for(const q of f.holes){
+    const [x,y,u,v]=q;
+    const label=job.key==='bath'?({B:'3F-ID03 门',D:'3F-W03 窗'}[f.id]||'包管'):
+     job.type==='bath'?(f.id==='D'?'西窗':'门洞'):job.key==='1F-KIT'?(y===0?'低顶':f.id==='B'?'厨房窗':'洞口'):
+     job.key==='1F-LDY'?(f.id==='A'?'门洞':'西窗'):(x===0?'柱':'洞口');
+    svg+='<g fill="#556a63"><path d="'+rect(q)+'" fill="#e1e6e0"/>'+text((x+u)/2,(y+v)/2,label)+'</g>';
+   }
+  }
+  map.innerHTML=svg;
+  $('trDims').textContent=f.w+' × '+f.h+' mm · '+f.tiles.length+' 件';
+  selectPiece((zoomed&&f.tiles.find(t=>t.zones?.includes(zoom.value)))||f.tiles.find(t=>t.narrow)||f.tiles.find(t=>t.notch)||f.tiles.find(t=>t.mate)||f.tiles[0]);
+ }
+ map.onclick=e=>{const id=e.target.closest('[data-code]')?.dataset.code;if(id)selectPiece(face().tiles.find(t=>t.code===id))};
+
+ // 单独的 WebGL 场景。每块切件共用一个拣选编号，边界与算量共用同一组顶点。
+ let renderer3,scene3,camera3,orbit,down;
+ const ray3=new THREE.Raycaster();
+ function paint3d(){
+  if(!renderer3||!model||!dlg.open||!plan)return;
+  const eye=camera3.position.clone().sub(orbit.target);
+  for(const m of scene3.children){
+   if(m.isMesh)m.children[0].visible=m.children[0].userData.normal.dot(eye)>0;
+   const t=m.userData.tile;
+   if(t)m.material.color.set(t===selectedTile?'#367b6d':t.code===selectedTile?.mate?'#498ee0':shade(t));
+  }
+  renderer3.render(scene3,camera3);
+ }
+ function resize3(){
+  if(!model||!renderer3||!plan)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  renderer3.setSize(w,h,false);
+  const aspect=w/h,span=job.type==='terrace'?Math.max(4900,7000/aspect):
+    job.type==='bath'?Math.max(2120,1940/aspect):
+    Math.max(plan.H*.55+plan.D*.53+plan.W*.14,(plan.W*.57+plan.D*.19)/aspect,plan.H*.76);
+  Object.assign(camera3,{left:-span*aspect,right:span*aspect,top:span,bottom:-span});
+  camera3.updateProjectionMatrix();paint3d();
+ }
+ new ResizeObserver(resize3).observe(canvas);
+ function clear3(){
+  if(!scene3)return;
+  scene3.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})
+  scene3.clear();
+ }
+ function draw3(){
+  if(!renderer3){
+   try{renderer3=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true})}
+   catch{changeView(false);$('trError').textContent='三维加速不可用，已返回排砖图。';return}
+   renderer3.setPixelRatio(Math.min(2,devicePixelRatio));
+   camera3=new THREE.OrthographicCamera(-1,1,1,-1,1,80000);scene3=new THREE.Scene();
+   orbit=new OrbitControls(camera3,canvas);orbit.maxPolarAngle=Math.PI*.49;orbit.minZoom=.5;orbit.maxZoom=9;
+   orbit.addEventListener('change',paint3d);
+   canvas.onpointerdown=e=>{down=[e.clientX,e.clientY]};
+   canvas.onpointerup=e=>{
+    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+    const b=canvas.getBoundingClientRect();
+    ray3.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},camera3);
+    const hit=ray3.intersectObjects(scene3.children,false).find(r=>r.object.userData.tile);
+    if(hit)selectPiece(hit.object.userData.tile);
+   };
+  }
+  clear3();
+  const {W,D,H}=plan;
+  for(const f of plan.faces){
+   if(f.sample)continue;
+   const point=(x,y)=>f.flat?[x-W/2,0,y+f.shift-D/2]:f.id==='F'?[x-W/2,0,y-D/2]:
+    [f.origin[0]+x*f.delta[0]-W/2,(f.top||H)-y,f.origin[1]+x*f.delta[1]-D/2];
+   for(const t of f.tiles){
+    const coords=[];
+    for(const [x,y,u,v] of t.rects){
+     const a=point(x,y),b=point(u,y),c=point(u,v),d=point(x,v);
+     coords.push(...a,...c,...b,...a,...d,...c);
+    }
+    const geom=new THREE.BufferGeometry();
+    geom.setAttribute('position',new THREE.Float32BufferAttribute(coords,3));geom.computeVertexNormals();
+    const m=new THREE.Mesh(geom,new THREE.MeshLambertMaterial());
+    m.userData.tile=t;scene3.add(m);
+    const edges=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(t.edges.flatMap(([x,y,u,v])=>[new THREE.Vector3(...point(x,y)),new THREE.Vector3(...point(u,v))])),new THREE.LineBasicMaterial({color:0x24443c,transparent:true,opacity:.48}));
+    m.add(edges);
+    // 近墙背面隐藏时边线也要随之隐藏。
+    edges.userData.normal=new THREE.Vector3().fromBufferAttribute(geom.attributes.normal,0);
+   }
+  }
+  const sun=new THREE.DirectionalLight(0xfffcf0,1.3);sun.position.set(-2,5,3);
+  scene3.add(sun,new THREE.HemisphereLight(0xffffff,0xf2eee7,2.2));
+  camera3.zoom=1;orbit.target.set(0,H/2,0);
+  camera3.position.set(...(!H?[2100,13400,6300]:[3250,5060,5500]));
+  orbit.update();resize3();
+  $('trDims').textContent=job.type==='wood'?'整层通铺':job.type==='bath'?'地面与墙面':'铺贴示意';
+  selectPiece(null);
+ }
+ function changeView(use3d){
+  zoom.disabled=use3d;
+  model=use3d;canvas.hidden=!model;map.toggleAttribute("hidden",model);pick.disabled=model;
+  $('trPlan').classList.toggle('on',!model);$('trModel').classList.toggle('on',model);
+  if(!plan)return;
+  if(model)draw3();else drawPlan();
+ }
+ $('trModel').onclick=()=>changeView(true);$('trPlan').onclick=()=>changeView(false);
+ pick.onchange=drawPlan;
+ function showCode(code){
+  const t=plan?.tiles.find(x=>x.code===code);
+  if(!t)return;
+  if(zoom.value&&!t.zones?.includes(zoom.value))zoom.value='';
+  pick.value=t.face;
+  if(model)changeView(false);else drawPlan();
+  selectPiece(t);
+ }
+ $('trIndex').onchange=()=>showCode($('trIndex').value);
+ $('trNarrow').onclick=()=>{
+  const thin=plan.tiles.filter(t=>t.narrow);
+  const i=thin.indexOf(selectedTile);
+  showCode(thin[(i+1)%thin.length].code);
+ };
+ function bill(group){
+  const row=(name,s)=>'<tr><td>'+name+'</td><td>'+s.count+'</td><td>'+s.loss.toFixed(1)+'%</td><td>'+s.extra+'</td><td>'+(s.count+s.extra)+'</td></tr>';
+  if(job.type==='skirt')return '<div class="trBill"><b>房间踢脚线 · '+group.surface/100000+' m</b><p>按估算净长分房展开，共 '+group.plain.count+' 条试排件。未按柜体、门套分段，不能直接折成原砖片数。</p></div>';
+  return '<div class="trBill"><div class="trRow"><b>'+group.name+'</b><b>'+areaText(group.surface)+' ㎡</b></div>'+
+   '<p>整砖 '+group.whole+' 片 · 裁切 '+group.cut+' 件 · 扣缝后 '+areaText(group.installed)+' ㎡</p>'+
+   '<table><thead><tr><th>情景</th><th>开砖</th><th>切损</th><th>备用</th><th>合计 / 片</th></tr></thead><tbody>'+
+   row('不复用',group.plain)+row('直条配对',group.reuse)+'</tbody></table></div>';
+ }
+ function render(){
+  const o=settings[room.value];
+  for(const el of dlg.querySelectorAll('[data-custom]'))el.hidden=inputs.layout.value!=='custom';
+  $('trCompare').hidden=true;
+  $('trError').textContent='';
+  $('trReference').textContent=job.key==='2F-BAL2'?'长 3880，宽 1510、1780、1970 mm。仅在左右对称、两端向中间逐段加深时使用下列试算，现场轮廓待核。':'';
+  $('trCaveat').textContent=datum;
+  try{
+   const next={};
+   for(const [k,input] of Object.entries(inputs)){
+    const hidden=input.parentElement.hidden;
+    if(['run','rise','curbLength'].includes(k)&&input.value===''){next[k]='';continue}
+    if(!hidden&&input.type==='number'&&(!input.value||!input.validity.valid))throw Error(input.parentElement.firstChild.textContent+' 超出范围或为空');
+    next[k]=hidden?o[k]:input.type==='number'?Number(input.value):input.value;
+   }
+   plan=trialPlan(DB,job.key==='terrace',next,job);
+   if(!plan.tiles.length)throw Error('未生成切件');
+   Object.assign(o,next);
+  }catch(err){
+   plan=null;$('trLocate').disabled=true;$('trIndex').disabled=$('trNarrow').disabled=true;$('trIndex').replaceChildren();$('trError').textContent=job.key==='2F-BAL2'&&(!inputs.corner1.value||!inputs.corner2.value)?'缺转折定位，未计入任何片数。':err.message+'。请修改参数或恢复默认。';$('trExport').disabled=true;
+   $('trStage').hidden=true;pick.disabled=true;$('trStats').replaceChildren();$('trDims').textContent='';
+   $('trPiece').textContent='当前参数无效，暂停试算。';$('trHint').textContent='';
+   return;
+  }
+  $('trLocate').disabled=false;$('trStage').hidden=false;$('trExport').disabled=false;
+  const last=pick.value;
+  pick.replaceChildren(...plan.faces.map(f=>new Option(f.label,f.id)));
+  if(plan.faces.some(f=>f.id===last))pick.value=last;
+  $('trStats').innerHTML=plan.groups.map(bill).join('');
+  if(job.type==='stair'&&o.run&&o.rise){
+   const a=o.run,b=o.rise;
+   $('trStats').insertAdjacentHTML('beforeend','<div class="trBill"><b>单级展开试算 · 不计入转台片数</b><svg style="width:100%" viewBox="0 0 1320 '+(a+b+280)+'"><rect x="60" y="90" width="1200" height="'+a+'" fill="#cde4da"/><rect x="60" y="'+(100+a)+'" width="1200" height="'+b+'" fill="#f0d8a9"/><g font-size="58" text-anchor="middle" fill="#183d34"><text x="660" y="65">踏面　1200 × '+a+' mm</text><text x="660" y="'+(a+b+175)+'">立板　1200 × '+b+' mm</text></g></svg><p>踏面和立板分别核对，未计斜踢脚线、倒角和搭接。</p></div>');
+  }
+  const thin=plan.tiles.filter(t=>t.narrow).length;
+  $('trIndex').disabled=false;
+  $('trIndex').replaceChildren(new Option('按编号查看切件',''),...plan.tiles.map(t=>new Option(t.code+' · '+size(t)+(t.narrow?' · 窄边':''),t.code)));
+  $('trIndex').options[0].disabled=true;
+  $('trNarrow').disabled=!thin;
+  $('trNarrow').textContent=thin?'查看窄边 ('+thin+')':'无窄边';
+  const label=job.type==='wall'?'首面左上':job.type==='skirt'?'首段':'西北首砖';
+  const hint={wood:'东西向通铺，蓝虚线标出门洞。选砖可查所属空间。',bath:'A 北、B 东、C 南、D 西。墙从底部向上排。',wall:'室内面向墙，从左上角计坐标。地面见本层木纹通铺。',terrace:'整面东西向连续排砖。',balcony:'试排长边东西向。',stair:'转台长边沿进深，踏步与立板看整层示意。',skirt:'每个房间按估计净长展开，未模拟转角。'};
+  $('trHint').textContent=label+' '+plan.xs[0][1]+' × '+plan.ys[0][1]+' mm · '+hint[job.type]+'图线加粗，坐标单位 mm。';
+  if(job.type==='stair'){
+   const example=o.run&&o.rise?'单级展开面积 '+areaText(1200*(o.run+o.rise))+' ㎡。未并入转台。':'净长 1200 mm，进深记录 250–270 mm，立板高记录 150–160 mm。补单级尺寸可看展开图。';
+   $('trReference').textContent=example;
+  }
+  if(job.type==='wood'){
+   // 固定两组可复核起点。同一砖缝和错缝循环下即时重算，不覆盖正式量尺。
+   const example={firstX:800,firstY:job.f===3?170:100,layout:'custom'};
+   const isExample=o.layout==='custom'&&o.firstX===example.firstX&&o.firstY===example.firstY;
+   const other=isExample?{firstX:1200,firstY:200,layout:'edge'}:example;
+   const compare=$('trCompare');
+   compare.hidden=false;
+   const swap=$('trSwap');
+   swap.textContent='对比首砖 '+other.firstX+' × '+other.firstY+' mm';
+   swap.onclick=()=>{
+    for(const k of Object.keys(other))inputs[k].value=other[k];
+    render();
+   };
+   const narrow=p=>p.tiles.filter(t=>t.narrow).length;
+   const min=p=>Math.min(...p.tiles.map(t=>t.minEdge));
+   try{
+    const alt=trialPlan(DB,false,{...o,...other},job);
+    $('trDelta').textContent='当前与对比方案分别有 '+thin+'、'+narrow(alt)+' 件窄边，最短边段 '+min(plan)+'、'+min(alt)+' mm。不复用时开砖 '+plan.tiles.length+'、'+alt.tiles.length+' 片。';
+    swap.disabled=false;
+   }catch(err){
+    swap.disabled=true;$('trDelta').textContent=err.message;
+   }
+   const ref=ledger.filter(r=>r.group==='wood'&&+r.id[0]===job.f).reduce((s,r)=>s+r.net,0);
+   const diff=(plan.groups[0].surface-ref)/1e6;
+   $('trReference').textContent='原面积表 '+areaText(ref)+' ㎡ · 草模试排差 '+(diff>=0?'+':'')+diff.toFixed(4)+' ㎡。门洞、过道及示意墙线口径不同，两者不能相加。';
+  }
+  $('trCaveat').textContent=trialNote(job,o)+' '+datum;
+  changeView(model);
+ }
+ function trialNote(j,o){
+  const notes={
+   wood:'仅按草模墙线预排，未复尺。错缝按 '+o.pattern+' mm 循环，跨门同一基准，不计楼梯、卫生间和门廊。配对仅供参考。',
+   balcony:'柱脚、门轨及排水口未扣。'+(j.key==='2F-BAL2'?'按输入的左右对称转折假设。':''),
+   terrace:'按第 8 页连续轮廓。未扣柱脚、门轨、地漏，未排伸缩缝。',
+   stair:'只计转台。每层 23 级与转台的对应关系、踏面净深、立板及三角踢脚线尺寸未核，不推算片数。',
+   skirt:'按 100 mm 高切条，长度沿用面积表。单片切两条须先确认实际砖宽、锯缝和成品净高，不按理论出条数订货。',
+   '1F-KIT':'北墙暂借南墙宽 4010，东西墙相差 25 mm。采用贴砖前洞高，待核地面基准与收边。',
+   '1F-LDY':'只排 A、C、D 墙。短墙暂取 2810 mm，门位按共用门洞推算，待核。',
+   '3F-HAL':'洗手池 B 墙开口待核，未计入。柱按通高两面，南窗按批注。门高暂取 '+o.doorH+' mm。'
+  };
+  if(j.type==='bath')return (j.original?'包管距西 '+o.pipeX:'包管待核未扣，'+j.wall+' 墙门左 '+o.doorLeft)+'、窗距北 '+o.windowY+'、窗台 '+o.sill+'、门高 '+o.doorH+' mm，位置与标高待核。未含洞口侧壁、地漏与坡面。';
+  return (notes[j.key]||notes[j.type])+(outside?(o.curbLength?' 防水坎按单段 '+o.curbLength+' mm 另试，仅平面展开。':' 防水坎净长未填，不计入。'):'');
+ }
+ function loadRoom(){
+  job=jobs[room.value];
+  zoom.hidden=job.type!=='wood';pick.hidden=!zoom.hidden;
+  zoom.replaceChildren(new Option('整层 · 放大房间或门洞',''));
+  if(!zoom.hidden)for(const r of [...job.doors,...job.rooms.filter(z=>z.name)])zoom.add(new Option(r.name?r.id+' '+r.name:r.id+' · 过门',r.id));
+
+  outside=job.type==='terrace'||job.type==='balcony';
+  const o=settings[room.value],bath=job.type==='bath',wood=job.type==='wood',strip=job.type==='skirt';
+  $('trSpec').textContent='彭府　/　'+(wood?'200 × 1200':strip?'100 × 1200':'600 × 1200')+' mm';
+  const fields={wood,bath,stair:job.type==='stair',door:bath||job.key==='3F-HAL',pipe:job.key==='bath',otherbath:bath&&!job.original,
+   outdoor:outside,corner:job.key==='2F-BAL2',layout:!strip};
+  for(const [tag,show] of Object.entries(fields))for(const el of dlg.querySelectorAll('[data-'+tag+']'))el.hidden=!show;
+  $('trMore').querySelector('summary').textContent=job.type==='stair'?'输入单级踏面、立板尺寸':outside?'防水坎单段与切割参数':bath?'洞口、包管与切割参数':'试排参数';
+  inputs.layout.options[0].disabled=job.key!=='bath';
+  inputs.layout.options[3].disabled=job.type==='wall';
+  inputs.firstX.max=outside||wood?1200:600;inputs.firstY.max=wood?200:outside?600:1200;
+  inputs.reserve.parentElement.hidden=strip;
+  inputs.windowY.max=(job.D||1500)-800;
+  for(const k of Object.keys(o))inputs[k].value=o[k];
+  $('trMore').open=job.type==='stair';
+  pick.value='F';render();
+ }
+ room.onchange=loadRoom;
+ for(const el of Object.values(inputs))el.onchange=render;
+ $('trReset').onclick=()=>{settings[room.value]=wholeDefaults(job);loadRoom()};
+ $('trExport').onclick=()=>{
+  if(!plan)return;
+  const o=settings[room.value],id=job.key==='terrace'?'3F-TER':job.key==='bath'?'3F-PBTH':job.key;
+  const data=[['试排空间','铺贴面','切件号','形状','外包宽 mm','外包高 mm','左上横距 mm','左上纵距 mm','实铺砖材 ㎡','分区（左上坐标、宽×高 mm）','窄边提醒','配对情景原砖号','可配对切件','砖缝 mm','锯缝 mm','西北首宽 mm','西北首深 mm','试排假设（不可下料）','空间或门洞','原砖或条料规格 mm']];
+  for(const f of plan.faces)for(const t of f.tiles)data.push([room.selectedOptions[0].text,f.label,t.code,note(t),t.width,t.height,t.a,t.b,
+   t.net/1e6,sections(t),t.narrow?'复核':'',t.stock,t.mate||'',o.gap,o.kerf,plan.xs[0][1],plan.ys[0][1],trialNote(job,o),t.zones||f.zone||id,f.tw+'×'+f.th]);
+  download(id+'_逐片试排_不可下料_20261215.csv','\uFEFF'+data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'));
+ };
+ function openTrial(key){
+  room.value=key;model=false;
+  dlg.showModal();loadRoom();
+  dlg.querySelector('.trGrid').scrollTop=0;dlg.querySelector('.trSide').scrollTop=0;
+ }
+ dlg.onkeydown=e=>e.stopPropagation();
+ let locating=false;
+ $('trClose').onclick=()=>dlg.close();
+ dlg.onclose=()=>{model=false;clear3();if(!locating&&!$('tileDialog').open)$('tileOpen').click();locating=false};
+ function keyFrom(id){
+  if(id==='3F-PBTH')return 'bath';
+  if(id==='3F-TER')return 'terrace';
+  if(Object.hasOwn(jobs,id))return id;
+  return 'wood'+(Number(id[0])||1);
+ }
+ $('trStart').onclick=()=>openTrial(keyFrom($('tileScope').value||selected));
+ function viewHouse(key){
+  locating=true;
+  if(dlg.open)dlg.close();else locating=false;
+  $('tileDialog').close();finish.open(jobs[key]);
+ }
+ $('trLocate').onclick=()=>viewHouse(room.value);
+ $('showFinish').onclick=()=>viewHouse(keyFrom($('tileScope').value||selected));
+ function direct(){
+  if(location.hash==='#tiled-home')return finish.open(jobs.wood1);
+  const key=location.hash.replace(/^#tiles-/,'');
+  if(!dlg.open&&location.hash.startsWith('#tiles-')&&Object.hasOwn(jobs,key))openTrial(key);
+ }
+ direct();window.addEventListener('hashchange',direct);
+})();
 </script>
 
 <script>if(typeof DB==='undefined')location.replace('../彭府三维看房与外墙开孔复核.html'+(location.hash||'#ceil:3F-BR6'))</script>
