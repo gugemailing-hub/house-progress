@@ -572,7 +572,7 @@ body.walking #stage.narrow #msg{top:120px}
 @media(prefers-reduced-motion:reduce){:is(#stage,#walkPanel,#walkPanel *,#stage *){transition:none!important}}
 
 </style>
-<header><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 28V13l11-6 17 7v16L13 24V7m0 17L3 29m15-17v14m6-12v14M3 19l10-6 18 7M3 24l10-6 18 7"/></svg><b>彭府 · 三维看房</b><small>v2026.12.19.8</small><button id="tileOpen" aria-haspopup="dialog">瓷砖算量</button><button id="export" class="desk">导出 GLB</button></header>
+<header><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 28V13l11-6 17 7v16L13 24V7m0 17L3 29m15-17v14m6-12v14M3 19l10-6 18 7M3 24l10-6 18 7"/></svg><b>彭府 · 三维看房</b><small>v2026.12.19.17</small><button id="tileOpen" aria-haspopup="dialog">瓷砖算量</button><button id="export" class="desk">导出 GLB</button></header>
 <main><section id="stage"><canvas id="view"></canvas><svg id="edgeView" aria-hidden="true"></svg><svg id="ruler" role="img" aria-label="选中构件尺寸标注"></svg><div id="walkMap" hidden><div class="walkCapsule glass"><button id="walkHere" type="button" aria-expanded="false" disabled><span id="walkTag"></span><span class="walkWhere"><b id="walkLabel"></b><span><span id="walkBearing"></span><span id="walkEye"></span></span></span></button><button id="walkMapToggle" type="button" aria-expanded="true" aria-label="收起小地图" title="收起小地图"><svg class="ico mapIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg><svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
 <div id="walkMini" class="glass"><svg class="planSvg" viewBox="-1600 -11300 16200 13800" aria-label="小地图，北向上；点房间站过去，点门窗到洞口前">
 <g id="walkPlan"></g><g id="walkArrow" class="planEye"><path d="M0 0L-2000 -3500A4030 4030 0 0 1 2000 -3500Z"/><circle r="560" stroke-width="190"/></g></svg></div></div>
@@ -5530,7 +5530,7 @@ GLTFExporter.Utils = {
 
 window.GLTFExporter=GLTFExporter;
 })();</script>
-<script>const DB={"version": "v2026.12.19.8", "rooms": {"1F-BR1": {"name": "卧室A", "box": [200, 200, 4200, 3600]}, "1F-BR2": {"name": "卧室B", "box": [200, 7100, 4200, 10800]}, "1F-BTH": {"name": "一层卫", "box": [200, 5400, 2800, 6900], "measured": [2700, 1500, 2890, 3070]}, "1F-LDY": {"name": "洗晾角", "box": [200, 3800, 4200, 5200], "measured": [4230, 1370, 3250], "note": "靠一层卫处，高度基准及走道边界待确认。"}, "1F-KIT": {"name": "厨房", "box": [8790, 5410, 12800, 8200]}, "1F-LIV": {"name": "客厅", "box": [4400, 620, 12800, 5200], "note": "与餐厅相通，显示矩形范围不含全部异形区域。"}, "1F-DIN": {"name": "餐厅", "box": [4400, 5200, 8590, 10800]}, "1F-POR": {"name": "门廊", "box": [4400, -1800, 8600, 420]}, "1F-STA": {"name": "楼梯间", "box": [8800, 8400, 12800, 10800]}, "2F-BR3": {"name": "卧室C", "box": [200, 200, 4200, 3600]}, "2F-BR4": {"name": "卧室D", "box": [8800, 200, 12800, 5200]}, "2F-MBR": {"name": "主卧", "box": [200, 7100, 4200, 10800]}, "2F-PBTH": {"name": "二层公卫", "box": [200, 3800, 2800, 5200], "measured": [2570, 1330, 2920, 3010]}, "2F-MBTH": {"name": "主卫", "box": [-1100, 5400, 1700, 6900], "measured": [2880, 1520, 2790, 2920]}, "2F-HAL": {"name": "起居厅", "box": [4400, 620, 8600, 10800]}, "2F-STO": {"name": "衣帽间", "box": [8800, 5400, 12800, 8200]}, "2F-STA": {"name": "楼梯", "box": [8800, 8400, 12800, 10800]}, "2F-BAL1": {"name": "主卧休闲阳台", "box": [-1300, 7100, 0, 11000], "measured": [3640, 980]}, "2F-BAL2": {"name": "观景阳台", "box": [4200, -1800, 8800, 420], "note": "现场长 3880 mm，宽有 1510、1780、1970 mm。按测点分别保留，勿用平均值定位。"}, "2F-LDY": {"name": "晾衣阳台", "box": [13000, 5200, 14300, 8400], "measured": [2720, 1050]}, "3F-BR5": {"name": "三层卧室", "box": [200, 7100, 4200, 10800], "note": "与休闲厅交界凹口归属待核。"}, "3F-BR6": {"name": "三层次卧", "box": [8800, 5400, 12800, 8200]}, "3F-PBTH": {"name": "三层公卫", "box": [-1100, 5400, 1730, 6900], "measured": [2850, 1500, 2870, 2980]}, "3F-HAL": {"name": "休闲厅", "basinTileLayout": {"date": "2026-12-15", "door": "3F-ID03", "otherRoom": "3F-PBTH", "measuredWidth": 1490, "wallWidthBothSides": 1500, "openingWidth": 800, "northReturn": 140}, "box": [4400, 5400, 8600, 10800]}, "3F-STA": {"name": "三层楼梯", "box": [8800, 8400, 12800, 10800]}, "3F-BAL3": {"name": "三层休闲阳台", "box": [-1300, 7100, 0, 11000], "measured": [3660, 980]}, "3F-BAL4": {"name": "三层次卧阳台", "box": [13000, 5200, 14300, 8400], "measured": [2750, 1040]}, "3F-TER": {"name": "露台", "box": [0, 0, 13000, 5200], "note": "室外边界和南侧凸出为示意，左右分段与实测表存在差异。"}, "3F-ROOF": {"name": "天台", "box": [-1300, 0, 14300, 11000]}}, "walls": [{"f": 1, "title": "南面西段", "axis": "x", "c": 100, "start": 0, "end": 4200, "openings": [["1F-W02", 2200, 2190, 2420, 400]], "outer": true, "thickness": 200}, {"f": 1, "title": "南面东段", "axis": "x", "c": 100, "start": 8800, "end": 13000, "openings": [["1F-W01", 10800, 2160, 2420, 400]], "outer": true, "thickness": 200}, {"f": 1, "title": "南面中段", "axis": "x", "c": 520, "start": 4400, "end": 8600, "openings": [["1F-D01", 6500, 2300, 3100, 0]], "outer": true, "thickness": 200}, {"f": 1, "title": "西南侧", "axis": "y", "c": 100, "start": 200, "end": 5300, "openings": [["1F-W03", 4500, 1130, 1855, 920]], "outer": true, "thickness": 200}, {"f": 1, "title": "东南侧", "axis": "y", "c": 12900, "start": 200, "end": 5300, "openings": [], "outer": true, "thickness": 200}, {"f": 1, "title": "南面西侧转角", "axis": "y", "c": 4300, "start": 0, "end": 620, "openings": [], "outer": true, "thickness": 200}, {"f": 1, "title": "南面东侧转角", "axis": "y", "c": 8700, "start": 0, "end": 620, "openings": [], "outer": true, "thickness": 200}, {"f": 1, "title": "北面", "axis": "x", "c": 10900, "start": 0, "end": 13000, "openings": [["1F-W07", 2200, 1805, 1845, 900], ["1F-W05", 5170, 850, 1845, 900], ["1F-W06", 7830, 850, 1845, 900]], "outer": true, "thickness": 200}, {"f": 1, "title": "西北侧", "axis": "y", "c": 100, "start": 5300, "end": 10800, "openings": [["1F-W04", 6150, 800, 1220, 1560]], "outer": true, "thickness": 200}, {"f": 1, "title": "东侧中段", "axis": "y", "c": 12900, "start": 5300, "end": 8300, "openings": [["1F-W08", 6755, 1600, 1820, 950]], "outer": true, "thickness": 200}, {"f": 1, "title": "东侧楼梯段", "axis": "y", "c": 12900, "start": 8300, "end": 10800, "openings": [["1F-W09", 9600, 1200, 815, 2335]], "outer": true, "thickness": 200}, {"f": 1, "title": "楼梯隔墙", "axis": "x", "c": 8300, "start": 8590, "end": 12800, "openings": [], "outer": false, "thickness": 200}, {"f": 1, "title": "东侧隔墙", "axis": "y", "c": 8690, "start": 5410, "end": 8200, "openings": [["1F-ID04", 6925, 1530, 2300, 0]], "outer": false, "thickness": 200}, {"f": 1, "title": "东南隔墙", "axis": "x", "c": 5310, "start": 8590, "end": 12800, "openings": [], "outer": false, "thickness": 200, "passage": [11130, 2850, 3200, 0]}, {"f": 1, "title": "西南隔墙", "axis": "x", "c": 3700, "start": 200, "end": 4400, "openings": [], "outer": false, "thickness": 200}, {"f": 1, "title": "西侧纵墙", "axis": "y", "c": 4300, "start": 620, "end": 3600, "openings": [["1F-ID01", 3100, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 1, "title": "西侧中隔墙", "axis": "x", "c": 5300, "start": 200, "end": 3000, "openings": [["1F-ID03", 2356, 820, 2060, 0]], "outer": false, "thickness": 200}, {"f": 1, "title": "卫生间隔墙", "axis": "y", "c": 2900, "start": 5400, "end": 6900, "openings": [], "outer": false, "thickness": 200}, {"f": 1, "title": "西北隔墙", "axis": "x", "c": 7000, "start": 200, "end": 4400, "openings": [["1F-ID02", 3599, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 1, "title": "西北纵墙", "axis": "y", "c": 4300, "start": 7100, "end": 10800, "openings": [], "outer": false, "thickness": 200}, {"f": 2, "title": "南面西段", "axis": "x", "c": 100, "start": 0, "end": 4200, "openings": [["2F-W02", 2200, 2190, 1910, 900]], "outer": true, "thickness": 200}, {"f": 2, "title": "南面东段", "axis": "x", "c": 100, "start": 8800, "end": 13000, "openings": [["2F-W01", 10800, 2160, 1910, 900]], "outer": true, "thickness": 200}, {"f": 2, "title": "南面中段", "axis": "x", "c": 520, "start": 4400, "end": 8600, "openings": [["2F-D01", 6500, 2395, 2775, 0]], "outer": true, "thickness": 200}, {"f": 2, "title": "西南侧", "axis": "y", "c": 100, "start": 200, "end": 5200, "openings": [["2F-W05", 1900, 1320, 1845, 920], ["2F-W04", 4500, 800, 1225, 1540]], "outer": true, "thickness": 200}, {"f": 2, "title": "东南侧", "axis": "y", "c": 12900, "start": 200, "end": 5300, "openings": [["2F-W09", 2700, 2375, 1845, 900]], "outer": true, "thickness": 200}, {"f": 2, "title": "南面西侧转角", "axis": "y", "c": 4300, "start": 0, "end": 620, "openings": [], "outer": true, "thickness": 200}, {"f": 2, "title": "南面东侧转角", "axis": "y", "c": 8700, "start": 0, "end": 620, "openings": [], "outer": true, "thickness": 200}, {"f": 2, "title": "北面", "axis": "x", "c": 10900, "start": 0, "end": 13000, "openings": [["2F-W08", 2200, 1805, 1845, 900], ["2F-W06", 5170, 850, 1845, 900], ["2F-W07", 7830, 850, 1845, 900]], "outer": true, "thickness": 200}, {"f": 2, "title": "西面外挑", "axis": "y", "c": -1200, "start": 5400, "end": 6900, "openings": [["2F-W03", 6150, 800, 1215, 1550]], "outer": true, "thickness": 200}, {"f": 2, "title": "西北侧", "axis": "y", "c": 100, "start": 7100, "end": 10800, "openings": [["2F-D02", 8950, 2175, 2455, 0]], "outer": true, "thickness": 200}, {"f": 2, "title": "西面外挑北侧", "axis": "x", "c": 7000, "start": -1300, "end": 0, "openings": [], "outer": true, "thickness": 200}, {"f": 2, "title": "西面外挑南侧", "axis": "x", "c": 5300, "start": -1300, "end": 200, "openings": [], "outer": true, "thickness": 200}, {"f": 2, "title": "东侧中段", "axis": "y", "c": 12900, "start": 5300, "end": 8300, "openings": [["2F-D03", 6800, 2170, 2465, 0]], "outer": true, "thickness": 200}, {"f": 2, "title": "东侧楼梯段", "axis": "y", "c": 12900, "start": 8300, "end": 10800, "openings": [["2F-W10", 9600, 1200, 815, 300], ["2F-W11", 9600, 1200, 815, 2200]], "outer": true, "thickness": 200}, {"f": 2, "title": "楼梯隔墙", "axis": "x", "c": 8300, "start": 8600, "end": 12800, "openings": [], "outer": false, "thickness": 200}, {"f": 2, "title": "东侧隔墙", "axis": "y", "c": 8700, "start": 5400, "end": 8200, "openings": [["2F-ID04", 6020, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 2, "title": "东南隔墙", "axis": "x", "c": 5300, "start": 8600, "end": 12800, "openings": [], "outer": false, "thickness": 200}, {"f": 2, "title": "西南隔墙", "axis": "x", "c": 3700, "start": 200, "end": 4400, "openings": [["2F-ID02", 3730, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 2, "title": "西侧纵墙", "axis": "y", "c": 4300, "start": 620, "end": 3600, "openings": [], "outer": false, "thickness": 200}, {"f": 2, "title": "西侧中隔墙", "axis": "x", "c": 5300, "start": 200, "end": 4400, "openings": [], "outer": false, "thickness": 200}, {"f": 2, "title": "卫生间隔墙", "axis": "y", "c": 2900, "start": 3800, "end": 5200, "openings": [["2F-ID06", 4263, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 2, "title": "东南纵墙", "axis": "y", "c": 8700, "start": 620, "end": 5200, "openings": [["2F-ID03", 1170, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 2, "title": "西北隔墙", "axis": "x", "c": 7000, "start": 0, "end": 1900, "openings": [["2F-ID05", 1238, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 2, "title": "西北纵墙", "axis": "y", "c": 4300, "start": 5400, "end": 10800, "openings": [["2F-ID01", 6430, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 2, "title": "主卫隔墙", "axis": "y", "c": 1800, "start": 5400, "end": 6900, "openings": [], "outer": false, "thickness": 200}, {"f": 3, "title": "南面", "axis": "x", "c": 5300, "start": -1300, "end": 13000, "openings": [["3F-W02", 2751, 1605, 1845, 900], ["3F-D01", 6500, 2400, 2745, 0], ["3F-W01", 10800, 1615, 1845, 900]], "outer": true, "thickness": 200}, {"f": 3, "title": "北面", "axis": "x", "c": 10900, "start": 0, "end": 13000, "openings": [["3F-W06", 2200, 1805, 1845, 900], ["3F-W04", 5170, 850, 1845, 900], ["3F-W05", 7830, 850, 1845, 900]], "outer": true, "thickness": 200}, {"f": 3, "title": "西面外挑", "axis": "y", "c": -1200, "start": 5400, "end": 6900, "openings": [["3F-W03", 6150, 800, 1215, 1560]], "outer": true, "thickness": 200}, {"f": 3, "title": "西北侧", "axis": "y", "c": 100, "start": 7100, "end": 10800, "openings": [["3F-D02", 8950, 2180, 2435, 0]], "outer": true, "thickness": 200}, {"f": 3, "title": "西面外挑北侧", "axis": "x", "c": 7000, "start": -1300, "end": 0, "openings": [], "outer": true, "thickness": 200}, {"f": 3, "title": "东侧中段", "axis": "y", "c": 12900, "start": 5400, "end": 8300, "openings": [["3F-D03", 6800, 2165, 2475, 0]], "outer": true, "thickness": 200}, {"f": 3, "title": "东侧楼梯段", "axis": "y", "c": 12900, "start": 8300, "end": 10800, "openings": [["3F-W07", 9600, 1200, 815, 300], ["3F-W08", 9600, 1200, 815, 2060]], "outer": true, "thickness": 200}, {"f": 3, "title": "楼梯隔墙", "axis": "x", "c": 8300, "start": 8600, "end": 12800, "openings": [], "outer": false, "thickness": 200}, {"f": 3, "title": "东侧隔墙", "axis": "y", "c": 8700, "start": 5400, "end": 8200, "openings": [["3F-ID02", 6000, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 3, "title": "西北隔墙", "axis": "x", "c": 7000, "start": 0, "end": 4400, "openings": [], "outer": false, "thickness": 200}, {"f": 3, "title": "西北纵墙", "axis": "y", "c": 4300, "start": 7100, "end": 10800, "openings": [["3F-ID01", 7561, 900, 2000, 0]], "outer": false, "thickness": 200}, {"f": 3, "title": "西侧隔墙", "axis": "y", "c": 1800, "start": 5400, "end": 6900, "openings": [["3F-ID03", 6410, 900, 2000, 0]], "outer": false, "thickness": 140, "leftReturn": 560}], "levels": [0, 3900, 7500, 11100], "units": "mm", "note": "2026-12-14 本地草模。坐标原点为主体西南外角，X 向东、Y 向北。box 为示意范围。门窗数组依次为项目编号、沿墙中心、预览宽、高、底标高。不得直接放样。", "pavilionPost": {"width": 610, "thickness": 190, "source": "2026-12-13 业主确认两根柱截面。按照片将宽面沿南北、厚度沿东西布置，柱高及定位为示意。"}, "balconyPier": {"side": 300, "source": "2026-12-13 业主确认阳台柱墩截面为正方形，边长 30 cm。高度、数量、落点待核。"}, "roof": {"west": -1300, "east": 14300, "north": 11000, "south": 5210, "stepX": 13000, "stepY": 8390, "neckWest": 4180, "neckEast": 8820, "front": 0, "parapet": {"capWidth": 200, "height": 900, "stemThickness": 200, "capThickness": 60, "source": "压顶宽和墙高按 2026-12-13 记录。墙身按 2026-12-14 通用墙厚，压顶厚度为示意。"}, "hatch": {"west": 8790, "length": 2360, "depth": 1050, "height": 900, "northOffset": 160, "platformSouth": 8210, "source": "业主 2026-12-13 确认水泥台紧贴北、东两面女儿墙。天窗内空和墙高按项目进度 2026-12-05 复尺；边距、平台轮廓及标高为示意。", "sash": {"length": 2635, "width": 1098, "height": 979, "previewTravel": 1098, "source": "2026-12-05 商家复尺。业主 2026-12-13 确认 L 型玻璃扇面向洞口手动右推。previewTravel 为演示行程，待商家确认。"}}, "source": "按 2026-12-06 DXF 天台平面轴线和实拍相对位置整理，外轮廓待复测。"}, "kitchen": {"date": "2026-12-13", "source": "业主确认三张照片的编号值与大字标注，单位 mm。图二③为 3.20 米。按厨房内面向各墙的左右记录，贴砖前。", "references": {"registerSource": "原登记据 2026-06-01 版主数据第六节，仅供追溯。", "window": [1600, 1900], "layoutWidth": 3590, "layoutSource": "原铺贴图据 2026-12-10 两份 AI 校对报告数据差异对比第 5 项。"}, "approx": [4000, 2780], "east": {"drop": 800, "band": 470, "left": 645, "right": 545, "sill": 950, "head": 640, "width": 1600, "height": 1820}, "south": {"left": 245, "right": 915, "height": 3200, "face": 220, "width": 2850}, "west": {"left": 750, "right": 485, "head": 1100, "width": 1530, "height": 2300}, "materials": {"green": "石膏板", "grey": "硅酸钙板"}, "previous": {"box": [4030, 2820], "window": [1610, 1845, 900], "door": [1800, 2300], "ceiling": 3410}, "basis": "南、东墙分段和不变，东、北内面按 200 mm 墙厚收口。西墙门洞从南侧定位，北段多 25 mm 待复测。"}, "orders": {"3F-W02": {"code": "C1", "page": 1, "width": 1605, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "3F-W01": {"code": "C2", "page": 2, "width": 1615, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "2F-W01": {"code": "C3", "page": 3, "width": 2160, "height": 1910, "sill": 900, "kind": "side", "side": "右", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "2F-W02": {"code": "C4", "page": 4, "width": 2190, "height": 1910, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "1F-W02": {"code": "C6", "page": 6, "width": 2190, "height": 2420, "sill": 400, "kind": "side", "side": "左", "leaf": 650, "top": 0, "bottom": 900, "lock": 1300, "bars": 0, "mesh": "方格"}, "1F-W01": {"code": "C5", "page": 5, "width": 2160, "height": 2420, "sill": 400, "kind": "side", "side": "右", "leaf": 650, "top": 0, "bottom": 900, "lock": 1300, "bars": 0, "mesh": "方格"}, "3F-W03": {"code": "C7", "page": 7, "width": 800, "height": 1215, "sill": 1560, "kind": "tilt", "side": "右", "leaf": 800, "top": 0, "bottom": 0, "lock": 350, "bars": 0, "mesh": "方格"}, "2F-W05": {"code": "C8", "page": 8, "width": 1320, "height": 1845, "sill": 920, "kind": "side", "side": "右", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "2F-W04": {"code": "C9", "page": 9, "width": 800, "height": 1225, "sill": 1540, "kind": "tilt", "side": "右", "leaf": 800, "top": 0, "bottom": 0, "lock": 350, "bars": 0, "mesh": "方格"}, "2F-W03": {"code": "C10", "page": 10, "width": 800, "height": 1215, "sill": 1550, "kind": "tilt", "side": "右", "leaf": 800, "top": 0, "bottom": 0, "lock": 350, "bars": 0, "mesh": "方格"}, "1F-W03": {"code": "C11", "page": 11, "width": 1130, "height": 1855, "sill": 920, "kind": "slide", "side": "右", "leaf": 0, "top": 500, "bottom": 0, "lock": 650, "bars": 8, "mesh": "方格"}, "1F-W04": {"code": "C12", "page": 12, "width": 800, "height": 1220, "sill": 1560, "kind": "tilt", "side": "右", "leaf": 800, "top": 0, "bottom": 0, "lock": 350, "bars": 6, "mesh": "方格"}, "3F-W06": {"code": "C13", "page": 13, "width": 1805, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "3F-W04": {"code": "C14", "page": 14, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "3F-W05": {"code": "C15", "page": 15, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "2F-W08": {"code": "C16", "page": 16, "width": 1805, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "菱格"}, "2F-W06": {"code": "C17", "page": 17, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "2F-W07": {"code": "C18", "page": 18, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "菱格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "1F-W07": {"code": "C19", "page": 19, "width": 1805, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 6, "mesh": "菱格"}, "1F-W05": {"code": "C20", "page": 20, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 6, "mesh": "菱格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "1F-W06": {"code": "C21", "page": 21, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 6, "mesh": "方格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "3F-W07": {"code": "C22", "page": 22, "width": 1200, "height": 815, "sill": 300, "kind": "tilt", "side": "右", "leaf": 1200, "top": 0, "bottom": 0, "lock": 400, "bars": 0, "mesh": "方格"}, "3F-W08": {"code": "C23", "page": 23, "width": 1200, "height": 815, "sill": 2060, "kind": "fixed", "side": "", "leaf": 0, "top": 0, "bottom": 0, "lock": 0, "bars": 0, "mesh": "方格"}, "2F-W09": {"code": "C24", "page": 24, "width": 2375, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "2F-W10": {"code": "C25", "page": 25, "width": 1200, "height": 815, "sill": 300, "kind": "tilt", "side": "右", "leaf": 1200, "top": 0, "bottom": 0, "lock": 400, "bars": 0, "mesh": "方格"}, "2F-W11": {"code": "C26", "page": 26, "width": 1200, "height": 815, "sill": 2200, "kind": "fixed", "side": "", "leaf": 0, "top": 0, "bottom": 0, "lock": 0, "bars": 0, "mesh": "方格", "check": "PDF 标题写一层，业主确认按项目编号保留在二层。"}, "1F-W08": {"code": "C27", "page": 27, "width": 1610, "height": 1845, "sill": 900, "kind": "slide", "side": "右", "leaf": 0, "top": 500, "bottom": 0, "lock": 685, "bars": 7, "mesh": "菱格", "check": "整栋按现场窗宽高及窗台，订单单看用图纸尺寸。"}, "1F-W09": {"code": "C28", "page": 28, "width": 1200, "height": 815, "sill": 300, "kind": "tilt", "side": "右", "leaf": 1200, "top": 0, "bottom": 0, "lock": 400, "bars": 0, "mesh": "方格", "check": "整栋模型以 1F 至 2F 转台面为窗底起算面，转台实际标高待复尺。"}, "1F-ID04": {"code": "M1", "page": 1, "width": 1540, "height": 2220, "sill": 0, "kind": "triple", "rail": 0, "bar": 1085, "mesh": "方格", "check": "1003 图纸标待定，1006 未列入。业主确认只保留实测门洞，不装入模拟门扇。"}, "2F-D01": {"code": "M2", "page": 2, "width": 2395, "height": 2775, "sill": 0, "kind": "door", "rail": 38, "bar": 1400, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "2F-D02": {"code": "M3", "page": 3, "width": 2175, "height": 2455, "sill": 0, "kind": "door", "rail": 38, "bar": 1260, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "2F-D03": {"code": "M4", "page": 4, "width": 2170, "height": 2465, "sill": 0, "kind": "door", "rail": 38, "bar": 1250, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "3F-D01": {"code": "M5", "page": 5, "width": 2400, "height": 2745, "sill": 0, "kind": "door", "rail": 38, "bar": 1400, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "3F-D03": {"code": "M6", "page": 6, "width": 2165, "height": 2475, "sill": 0, "kind": "door", "rail": 38, "bar": 1270, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "3F-D02": {"code": "M7", "page": 7, "width": 2180, "height": 2435, "sill": 0, "kind": "door", "rail": 38, "bar": 1260, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}}, "ceilings": {"source": "2026-12-14 业主确认窗帘盒宽深、反光槽截面、浴霸孔和三层公卫封管截面；2026-12-17 业主实测四卫封管：1F-BTH 400×200、2F-MBTH 400×200、2F-PBTH 700×200、3F-PBTH 370×160；2026-12-17 业主拍板四间都做双层瓷砖壁龛（瓷砖架），封管加深到 330（含净深 130），四间均靠北墙：1F-BTH/2F-MBTH 贴西北角、2F-PBTH 距西 50（避 2F-W04 窗洞 30）、3F-PBTH 距西 1200（沿用卡米亚排砖）。仅 1F-LIV 客厅的 1F-W01 南窗加宽。盒长、隔板、板厚与槽位待复尺。", "cove": {"height": 130, "width": 140}, "curtain": {"width": 200, "depth": 200, "widthByOpening": {"1F-W01": 250}, "dividerPreview": 40}, "heater": {"short": 305, "long": 605}, "pipes": {"1F-BTH": {"wall": "北", "offset": 0, "width": 400, "depth": 330, "niche": {"width": 340, "height": 300, "depth": 130, "bottoms": [900, 1230]}}, "2F-MBTH": {"wall": "北", "offset": 0, "width": 400, "depth": 330, "niche": {"width": 340, "height": 300, "depth": 130, "bottoms": [900, 1230]}}, "2F-PBTH": {"wall": "北", "offset": 50, "width": 700, "depth": 330, "niche": {"width": 500, "height": 300, "depth": 130, "bottoms": [900, 1230]}}, "3F-PBTH": {"wall": "北", "offset": 1200, "width": 370, "depth": 330, "niche": {"width": 300, "height": 300, "depth": 130, "bottoms": [950, 1280]}}}, "split2F": {"beamPreview": {"centerY": 5300, "width": 200, "drop": 200}, "source": "2026-12-15 业主标图确认起居厅南侧窗帘盒通长，起居厅中部、公卫门前、主卧入口均有梁。公卫门前和主卧入口各有独立低顶。梁沿模型墙线示意，低顶暂放在主顶与梁底之间的中间高度，实际标高待复尺。"}, "bath2F": {"2F-MBTH": {"side": "西", "note": "照片标注在西窗 2F-W03 上方。"}, "2F-PBTH": {"side": "南", "note": "照片中面向西窗 2F-W04 时，反光槽沿左手侧长墙。"}}, "profiles": {"1F-LIV": {"curtain": "南", "opening": "1F-W01", "cove": "", "note": "从 1F-W01 南窗向内为①至④。东墙⑤为风管机边吊，北边厨房交界为⑥⑦。玄关与餐厅各自围合。朝向据照片和机位推定，未量的线条、分界及风口仅示意。"}, "1F-BR1": {"curtain": "南", "cove": "", "note": "沿南窗 1F-W02 示意，走向待核。"}, "1F-BR2": {"curtain": "北", "cove": "北西南东", "coveHeight": 60, "coveGap": {"side": "西", "end": "南", "length": 600}, "note": "沿北窗 1F-W07 设窗帘盒。2026-12-16 业主确认四周有反光槽，西南角留 600 mm 不做槽，用于 600 深定制衣柜；缺口暂放在西墙南端。槽深按客厅实测（槽顶比主顶高 60）。"}, "2F-BR3": {"curtain": "南西", "cove": "南西", "note": "南窗 2F-W02 与西窗 2F-W05 各有一个窗帘盒。两边反光槽沿盒内侧转角相接。"}, "2F-BR4": {"curtain": "南东", "cove": "南东", "note": "南窗 2F-W01 与东窗 2F-W09 各有一个窗帘盒。两边反光槽沿盒内侧转角相接。"}, "2F-MBR": {"curtain": "西北", "cove": "西北", "note": "西侧推拉门 2F-D02 与北窗 2F-W08 各有一个窗帘盒。两边反光槽沿盒内侧转角相接。入口过道由梁分开，另设独立低顶。"}, "2F-STO": {"curtain": "东", "cove": "东南", "note": "东侧推拉门 2F-D03 上方有窗帘盒。反光槽从盒内侧转到南墙，南墙没有窗帘盒。"}, "2F-HAL": {"curtain": "南", "opening": "2F-D01", "cove": "南西北东", "note": "南段四边反光槽独立闭合。2F-D01 推拉门上方的窗帘盒沿南墙通长，两端到墙。"}, "3F-BR5": {"curtain": "西北", "cove": "西北", "note": "西侧阳台门与北窗沿墙转角，窗帘盒和反光槽呈 L 形。"}, "3F-BR6": {"curtain": "东南", "cove": "东南", "note": "东侧阳台门与南窗沿墙转角，窗帘盒和反光槽呈 L 形。"}, "3F-HAL": {"curtain": "南", "cove": "南西北东", "note": "休闲厅四周反光槽连续闭合。南侧露台门上方保留窗帘盒，反光槽沿窗帘盒内侧通过。"}, "3F-HAL:basin": {"curtain": "", "cove": "南", "note": "洗手盆区南窗侧暂按单槽。墙高记录 3130 mm，吊顶底标高待复尺。"}, "1F-DIN": {"note": "按一楼入户和餐厅、餐厅吊顶2、楼梯及湿区交界照片，独立回形槽和双眼皮，边条暂借客厅截面，待复尺。", "curtain": "", "cove": "南西北东"}, "1F-LDY": {"curtain": "", "cove": "", "note": "洗晾角按照片保留独立低顶。原墙高记录 3250 mm 单列。"}}, "heights": {"source": "2026-12-16 业主实测：2F、3F 主顶中间面板离地 3200，1F 主顶 3600。1F-LDY 洗晾角按业主照片离地 3040。卫生间与厨房保留各自现场记录。", "1F": 3600, "2F": 3200, "3F": 3200, "1F-LDY": 3040}, "tiers": {"1F-LIV": {"source": "2026-12-18 业主标注①至⑦，单位 mm。③按原记录 140。", "note": "从 1F-W01 南窗向内为①至④。东墙⑤为风管机边吊，北边厨房交界为⑥⑦。玄关与餐厅各自围合。朝向据照片和机位推定，未量的线条、分界及风口仅示意。", "main": 3600, "outer": [8800, 200, 12800, 5200], "sides": {"南": [{"kind": "curtain", "w": 250, "top": 3480, "label": "① 窗帘盒", "from": 8800}, {"kind": "band", "w": 245, "bottom": 3280, "label": "② 跌级平板"}, {"kind": "cove", "w": 140, "top": 3660, "label": "③ 反光槽"}, {"kind": "lip", "w": 50, "bottom": 3550, "label": "④ 槽内侧挡板"}], "北": [{"kind": "band", "w": 220, "bottom": 3190, "label": "⑥ 跌级平板"}, {"kind": "eyelid", "w": 80, "bottom": 3330, "label": "⑦ 双眼皮"}, {"kind": "cove", "w": 140, "top": 3660, "label": "③ 反光槽"}, {"kind": "lip", "w": 50, "bottom": 3550, "label": "④ 槽内侧挡板"}], "东": [{"kind": "band", "w": 665, "bottom": 3280, "label": "⑤ 跌级平板"}, {"kind": "cove", "w": 140, "top": 3660, "label": "③ 反光槽"}, {"kind": "lip", "w": 50, "bottom": 3550, "label": "④ 槽内侧挡板"}], "西": [{"kind": "eyelid", "w": 80, "bottom": 3330, "label": "⑦ 双眼皮"}, {"kind": "cove", "w": 140, "top": 3660, "label": "③ 反光槽"}, {"kind": "lip", "w": 50, "bottom": 3550, "label": "④ 槽内侧挡板"}]}, "entry": [4400, 620, 8800, 5200]}}}, "basinPost": {"width": 200, "depth": 225, "centerX": 4300, "south": 5400, "source": "2026-12-14 业主确认截面。按图贴 3F-HAL 休闲厅南墙内面，暂与西北纵墙同轴，柱位及柱高待现场复尺。"}, "frameDepth": {"window": 120, "slidingDoor": 180}, "stair": {"steps": 23, "landingStep": 12, "sillAboveLanding": 300}, "acHoles": {"source": "2026-12-18 业主确认起居厅两台挂机、休闲厅一台挂机。仅列挂机建议孔，客厅已开孔不重复布孔。均须安装方核实。", "diameter": 80, "slopePercent": 5, "items": [{"id": "1F-BR1-AC01", "face": "西南侧", "at": 3300, "refAt": 3600, "ref": "西北内墙角", "height": 3040, "unit": "挂机", "indoor": "北墙西段挂机，西北角侧出管", "outdoor": "西立面，与卧室C和起居厅南段外机对齐。", "check": "与西墙一体柜北端相距仅 50 mm（孔心），安装方与定制方须先核对柜侧收边、转弯、检修及排水空间，再定孔。", "diameter": 63, "drop": 40}, {"id": "1F-BR2-AC01", "face": "北面", "at": 3900, "refAt": 4200, "ref": "东北内墙角", "height": 3115, "unit": "挂机", "indoor": "东墙北端，正对床尾，侧出孔穿北墙", "outdoor": "北立面支架，1F-W07 窗以东，底离地 2600", "check": "北窗窗帘向西收，孔在窗帘盒东端以内，安装时确认窗帘轨道让开管位。", "diameter": 63, "drop": 40}, {"id": "2F-HAL-AC01", "face": "西南侧", "at": 3000, "refAt": 2560, "ref": "2F-W05 窗北边", "height": 2440, "unit": "挂机", "indoor": "南段西墙挂机，穿西侧纵墙后沿卧室C北墙走管", "outdoor": "西立面，卧室C外机下方。", "check": "此为跨房候选，须确认内墙穿越、排水坡度、卧室明管及电源，未核准不打孔。", "diameter": 63, "drop": 40}, {"id": "2F-HAL-AC02", "face": "北面", "at": 6748, "refAt": 7405, "ref": "2F-W07 窗西边", "height": 2715, "unit": "挂机", "indoor": "北墙两窗 2F-W06 与 2F-W07 之间的实墙，背面出孔", "outdoor": "北立面两窗之间，与休闲厅外机对齐。", "check": "北面没有阳台，只能挂外墙。孔位随内机联动。2026-08-26 原定在 2F-W07 窗上方，净空不够，已移到窗间墙。", "diameter": 63, "drop": 40}, {"id": "2F-MBR-AC01", "face": "西北侧", "at": 7400, "refAt": 7100, "ref": "西南内墙角", "height": 2670, "unit": "挂机", "indoor": "南墙西段（主卫门 2F-ID05 门头上方），侧出孔，管沿西南墙角到西墙南端出孔", "outdoor": "2F-BAL1 主卧休闲阳台南端那面墙（西面外挑北侧墙）上，支架挂高，底离地 2300，不占阳台地面。", "check": "孔在西墙推拉门洞以南约 0.4 m，出孔直通阳台。打孔前核对圈梁位置。", "diameter": 63, "drop": 40}, {"id": "2F-BR3-AC01", "face": "西南侧", "at": 3300, "refAt": 3600, "ref": "西北内墙角", "height": 2670, "unit": "挂机", "indoor": "北墙西端（床尾一侧），侧出孔，管沿西北墙角到西墙出孔", "outdoor": "西立面支架，起居厅南段外机上方，底离地 2300。", "check": "孔在西窗以北、公卫窗以南的实墙上。打孔前核对构造柱。", "diameter": 63, "drop": 40}, {"id": "2F-BR4-AC01", "face": "东南侧", "at": 4900, "refAt": 5200, "ref": "东北内墙角", "height": 1700, "unit": "挂机", "indoor": "西墙北端（床头柜上方），管藏在北墙衣柜顶背后，到东端在柜内后角竖直下到 1.7 m 出孔", "outdoor": "东立面，晾衣阳台以南，与衣帽间及客厅外机对齐。", "check": "孔在衣柜背后，离地 1.7 m，W09 窗以北。衣柜东端后角要留竖向走管位，打孔前核对构造柱。", "diameter": 63, "drop": 40}, {"id": "3F-HAL-AC01", "face": "北面", "at": 6748, "refAt": 5595, "ref": "3F-W04 窗东边", "height": 2715, "unit": "挂机", "indoor": "北墙 3F-W04 和 3F-W05 之间背出", "outdoor": "北立面两窗之间，与起居厅北段外机对齐。", "check": "两侧均隔房，北墙直出。复核窗套和安装净距。", "diameter": 63, "drop": 40}, {"id": "3F-BR5-AC01", "face": "西北侧", "at": 7400, "refAt": 7100, "ref": "西南内墙角", "height": 2600, "unit": "挂机", "indoor": "南墙东段（衣柜东边），管藏在南墙衣柜顶背后到西墙南端出孔", "outdoor": "3F-BAL3 三层休闲阳台南端墙，与主卧外机对齐。", "check": "孔在衣柜西端背后，出孔直通阳台。衣柜要留走管位，打孔前核对圈梁。", "diameter": 63, "drop": 40}, {"id": "3F-BR6-AC01", "face": "东侧中段", "at": 7900, "refAt": 8200, "ref": "东北内墙角", "height": 2670, "unit": "挂机", "indoor": "北墙东端侧出至东墙", "outdoor": "东立面 3F-BAL4 三层次卧阳台北端，跨阳台边界，避让推拉门及楼梯窗。", "check": "孔靠近 3F-D03 门头，须核对过梁与构造柱。", "diameter": 63, "drop": 40}, {"id": "2F-STO-AC01", "face": "东侧中段", "at": 5560, "refAt": 5400, "ref": "东南内墙角", "height": 2700, "unit": "挂机", "indoor": "南墙东端，侧出孔，管沿东南墙角到东墙南端出孔", "outdoor": "东立面，晾衣阳台以南，卧室D外机上方。", "check": "靠近 2F-D03 门边，须现场核对过梁及构造柱，未核准不打孔。", "diameter": 63, "drop": 40, "cornerOK": true}]}, "acUnits": {"source": "小米米家空调官方说明书（35GW-PG15/N1A1、S1A1，内机 855×328×219，墙孔约 63；KFR-35GW/S1A1 外机 860×551×331）与小米官网安装介绍（内机离地不小于 2300、离顶不小于 150、两侧不小于 120）。外机背面离墙 200 由业主。2026-12-18 除客厅风管机外均为挂机，优先东西阳台挂墙，避开南向，机型、净距和结构待安装方核实。 相邻外机按同立面中心线对齐，底高按楼层及避让条件分组。", "items": [{"id": "1F-BR1-AC01", "face": "西南侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 1377.5, "bottom": 3070, "centerRange": [1400, 1550], "face": "西南隔墙", "route": [[415, 3550], [295, 3480]], "cover": {"panel": 16, "gap": 3, "ductDepth": 100, "ductHeight": 130, "outerDepth": 135, "outerHeight": 120}}, "hole": {"up": -30}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 3300, "bottom": 2600, "back": 200, "centerRange": [3270, 3330], "where": "西立面，与卧室C和起居厅南段外机对齐。"}, "note": "卧室A 北墙挂机西侧距西内墙 750 mm。柜北端留空处用暖白可拆收口板，北墙短管盒接机身。西墙孔心距柜端仅 50 mm，孔、弯管、检修和排水待会核。"}, {"id": "1F-BR2-AC01", "face": "北面", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 10100, "bottom": 3070, "centerRange": [10050, 10120], "face": "西北纵墙", "route": [[4140, 10740]]}, "hole": {"up": 45}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 3850, "bottom": 2600, "back": 200, "centerRange": [3800, 3900], "where": "北立面支架，底离地 2600，路人举手够不到。"}, "note": "床头靠西墙（VR），内机改挂东墙北段（让开北窗窗帘盒），正对床尾。侧出孔：管沿北墙角约 0.3 m 到孔，在北窗窗帘盒端头后面。"}, {"id": "2F-HAL-AC02", "face": "北面", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 6500, "bottom": 2670, "centerRange": [6300, 6800]}, "hole": {"along": 248, "up": 45}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 6500, "bottom": 1850, "back": 200, "centerRange": [6200, 6800], "where": "北立面两窗之间，与休闲厅外机对齐。"}, "note": "大厅北侧两窗之间。南边另有柜机待定。"}, {"id": "2F-MBR-AC01", "face": "西北侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 1000, "bottom": 2670, "centerRange": [950, 1100], "face": "西北隔墙", "route": [[300, 7160]]}, "hole": {"up": 0}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": -532, "bottom": 2300, "back": 200, "centerRange": [-600, -480], "where": "2F-BAL1 主卧休闲阳台南端那面墙（西面外挑北侧墙）上，支架挂高，底离地 2300，不占阳台地面。", "line": {"axis": "x", "c": 7100, "dir": 1, "face": "西面外挑北侧"}, "route": [[-85, 7330], [-95, 7175]]}, "note": "2026-12-16 业主指定：内机挂南墙西段（西北隔墙，2F-ID05 主卫门头上方），避开西墙推拉门的窗帘盒。侧出孔：管从机身西端背后沿墙角约 0.3 m 到西墙南端出孔，孔心与机身底平齐，冷凝水可自流，直通阳台接外机。"}, {"id": "2F-BR3-AC01", "face": "西南侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 950, "bottom": 2670, "centerRange": [920, 1000], "face": "西南隔墙", "route": [[300, 3540]]}, "hole": {"up": 0}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 3300, "bottom": 2300, "back": 200, "centerRange": [3250, 3350], "where": "西立面支架，起居厅南段外机上方，底离地 2300。"}, "note": "业主 2026-12-16 16:46：外机不放正面，改挂西立面；管不穿吊顶、越短越好。内机挂北墙西端（床尾一侧），让开西窗窗帘盒，朝南吹。管从机身西端背后沿西北墙角约 0.4 m 到西墙北端出孔，孔心与机身底平齐，冷凝水自流。"}, {"id": "2F-BR4-AC01", "face": "东南侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 4150, "bottom": 2670, "centerRange": [4100, 4160], "face": "东南纵墙", "route": [[8900, 5140, 2600], [12650, 5140, 2600], [12680, 5000, 2550], [12680, 4920, 1800]], "via": "衣柜顶背后", "startOffset": 355}, "hole": {"up": -970}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 4750, "bottom": 1150, "back": 200, "centerRange": [4720, 4780], "where": "东立面，晾衣阳台以南，与衣帽间及客厅外机对齐。"}, "note": "业主 2026-12-16 16:46：外机不放正面，改挂东立面；管不穿吊顶。东墙、南墙整面都是窗帘盒，北墙整面衣柜，内机只能挂西墙北端（床头柜上方），朝东吹。连接管从机身北端背后进衣柜，在衣柜顶部背板后横穿到东端，再在柜内后角竖直下到 1.7 m 从东墙出孔，约 5 m，室内看不到。衣柜定做时要在顶部后面留约 100×100 的走管位，孔比内机底低约 1 m，冷凝水顺坡流出。"}, {"id": "3F-BR5-AC01", "face": "西北侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 3640, "bottom": 2670, "centerRange": [3600, 3650], "face": "西北隔墙", "route": [[3100, 7150], [300, 7150], [300, 7380]], "via": "衣柜顶背后"}, "hole": {"up": -70}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": -532, "bottom": 2300, "back": 200, "centerRange": [-562, -502], "where": "3F-BAL3 三层休闲阳台南端墙，与主卧外机对齐。", "line": {"axis": "x", "c": 7100, "dir": 1, "face": "西面外挑北侧"}, "route": [[-85, 7330], [-95, 7175]]}, "note": "南墙东段，沿衣柜背面至西墙，柜内需留走管空间。"}, {"id": "3F-BR6-AC01", "face": "东侧中段", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 12000, "bottom": 2670, "centerRange": [11900, 12060], "face": "楼梯隔墙", "route": [[12720, 8140]]}, "hole": {"up": 0}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 8290, "bottom": 2620, "back": 200, "centerRange": [8280, 8330], "where": "东立面 3F-BAL4 三层次卧阳台北端，跨阳台边界，避让推拉门及楼梯窗。"}, "note": "北墙东端朝南，避开东南两面窗帘盒。位于床侧上方，风向及睡眠区舒适性待核。"}, {"id": "2F-STO-AC01", "face": "东侧中段", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 12050, "bottom": 2720, "centerRange": [12000, 12060], "face": "东南隔墙", "route": [[12500, 5470], [12700, 5470]]}, "hole": {"up": -20}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 4750, "bottom": 2300, "back": 200, "centerRange": [4720, 4780], "where": "东立面，晾衣阳台以南，卧室D外机上方。", "line": {"axis": "y", "c": 13000, "dir": 1, "face": "东南侧"}, "route": [[13070, 5480]]}, "note": "南墙东端朝北，东墙短管至晾衣阳台南侧。机型及电源待核。"}, {"id": "3F-HAL-AC01", "face": "北面", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 6500, "bottom": 2670, "centerRange": [6300, 6800]}, "hole": {"along": 248, "up": 45}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 6500, "bottom": 1850, "back": 200, "centerRange": [6470, 6530], "where": "北立面两窗之间，与起居厅北段外机对齐。"}, "note": "北面两窗之间背出，与下层机位分层布置。匹数待安装方按空间核定。"}, {"id": "2F-HAL-AC01", "face": "西南侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 3020, "bottom": 2670, "centerRange": [2900, 3100], "face": "西侧纵墙", "route": [[4450, 3270, 2650], [4140, 3270, 2630], [4070, 3540, 2610], [410, 3540, 2490], [270, 3000, 2460]], "via": "卧室C北墙门头线槽", "cross": "西侧纵墙", "startOffset": 250}, "hole": {"up": -230}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 3300, "bottom": 1150, "back": 200, "centerRange": [3270, 3330], "where": "西立面，卧室C外机下方。"}, "note": "南段电视墙上方。经卧室C北墙门头绕到西面，穿内墙及明管均待现场确认。原柜机低插座需电工核对。"}]}, "furniture": {"source": "2026-12-16 按宜家居 VR（原木风别墅）全景和定制报价单尺寸摆放，位置看图推定，未现场复尺。", "items": [{"id": "1F-BR1-WR", "room": "1F-BR1", "f": 1, "kind": "wardrobe", "title": "卧室A · 西墙衣柜与梳妆台一体柜", "box": [200, 450, 800, 3250], "h": 3250, "front": "E", "note": "柜长 2800 含南端梳妆位 800，衣柜占 2000。距南墙 250，北端留 350 走管。暖白平板门与浅木开放格按业主效果图示意。", "vanityWidth": 800, "loftBottom": 2430, "nicheTop": 1490, "nicheShelf": 1230, "design": "BR1-20261219"}, {"id": "1F-BR1-BED", "room": "1F-BR1", "f": 1, "kind": "bed", "title": "卧室A · 1.5 米床与浅木床架", "box": [2100, 750, 4150, 2300], "h": 1100, "head": "E", "mattress": [1500, 2000], "note": "床头朝东。床框外宽 1550、长 2050。床尾至柜面 1300，北侧至墙 1300，南侧至墙 550，未扣窗帘。", "design": "BR1-20261219"}, {"id": "1F-BR1-HB", "room": "1F-BR1", "f": 1, "kind": "panel", "title": "卧室A · 浅木床头与暖白护墙板", "box": [4150, 250, 4200, 2650], "h": 2050, "note": "保留原 2400 宽、50 厚和 2050 高。暖白饰面、竖向细槽和木边按效果图示意，收边待复尺。", "design": "BR1-20261219"}, {"id": "1F-BR1-NS", "room": "1F-BR1", "f": 1, "kind": "stand", "title": "卧室A · 进门左侧床头柜", "box": [3750, 2300, 4150, 2600], "h": 500, "note": "宽 300、深 400，放在床北侧。与房门洞侧边相距 50，门套、门扇开启和开关位置待核。", "front": "W", "design": "BR1-20261219"}, {"id": "1F-BR1-VAN", "room": "1F-BR1", "f": 1, "kind": "dressingDesk", "title": "卧室A · 一体柜南端梳妆台", "box": [200, 450, 800, 1250], "h": 780, "note": "靠南窗，与西墙衣柜共用总宽。台面高 780，台下留坐位。上方吊柜和开放格归入一体柜。", "front": "E", "design": "BR1-20261219"}, {"id": "1F-BR2-WR", "room": "1F-BR2", "f": 1, "kind": "wardrobe", "title": "右房衣柜（宜家居 2800×3250×600）", "box": [200, 7100, 3000, 7700], "h": 3250, "front": "N", "note": "VR 一楼次卧：衣柜在西南角沿南墙，西墙南端因此留 600 无反光槽。"}, {"id": "1F-BR2-BED", "room": "1F-BR2", "f": 1, "kind": "bed", "title": "双人床 1.8 m", "box": [200, 8350, 2200, 10150], "h": 1100, "head": "W"}, {"id": "1F-BR2-NS1", "room": "1F-BR2", "f": 1, "kind": "stand", "title": "床头柜", "box": [200, 7900, 600, 8300], "h": 500, "note": ""}, {"id": "1F-BR2-NS2", "room": "1F-BR2", "f": 1, "kind": "stand", "title": "床头柜", "box": [200, 10200, 600, 10600], "h": 500, "note": ""}, {"id": "2F-WIC-WR", "room": "2F-MBR", "f": 2, "kind": "wardrobe", "title": "主人房衣柜（宜家居 3509×3000×600，示意）", "box": [1900, 5400, 4200, 6000], "h": 3000, "front": "N", "note": "12-17 改：报价「衣帽间 4230」放到 2F-STO 衣帽间；这里按报价「主人房衣柜 3509」理解（2300+转角 900≈3200），位置沿用 VR 推定，待确认。"}, {"id": "2F-WIC-WR2", "room": "2F-MBR", "f": 2, "kind": "wardrobe", "title": "主人房衣柜（转角段，示意）", "box": [1900, 6000, 2500, 6900], "h": 3000, "front": "E", "note": ""}, {"id": "2F-MBR-BED", "room": "2F-MBR", "f": 2, "kind": "bed", "title": "双人床 1.8 m", "box": [2150, 8100, 4200, 9900], "h": 1100, "head": "E"}, {"id": "2F-MBR-NS1", "room": "2F-MBR", "f": 2, "kind": "stand", "title": "床头柜", "box": [3750, 7650, 4150, 8050], "h": 500, "note": ""}, {"id": "2F-MBR-NS2", "room": "2F-MBR", "f": 2, "kind": "stand", "title": "床头柜", "box": [3750, 9950, 4150, 10350], "h": 500, "note": ""}, {"id": "2F-MBR-VAN", "room": "2F-MBR", "f": 2, "kind": "stand", "title": "梳妆台", "box": [1400, 10300, 3000, 10800], "h": 750, "note": "VR 二楼主卧：北窗下梳妆台，床头靠东墙，西侧阳台门边书桌。"}, {"id": "2F-BR3-WR", "room": "2F-BR3", "f": 2, "kind": "wardrobe", "title": "小房衣柜（宜家居 2255×3000×600）", "box": [3600, 200, 4200, 2455], "h": 3000, "front": "W", "note": "VR 二楼次卧（小）：床头在西窗下，衣柜在东墙南段，门在北墙东端。"}, {"id": "2F-BR3-BED", "room": "2F-BR3", "f": 2, "kind": "bed", "title": "双人床 1.5 m", "box": [200, 1150, 2200, 2650], "h": 1100, "head": "W"}, {"id": "2F-BR3-NS1", "room": "2F-BR3", "f": 2, "kind": "stand", "title": "床头柜", "box": [200, 700, 600, 1100], "h": 500, "note": ""}, {"id": "2F-BR3-NS2", "room": "2F-BR3", "f": 2, "kind": "stand", "title": "床头柜", "box": [200, 2700, 600, 3100], "h": 500, "note": ""}, {"id": "2F-BR4-WR", "room": "2F-BR4", "f": 2, "kind": "wardrobe", "title": "大房衣柜（宜家居 4045×3000×600）", "box": [8800, 4600, 12800, 5200], "h": 3000, "front": "S", "note": "VR 二楼次卧（大）：衣柜整面靠北墙（东南隔墙），床头靠西墙，门在西南角。"}, {"id": "2F-BR4-BED", "room": "2F-BR4", "f": 2, "kind": "bed", "title": "双人床 1.8 m", "box": [8800, 2100, 10800, 3900], "h": 1100, "head": "W"}, {"id": "2F-BR4-NS1", "room": "2F-BR4", "f": 2, "kind": "stand", "title": "床头柜", "box": [8800, 1650, 9200, 2050], "h": 500, "note": ""}, {"id": "2F-BR4-NS2", "room": "2F-BR4", "f": 2, "kind": "stand", "title": "床头柜", "box": [8800, 3950, 9200, 4350], "h": 500, "note": ""}, {"id": "2F-BR4-VAN", "room": "2F-BR4", "f": 2, "kind": "stand", "title": "梳妆台（宜家居 1600×780×500）", "box": [9900, 200, 11500, 700], "h": 780, "note": "VR：南窗下书桌兼梳妆台。"}, {"id": "3F-BR5-WR", "room": "3F-BR5", "f": 3, "kind": "wardrobe", "title": "主人房衣柜（宜家居 2860×3000×600）", "box": [300, 7100, 3160, 7700], "h": 3000, "front": "N", "note": "VR 三楼次卧：床头靠东墙，门在东墙南端，衣柜靠南墙。"}, {"id": "3F-BR5-BED", "room": "3F-BR5", "f": 3, "kind": "bed", "title": "双人床 1.8 m", "box": [2150, 8400, 4200, 10200], "h": 1100, "head": "E"}, {"id": "3F-BR5-NS1", "room": "3F-BR5", "f": 3, "kind": "stand", "title": "床头柜", "box": [3750, 7950, 4150, 8350], "h": 500, "note": ""}, {"id": "3F-BR5-NS2", "room": "3F-BR5", "f": 3, "kind": "stand", "title": "床头柜", "box": [3750, 10250, 4150, 10650], "h": 500, "note": ""}, {"id": "3F-BR6-WR", "room": "3F-BR6", "f": 3, "kind": "wardrobe", "title": "次卧衣柜（宜家居 2649×3000×600，L 形）", "box": [8800, 6550, 9400, 8200], "h": 3000, "front": "E", "note": "VR 三楼次卧：床头靠北墙，L 形衣柜在西北角，门在西墙南端。"}, {"id": "3F-BR6-WR2", "room": "3F-BR6", "f": 3, "kind": "wardrobe", "title": "次卧衣柜（L 形北段）", "box": [9400, 7600, 10300, 8200], "h": 3000, "front": "S", "note": ""}, {"id": "3F-BR6-BED", "room": "3F-BR6", "f": 3, "kind": "bed", "title": "双人床 1.5 m", "box": [10550, 6150, 12050, 8200], "h": 1100, "head": "N"}, {"id": "3F-BR6-NS", "room": "3F-BR6", "f": 3, "kind": "stand", "title": "床头柜", "box": [10050, 7750, 10500, 8150], "h": 500, "note": ""}, {"id": "1F-KIT-TALL", "room": "1F-KIT", "f": 1, "kind": "wardrobe", "title": "电器高柜（宜家居 650×2800×600，嵌烤箱）", "box": [8790, 7600, 9440, 8200], "h": 2800, "batch": "1F-20261216", "front": "S", "note": "施工图：北墙西端 700 高柜。⚠️ 深 600 会伸进西墙推拉门 1F-ID04 北端约 90，下单前要复尺。"}, {"id": "1F-KIT-BASE-N", "room": "1F-KIT", "f": 1, "kind": "base", "title": "橱柜地柜北段（灶台，台面 850 高）", "box": [9440, 7600, 12800, 8200], "h": 850, "batch": "1F-20261216", "front": "S", "hob": [10700, 7880], "note": "施工图北墙：700 高柜 + 2712 台面 + 618 转角；地柜合计 5.13 米。"}, {"id": "1F-KIT-BASE-E", "room": "1F-KIT", "f": 1, "kind": "base", "title": "橱柜地柜东段（窗下水槽）", "box": [12200, 6010, 12800, 7600], "h": 850, "batch": "1F-20261216", "front": "W", "sink": [12480, 6755, 450, 680], "note": "效果图：水槽在东窗下（窗台 950，高于台面）。报价单把悍高 680×450 单盆列在吧台柜项下；2026-12-16 业主确认水槽放东窗下。"}, {"id": "1F-KIT-UP", "room": "1F-KIT", "f": 1, "kind": "upper", "title": "橱柜吊柜（宜家居 3395×1200×350）", "box": [9440, 7850, 12800, 8200], "h": 1200, "batch": "1F-20261216", "z": 1500, "front": "S", "hood": [10700, 900], "note": ""}, {"id": "1F-KIT-ISL", "room": "1F-ISL", "f": 1, "kind": "base", "title": "1F-ISL 半岛 · 地柜示意", "box": [10660, 5410, 12800, 6010], "h": 900, "batch": "1F-20261216", "front": "N", "note": "与 1F-BAR 吧台分开核对。洗碗机归吧台。原报价柜体位置暂留，半岛水槽及柜体分界待现场复尺。"}, {"id": "1F-KIT-BAR", "room": "1F-BAR", "f": 1, "kind": "slab", "title": "1F-BAR 吧台 · 仅台面外挑部分", "box": [10660, 5110, 12555, 5410], "h": 40, "batch": "1F-20261216", "z": 860, "color": 15987180, "note": "靠客厅一侧，仅示意外挑台面。洗碗机、进排水及柜内电源归吧台下柜，下柜边界与机位待复尺，不按本片台面下单。"}, {"id": "1F-KIT-FRIDGE", "room": "1F-KIT", "f": 1, "kind": "fridge", "title": "冰箱（西南角墙垛，净宽 910）", "box": [8795, 5410, 9700, 6080], "h": 1800, "batch": "1F-20261216", "front": "N", "note": "冰箱型号未定；普通散热款宽须 ≤810。"}, {"id": "1F-KIT-FRIDGE-UP", "room": "1F-KIT", "f": 1, "kind": "wardrobe", "title": "冰箱柜上部（宜家居冰箱柜 1000×2800×600）", "box": [8790, 5410, 9705, 6010], "h": 950, "batch": "1F-20261216", "z": 1850, "front": "N", "note": ""}, {"id": "1F-ENT-SHOE", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "玄关鞋柜（宜家居 1950×3250×350）", "box": [4400, 650, 4750, 2600], "h": 3250, "batch": "1F-20261216", "front": "E", "niche": [950, 1500], "nicheDepth": 300, "note": "效果图：进门右手边西墙，北边紧挨卧室A门。"}, {"id": "1F-LIV-SCR", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "屏风柜（朝客厅一面，宽 1378）", "box": [5300, 4850, 6678, 5200], "h": 3250, "batch": "1F-20261216", "front": "S", "note": "报价单屏风柜宽 2178，按 1378 柜 + 800 玻璃屏风理解；与餐边柜A背靠背，挡住正门看餐厅。"}, {"id": "1F-LIV-SCRG", "room": "1F-LIV", "f": 1, "kind": "glass", "title": "金框长虹玻璃屏风（800×2250 + 800×900）", "box": [6678, 4990, 7478, 5060], "h": 3150, "batch": "1F-20261216", "rail": 900, "note": ""}, {"id": "1F-DIN-SBA", "room": "1F-DIN", "f": 1, "kind": "wardrobe", "title": "餐边柜A（宜家居 1378×3250×450，岩板台面）", "box": [5300, 5200, 6678, 5650], "h": 3250, "batch": "1F-20261216", "front": "N", "niche": [950, 1550], "nicheDepth": 400, "note": "效果图：与屏风柜背靠背，中间岩板台面开放格。"}, {"id": "1F-DIN-SBB", "room": "1F-DIN", "f": 1, "kind": "wardrobe", "title": "餐边柜B（宜家居 1890×2400×350，岩板台面）", "box": [4400, 7950, 4750, 9840], "h": 2400, "batch": "1F-20261216", "front": "E", "niche": [950, 1550], "nicheDepth": 300, "note": "位置推定：餐厅西墙。"}, {"id": "1F-DIN-TBL", "room": "1F-DIN", "f": 1, "kind": "table", "title": "圆餐桌 1.4 m（6 人）", "box": [5800, 7200, 7200, 8600], "h": 750, "batch": "1F-20261216", "seats": 6, "note": ""}, {"id": "1F-LIV-TVC", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "电视地柜（宜家居 4350×300×350）", "box": [12450, 710, 12800, 5060], "h": 300, "batch": "1F-20261216", "front": "W", "note": "效果图：电视墙在东墙，左手边是厨房半岛，右手边是南窗。"}, {"id": "1F-LIV-TVT", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "电视高柜（宜家居 500×2900×240）", "box": [12560, 210, 12800, 710], "h": 2900, "batch": "1F-20261216", "front": "W", "note": ""}, {"id": "1F-LIV-TV", "room": "1F-LIV", "f": 1, "kind": "slab", "title": "电视（75 寸示意）", "box": [12760, 1960, 12800, 3640], "h": 960, "batch": "1F-20261216", "z": 1050, "color": 2500907, "note": ""}, {"id": "1F-LIV-SBK", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "沙发靠柜（宜家居 2600×1050×450）", "box": [8650, 1405, 9100, 4005], "h": 1050, "batch": "1F-20261216", "front": "W", "note": "效果图：沙发背后矮柜，柜门朝餐厅。"}, {"id": "1F-LIV-SOFA", "room": "1F-LIV", "f": 1, "kind": "sofa", "title": "三人沙发 2.4 m", "box": [9100, 1505, 10050, 3905], "h": 850, "batch": "1F-20261216", "front": "E", "note": "面朝东墙电视，沙发前沿到电视柜约 2.4 米。"}, {"id": "1F-LIV-TEA", "room": "1F-LIV", "f": 1, "kind": "table", "title": "圆茶几 0.9 m", "box": [10450, 2255, 11350, 3155], "h": 420, "batch": "1F-20261216", "color": 15131095, "note": ""}, {"id": "1F-LDY-WASH", "room": "1F-LDY", "f": 1, "kind": "washer", "title": "洗晾角 · 洗烘一体机（单台）", "box": [200, 4550, 850, 5200], "h": 850, "batch": "1F-20261216", "front": "S", "note": "按业主决定先用一台，未来叠放位置及 1F-LDY-PW02 底盒保留。机高沿用原示意单台高度，窗边净空待量。", "stack": 1}, {"id": "1F-LDY-SINK", "room": "1F-LDY", "f": 1, "kind": "base", "title": "洗手盆柜（宜家居 1050×900×600，微晶一体盆）", "box": [850, 4600, 1900, 5200], "h": 900, "batch": "1F-20261216", "front": "S", "sink": [1375, 4870, 500, 380], "note": "东边紧挨一层卫门。"}, {"id": "1F-LDY-UP", "room": "1F-LDY", "f": 1, "kind": "upper", "title": "干区吊柜（宜家居 1800×900×350，示意画在盆柜上方）", "box": [850, 4850, 1900, 5200], "h": 900, "batch": "1F-20261216", "z": 1650, "front": "S", "note": "报价单还有一组 1800×900×600 上柜，位置看不出来，未画。"}, {"id": "1F-BTH-SHW", "room": "1F-BTH", "f": 1, "kind": "shower", "title": "淋浴区（半玻璃隔断 + 花洒）", "box": [200, 5400, 1100, 6900], "h": 2000, "batch": "1F-20261216", "glass": [1100, 6000, 1100, 6900], "head": [650, 6880, 0, -1], "note": "按卫生间专项：淋浴区在西窗下，立管不挡窗，装北墙。"}, {"id": "1F-BTH-WC", "room": "1F-BTH", "f": 1, "kind": "toilet", "title": "马桶", "box": [1300, 6200, 1700, 6900], "h": 780, "batch": "1F-20261216", "front": "S", "note": "前方留空约 800（≥600 达标）。"}, {"id": "1F-BTH-VAN", "room": "1F-BTH", "f": 1, "kind": "vanity", "title": "浴室柜 + 镜柜（宽 680）", "box": [2300, 6220, 2800, 6900], "h": 850, "batch": "1F-20261216", "front": "W", "mirror": [1200, 700, 150], "note": "门开足后东墙只剩约 680，盆柜宽 ≤680（卫生间专项第 4 条）。"}, {"id": "2F-HAL-SIDE", "room": "2F-HAL", "f": 2, "kind": "wardrobe", "title": "餐边柜（宜家居 3216×3000×350）", "box": [4400, 6900, 4750, 10116], "h": 3000, "front": "E", "niche": [850, 1650], "nicheDepth": 330, "note": "2F 效果图第1张：门旁整面高柜，中段开放格。推定靠西墙、紧挨 2F-ID01 门北侧。2楼全屋定制效果图 + 报价单 2F明细", "batch": "23F-20261217"}, {"id": "2F-HAL-BAR", "room": "2F-HAL", "f": 2, "kind": "base", "title": "水吧台柜（2750×850，12-17 Charlie 定深 900，悍高单盆）", "box": [4800, 9900, 7550, 10800], "h": 850, "front": "S", "sink": [5300, 10350, 560, 420], "step": 550, "note": "12-17 Charlie 定：柜深由报价 350 改 900，单盆 680×450 可放下。北窗下。", "batch": "23F-20261217"}, {"id": "2F-HAL-DT", "room": "2F-HAL", "f": 2, "kind": "rtable", "title": "餐桌 1.6 m（6 人，示意）", "box": [5600, 7950, 7200, 8850], "h": 750, "chairs": 3, "note": "效果图第1张：原木餐桌配叉骨椅，尺寸示意。", "batch": "23F-20261217"}, {"id": "2F-HAL-TV", "room": "2F-HAL", "f": 2, "kind": "wardrobe", "title": "电视地柜（宜家居 1700×350×350，悬空）", "box": [4400, 1700, 4750, 3400], "h": 350, "z": 250, "front": "E", "note": "12-17 Charlie 定：电视墙=西墙（西侧纵墙）。", "batch": "23F-20261217"}, {"id": "2F-HAL-TVS", "room": "2F-HAL", "f": 2, "kind": "slab", "title": "电视（65 寸示意）", "box": [4400, 1950, 4440, 3150], "h": 830, "z": 1000, "color": 2500907, "note": "", "batch": "23F-20261217"}, {"id": "2F-HAL-SOFA", "room": "2F-HAL", "f": 2, "kind": "sofa", "title": "三人沙发 2.4 m（示意）", "box": [7700, 1950, 8600, 4350], "h": 800, "front": "W", "note": "报价单无，示意。电视墙定在西墙后，沙发靠东墙面朝西。", "batch": "23F-20261217"}, {"id": "2F-HAL-CT", "room": "2F-HAL", "f": 2, "kind": "table", "title": "圆茶几 0.8 m", "box": [6200, 2750, 7000, 3550], "h": 420, "color": 9069636, "note": "", "batch": "23F-20261217"}, {"id": "2F-STO-WR", "room": "2F-STO", "f": 2, "kind": "wardrobe", "title": "衣帽间衣柜北段（宜家居 4230×3000×600 之一，3350）", "box": [8800, 7600, 12150, 8200], "h": 3000, "front": "S", "note": "2F 效果图第3张：L 形衣柜，右手边是通晾衣阳台的门。北段止于阳台门 2F-D03 前 600。报价「衣帽间」放 2F-STO（房间名就叫衣帽间），推定。", "batch": "23F-20261217"}, {"id": "2F-STO-WR2", "room": "2F-STO", "f": 2, "kind": "wardrobe", "title": "衣帽间衣柜西段（4230 之二，880）", "box": [8800, 6720, 9400, 7600], "h": 3000, "front": "E", "note": "北段 3350 + 西段 880 = 4230；西段南端让开 2F-ID04 门口。", "batch": "23F-20261217"}, {"id": "2F-STO-PNL", "room": "2F-STO", "f": 2, "kind": "panel", "title": "木饰面护墙板（1662×3000）", "box": [8850, 5400, 10512, 5418], "h": 3000, "note": "效果图第3张左侧挂衣钩 + 抽屉吊柜那面。南墙西段，东段留给空调内机和走管。", "batch": "23F-20261217"}, {"id": "2F-STO-DR", "room": "2F-STO", "f": 2, "kind": "upper", "title": "抽屉吊柜（宜家居 1000×500×600，示意深 450）", "box": [9500, 5418, 10500, 5868], "h": 500, "z": 450, "front": "N", "note": "悬空换衣凳/抽屉。", "batch": "23F-20261217"}, {"id": "2F-LDY-WC", "room": "2F-LDY", "f": 2, "kind": "base", "title": "洗衣机柜（宜家居 1150×1250×600，微晶一体盆）", "box": [13500, 6930, 14050, 8080], "h": 900, "front": "W", "sink": [13790, 7740, 380, 420], "note": "报价 1150×1250×600，这里深按 550、只画到台面。阳台栏杆反坎内净宽约 1065，柜贴东侧反坎摆，门 2F-D03 前只剩约 510 通行，偏挤，待确认（可改滚筒放衣帽间或减深）。推定。", "batch": "23F-20261217"}, {"id": "3F-HAL-SIDE", "room": "3F-HAL", "f": 3, "kind": "wardrobe", "title": "茶水餐边柜（宜家居 2618×3000×350）", "box": [4400, 8100, 4750, 10718], "h": 3000, "front": "E", "niche": [850, 1600], "nicheDepth": 330, "note": "3F 效果图第1、2张：门旁高柜+中段开放格，右手边北窗。3楼全屋定制效果图 + 报价单 3F明细", "batch": "23F-20261217"}, {"id": "3F-HAL-TEA", "room": "3F-HAL", "f": 3, "kind": "rtable", "title": "茶桌 1.8 m（示意）", "box": [5600, 8700, 7400, 9600], "h": 750, "chairs": 1, "color": 4862756, "note": "效果图：深色实木茶桌。", "batch": "23F-20261217"}, {"id": "3F-DRY-VAN", "room": "3F-HAL", "f": 3, "kind": "vanity", "title": "休闲厅 · 柱旁洗手盆与银镜", "box": [3590, 5400, 4140, 5950], "h": 850, "hang": 120, "front": "N", "mirror": [1250, 900, 120], "note": "业主指定南窗与柱之间。位置、镜宽及高度暂估。3F-PBTH-W01 旧管口及排水待水电师傅复核。", "batch": "23F-20261217"}, {"id": "2F-PBTH-SHW", "room": "2F-PBTH", "f": 2, "kind": "shower", "title": "淋浴区（半玻璃隔断）", "box": [200, 3800, 1100, 5200], "h": 1950, "glass": [1100, 3800, 1100, 4650], "head": [650, 3830, 0, 1], "note": "推定淋浴在西窗一端，花洒在南墙（西墙有窗）。尺寸参考 1F 一层卫。", "batch": "23F-20261217"}, {"id": "2F-PBTH-WC", "room": "2F-PBTH", "f": 2, "kind": "toilet", "title": "马桶", "box": [1250, 4500, 1700, 5200], "h": 780, "front": "S", "note": "", "batch": "23F-20261217"}, {"id": "2F-PBTH-VAN", "room": "2F-PBTH", "f": 2, "kind": "vanity", "title": "浴室柜（宽 600）", "box": [1800, 4750, 2400, 5200], "h": 850, "front": "S", "mirror": [1200, 700, 130], "note": "门 2F-ID06 在东墙，柜放北墙避开门扇。", "batch": "23F-20261217"}, {"id": "2F-MBTH-SHW", "room": "2F-MBTH", "f": 2, "kind": "shower", "title": "淋浴区（半玻璃隔断）", "box": [-1100, 5400, -200, 6900], "h": 1950, "glass": [-200, 5400, -200, 6300], "head": [-650, 5430, 0, 1], "note": "推定淋浴在西窗外挑一端。", "batch": "23F-20261217"}, {"id": "2F-MBTH-WC", "room": "2F-MBTH", "f": 2, "kind": "toilet", "title": "马桶", "box": [0, 5400, 450, 6100], "h": 780, "front": "N", "note": "", "batch": "23F-20261217"}, {"id": "2F-MBTH-VAN", "room": "2F-MBTH", "f": 2, "kind": "vanity", "title": "浴室柜（宽 600）", "box": [1250, 5450, 1700, 6050], "h": 850, "front": "W", "mirror": [1200, 700, 130], "note": "门 2F-ID05 在北墙，柜靠东墙南段避开门扇。", "batch": "23F-20261217"}, {"id": "3F-PBTH-SHW", "room": "3F-PBTH", "f": 3, "kind": "shower", "title": "淋浴区（半玻璃隔断）", "box": [-1100, 5400, -200, 6900], "h": 1950, "glass": [-200, 5400, -200, 6300], "head": [-650, 5430, 0, 1], "note": "推定淋浴在西窗外挑一端。", "batch": "23F-20261217"}, {"id": "3F-PBTH-WC", "room": "3F-PBTH", "f": 3, "kind": "toilet", "title": "马桶", "box": [0, 5400, 450, 6100], "h": 780, "front": "N", "note": "北墙中间是立管封包（370×160）。", "batch": "23F-20261217"}, {"id": "3F-PBTH-WM", "room": "3F-PBTH", "f": 3, "kind": "washer", "title": "洗烘一体机（三层洗衣位）", "box": [1130, 5400, 1730, 5950], "h": 850, "stack": 1, "front": "N", "note": "主数据 §5.11：三层洗衣位在 3F-PBTH。洗手盆在门外干区。", "batch": "23F-20261217"}, {"id": "1F-STA-STO", "room": "1F-STA", "f": 1, "kind": "wardrobe", "title": "楼梯下家政储物柜（示意，不在宜家居报价单）", "box": [9200, 10200, 11300, 10800], "h": 1900, "front": "S", "batch": "23F-20261217", "note": "CLAUDE.md 硬决策：家政柜优先放 1F 楼梯间储物柜。放在上行第二跑梯段下（梯底最低约 2070），高 1900，宽度/分格待定，宜家居报价单里没有这项。"}, {"id": "3F-TER-TBL", "room": "3F-TER", "f": 3, "kind": "rtable", "title": "露台户外餐桌（示意）", "box": [5700, 2300, 7300, 3200], "h": 740, "chairs": 3, "color": 10259318, "batch": "23F-20261217", "note": "主数据：露台烧烤走炭火。仅示意活动范围，不是采购项。"}, {"id": "3F-HAL-LOW", "room": "3F-HAL", "f": 3, "kind": "lowStorage", "title": "休闲厅 · 南窗下储物柜", "box": [1900, 5400, 3590, 5880], "h": 760, "front": "N", "batch": "23F-20261217", "note": "按业主要求沿窗连续布置，尺寸及分缝暂估。需复核窗台石、纱扇、柱位及管道。"}], "source2": "2026-12-16 晚 一楼补充：宜家居一楼效果图 14 张 + 一楼报价明细尺寸 + 1F 施工图厨房尺寸，位置看图推定。", "source3": "2026-12-17 通宵补 2F/3F 厅、衣帽间、阳台、干区和三个卫生间（batch=23F-20261217），依据 2/3 楼效果图 PDF 和报价单，位置推定。"}, "ductAC": {"id": "1F-LIV-AC02", "face": "东南侧", "center": 2800, "bottom": 3380, "width": 1250, "depth": 450, "height": 198, "ventLength": 3940, "returnWidth": 220, "supplyHeight": 155, "outCenter": 4750, "outBottom": 2600, "note": "按小米商城 25084 的大3匹规格建模，实装铭牌待核。东南侧墙旁吊顶内机已装，已有孔。上下长风口按现场照片比例预览，未设独立检修口。风口尺寸、外机定位和管路待安装方核实。", "returnLength": 3780, "outWidth": 974, "outHeight": 744, "outDepth": 399, "model": "米家中央空调 巨省电 Pro 大3匹 75FW-OC20/N7B1", "url": "https://www.mi.com/shop/buy/detail?product_id=25084"}};
+<script>const DB={"version": "v2026.12.19.17", "rooms": {"1F-BR1": {"name": "卧室A", "box": [200, 200, 4200, 3600]}, "1F-BR2": {"name": "卧室B", "box": [200, 7100, 4200, 10800]}, "1F-BTH": {"name": "一层卫", "box": [200, 5400, 2800, 6900], "measured": [2700, 1500, 2890, 3070]}, "1F-LDY": {"name": "洗晾角", "box": [200, 3800, 4200, 5200], "measured": [4230, 1370, 3250], "note": "靠一层卫处，高度基准及走道边界待确认。"}, "1F-KIT": {"name": "厨房", "box": [8790, 5410, 12800, 8200]}, "1F-LIV": {"name": "客厅", "box": [4400, 620, 12800, 5200], "note": "与餐厅相通，显示矩形范围不含全部异形区域。"}, "1F-DIN": {"name": "餐厅", "box": [4400, 5200, 8590, 10800]}, "1F-POR": {"name": "门廊", "box": [4400, -1800, 8600, 420]}, "1F-STA": {"name": "楼梯间", "box": [8800, 8400, 12800, 10800]}, "2F-BR3": {"name": "卧室C", "box": [200, 200, 4200, 3600]}, "2F-BR4": {"name": "卧室D", "box": [8800, 200, 12800, 5200]}, "2F-MBR": {"name": "主卧", "box": [200, 7100, 4200, 10800]}, "2F-PBTH": {"name": "二层公卫", "box": [200, 3800, 2800, 5200], "measured": [2570, 1330, 2920, 3010]}, "2F-MBTH": {"name": "主卫", "box": [-1100, 5400, 1700, 6900], "measured": [2880, 1520, 2790, 2920]}, "2F-HAL": {"name": "起居厅", "box": [4400, 620, 8600, 10800]}, "2F-STO": {"name": "衣帽间", "box": [8800, 5400, 12800, 8200]}, "2F-STA": {"name": "楼梯", "box": [8800, 8400, 12800, 10800]}, "2F-BAL1": {"name": "主卧休闲阳台", "box": [-1300, 7100, 0, 11000], "measured": [3640, 980]}, "2F-BAL2": {"name": "观景阳台", "box": [4200, -1800, 8800, 420], "note": "现场长 3880 mm，宽有 1510、1780、1970 mm。按测点分别保留，勿用平均值定位。"}, "2F-LDY": {"name": "晾衣阳台", "box": [13000, 5200, 14300, 8400], "measured": [2720, 1050]}, "3F-BR5": {"name": "三层卧室", "box": [200, 7100, 4200, 10800], "note": "与休闲厅交界凹口归属待核。"}, "3F-BR6": {"name": "三层次卧", "box": [8800, 5400, 12800, 8200]}, "3F-PBTH": {"name": "三层公卫", "box": [-1100, 5400, 1730, 6900], "measured": [2850, 1500, 2870, 2980]}, "3F-HAL": {"name": "休闲厅", "basinTileLayout": {"date": "2026-12-15", "door": "3F-ID03", "otherRoom": "3F-PBTH", "measuredWidth": 1490, "wallWidthBothSides": 1500, "openingWidth": 800, "northReturn": 140}, "box": [4400, 5400, 8600, 10800]}, "3F-STA": {"name": "三层楼梯", "box": [8800, 8400, 12800, 10800]}, "3F-BAL3": {"name": "三层休闲阳台", "box": [-1300, 7100, 0, 11000], "measured": [3660, 980]}, "3F-BAL4": {"name": "三层次卧阳台", "box": [13000, 5200, 14300, 8400], "measured": [2750, 1040]}, "3F-TER": {"name": "露台", "box": [0, 0, 13000, 5200], "note": "室外边界和南侧凸出为示意，左右分段与实测表存在差异。"}, "3F-ROOF": {"name": "天台", "box": [-1300, 0, 14300, 11000]}}, "walls": [{"id": "WL-1F-O-01", "f": 1, "title": "南面西段", "axis": "x", "c": 100, "start": 0, "end": 4200, "openings": [["1F-W02", 2200, 2190, 2420, 400]], "outer": true, "thickness": 200}, {"id": "WL-1F-O-02", "f": 1, "title": "南面东段", "axis": "x", "c": 100, "start": 8800, "end": 13000, "openings": [["1F-W01", 10800, 2160, 2420, 400]], "outer": true, "thickness": 200}, {"id": "WL-1F-O-03", "f": 1, "title": "南面中段", "axis": "x", "c": 520, "start": 4400, "end": 8600, "openings": [["1F-D01", 6500, 2300, 3100, 0]], "outer": true, "thickness": 200}, {"id": "WL-1F-O-04", "f": 1, "title": "西南侧", "axis": "y", "c": 100, "start": 200, "end": 5300, "openings": [["1F-W03", 4500, 1130, 1855, 920]], "outer": true, "thickness": 200}, {"id": "WL-1F-O-05", "f": 1, "title": "东南侧", "axis": "y", "c": 12900, "start": 200, "end": 5300, "openings": [], "outer": true, "thickness": 200}, {"id": "WL-1F-O-06", "f": 1, "title": "南面西侧转角", "axis": "y", "c": 4300, "start": 0, "end": 620, "openings": [], "outer": true, "thickness": 200}, {"id": "WL-1F-O-07", "f": 1, "title": "南面东侧转角", "axis": "y", "c": 8700, "start": 0, "end": 620, "openings": [], "outer": true, "thickness": 200}, {"id": "WL-1F-O-08", "f": 1, "title": "北面", "axis": "x", "c": 10900, "start": 0, "end": 13000, "openings": [["1F-W07", 2200, 1805, 1845, 900], ["1F-W05", 5170, 850, 1845, 900], ["1F-W06", 7830, 850, 1845, 900]], "outer": true, "thickness": 200}, {"id": "WL-1F-O-09", "f": 1, "title": "西北侧", "axis": "y", "c": 100, "start": 5300, "end": 10800, "openings": [["1F-W04", 6150, 800, 1220, 1560]], "outer": true, "thickness": 200}, {"id": "WL-1F-O-10", "f": 1, "title": "东侧中段", "axis": "y", "c": 12900, "start": 5300, "end": 8300, "openings": [["1F-W08", 6755, 1600, 1820, 950]], "outer": true, "thickness": 200}, {"id": "WL-1F-O-11", "f": 1, "title": "东侧楼梯段", "axis": "y", "c": 12900, "start": 8300, "end": 10800, "openings": [["1F-W09", 9600, 1200, 815, 2335]], "outer": true, "thickness": 200}, {"id": "WL-1F-I-01", "f": 1, "title": "楼梯隔墙", "axis": "x", "c": 8300, "start": 8590, "end": 12800, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-1F-I-02", "f": 1, "title": "东侧隔墙", "axis": "y", "c": 8690, "start": 5410, "end": 8200, "openings": [["1F-ID04", 6925, 1530, 2300, 0]], "outer": false, "thickness": 200}, {"id": "WL-1F-I-03", "f": 1, "title": "东南隔墙", "axis": "x", "c": 5310, "start": 8590, "end": 12800, "openings": [], "outer": false, "thickness": 200, "passage": [11130, 2850, 3200, 0]}, {"id": "WL-1F-I-04", "f": 1, "title": "西南隔墙", "axis": "x", "c": 3700, "start": 200, "end": 4400, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-1F-I-05", "f": 1, "title": "西侧纵墙", "axis": "y", "c": 4300, "start": 620, "end": 3600, "openings": [["1F-ID01", 3100, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-1F-I-06", "f": 1, "title": "西侧中隔墙", "axis": "x", "c": 5300, "start": 200, "end": 3000, "openings": [["1F-ID03", 2356, 820, 2060, 0]], "outer": false, "thickness": 200}, {"id": "WL-1F-I-07", "f": 1, "title": "卫生间隔墙", "axis": "y", "c": 2900, "start": 5400, "end": 6900, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-1F-I-08", "f": 1, "title": "西北隔墙", "axis": "x", "c": 7000, "start": 200, "end": 4400, "openings": [["1F-ID02", 3599, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-1F-I-09", "f": 1, "title": "西北纵墙", "axis": "y", "c": 4300, "start": 7100, "end": 10800, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-2F-O-01", "f": 2, "title": "南面西段", "axis": "x", "c": 100, "start": 0, "end": 4200, "openings": [["2F-W02", 2200, 2190, 1910, 900]], "outer": true, "thickness": 200}, {"id": "WL-2F-O-02", "f": 2, "title": "南面东段", "axis": "x", "c": 100, "start": 8800, "end": 13000, "openings": [["2F-W01", 10800, 2160, 1910, 900]], "outer": true, "thickness": 200}, {"id": "WL-2F-O-03", "f": 2, "title": "南面中段", "axis": "x", "c": 520, "start": 4400, "end": 8600, "openings": [["2F-D01", 6500, 2395, 2775, 0]], "outer": true, "thickness": 200}, {"id": "WL-2F-O-04", "f": 2, "title": "西南侧", "axis": "y", "c": 100, "start": 200, "end": 5200, "openings": [["2F-W05", 1900, 1320, 1845, 920], ["2F-W04", 4500, 800, 1225, 1540]], "outer": true, "thickness": 200}, {"id": "WL-2F-O-05", "f": 2, "title": "东南侧", "axis": "y", "c": 12900, "start": 200, "end": 5300, "openings": [["2F-W09", 2700, 2375, 1845, 900]], "outer": true, "thickness": 200}, {"id": "WL-2F-O-06", "f": 2, "title": "南面西侧转角", "axis": "y", "c": 4300, "start": 0, "end": 620, "openings": [], "outer": true, "thickness": 200}, {"id": "WL-2F-O-07", "f": 2, "title": "南面东侧转角", "axis": "y", "c": 8700, "start": 0, "end": 620, "openings": [], "outer": true, "thickness": 200}, {"id": "WL-2F-O-08", "f": 2, "title": "北面", "axis": "x", "c": 10900, "start": 0, "end": 13000, "openings": [["2F-W08", 2200, 1805, 1845, 900], ["2F-W06", 5170, 850, 1845, 900], ["2F-W07", 7830, 850, 1845, 900]], "outer": true, "thickness": 200}, {"id": "WL-2F-O-09", "f": 2, "title": "西面外挑", "axis": "y", "c": -1200, "start": 5400, "end": 6900, "openings": [["2F-W03", 6150, 800, 1215, 1550]], "outer": true, "thickness": 200}, {"id": "WL-2F-O-10", "f": 2, "title": "西北侧", "axis": "y", "c": 100, "start": 7100, "end": 10800, "openings": [["2F-D02", 8950, 2175, 2455, 0]], "outer": true, "thickness": 200}, {"id": "WL-2F-O-11", "f": 2, "title": "西面外挑北侧", "axis": "x", "c": 7000, "start": -1300, "end": 0, "openings": [], "outer": true, "thickness": 200}, {"id": "WL-2F-O-12", "f": 2, "title": "西面外挑南侧", "axis": "x", "c": 5300, "start": -1300, "end": 200, "openings": [], "outer": true, "thickness": 200}, {"id": "WL-2F-O-13", "f": 2, "title": "东侧中段", "axis": "y", "c": 12900, "start": 5300, "end": 8300, "openings": [["2F-D03", 6800, 2170, 2465, 0]], "outer": true, "thickness": 200}, {"id": "WL-2F-O-14", "f": 2, "title": "东侧楼梯段", "axis": "y", "c": 12900, "start": 8300, "end": 10800, "openings": [["2F-W10", 9600, 1200, 815, 300], ["2F-W11", 9600, 1200, 815, 2200]], "outer": true, "thickness": 200}, {"id": "WL-2F-I-01", "f": 2, "title": "楼梯隔墙", "axis": "x", "c": 8300, "start": 8600, "end": 12800, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-2F-I-02", "f": 2, "title": "东侧隔墙", "axis": "y", "c": 8700, "start": 5400, "end": 8200, "openings": [["2F-ID04", 6020, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-2F-I-03", "f": 2, "title": "东南隔墙", "axis": "x", "c": 5300, "start": 8600, "end": 12800, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-2F-I-04", "f": 2, "title": "西南隔墙", "axis": "x", "c": 3700, "start": 200, "end": 4400, "openings": [["2F-ID02", 3730, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-2F-I-05", "f": 2, "title": "西侧纵墙", "axis": "y", "c": 4300, "start": 620, "end": 3600, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-2F-I-06", "f": 2, "title": "西侧中隔墙", "axis": "x", "c": 5300, "start": 200, "end": 4400, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-2F-I-07", "f": 2, "title": "卫生间隔墙", "axis": "y", "c": 2900, "start": 3800, "end": 5200, "openings": [["2F-ID06", 4263, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-2F-I-08", "f": 2, "title": "东南纵墙", "axis": "y", "c": 8700, "start": 620, "end": 5200, "openings": [["2F-ID03", 1170, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-2F-I-09", "f": 2, "title": "西北隔墙", "axis": "x", "c": 7000, "start": 0, "end": 1900, "openings": [["2F-ID05", 1238, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-2F-I-10", "f": 2, "title": "西北纵墙", "axis": "y", "c": 4300, "start": 5400, "end": 10800, "openings": [["2F-ID01", 6430, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-2F-I-11", "f": 2, "title": "主卫隔墙", "axis": "y", "c": 1800, "start": 5400, "end": 6900, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-3F-O-01", "f": 3, "title": "南面", "axis": "x", "c": 5300, "start": -1300, "end": 13000, "openings": [["3F-W02", 2751, 1605, 1845, 900], ["3F-D01", 6500, 2400, 2745, 0], ["3F-W01", 10800, 1615, 1845, 900]], "outer": true, "thickness": 200}, {"id": "WL-3F-O-02", "f": 3, "title": "北面", "axis": "x", "c": 10900, "start": 0, "end": 13000, "openings": [["3F-W06", 2200, 1805, 1845, 900], ["3F-W04", 5170, 850, 1845, 900], ["3F-W05", 7830, 850, 1845, 900]], "outer": true, "thickness": 200}, {"id": "WL-3F-O-03", "f": 3, "title": "西面外挑", "axis": "y", "c": -1200, "start": 5400, "end": 6900, "openings": [["3F-W03", 6150, 800, 1215, 1560]], "outer": true, "thickness": 200}, {"id": "WL-3F-O-04", "f": 3, "title": "西北侧", "axis": "y", "c": 100, "start": 7100, "end": 10800, "openings": [["3F-D02", 8950, 2180, 2435, 0]], "outer": true, "thickness": 200}, {"id": "WL-3F-O-05", "f": 3, "title": "西面外挑北侧", "axis": "x", "c": 7000, "start": -1300, "end": 0, "openings": [], "outer": true, "thickness": 200}, {"id": "WL-3F-O-06", "f": 3, "title": "东侧中段", "axis": "y", "c": 12900, "start": 5400, "end": 8300, "openings": [["3F-D03", 6800, 2165, 2475, 0]], "outer": true, "thickness": 200}, {"id": "WL-3F-O-07", "f": 3, "title": "东侧楼梯段", "axis": "y", "c": 12900, "start": 8300, "end": 10800, "openings": [["3F-W07", 9600, 1200, 815, 300], ["3F-W08", 9600, 1200, 815, 2060]], "outer": true, "thickness": 200}, {"id": "WL-3F-I-01", "f": 3, "title": "楼梯隔墙", "axis": "x", "c": 8300, "start": 8600, "end": 12800, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-3F-I-02", "f": 3, "title": "东侧隔墙", "axis": "y", "c": 8700, "start": 5400, "end": 8200, "openings": [["3F-ID02", 6000, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-3F-I-03", "f": 3, "title": "西北隔墙", "axis": "x", "c": 7000, "start": 0, "end": 4400, "openings": [], "outer": false, "thickness": 200}, {"id": "WL-3F-I-04", "f": 3, "title": "西北纵墙", "axis": "y", "c": 4300, "start": 7100, "end": 10800, "openings": [["3F-ID01", 7561, 900, 2000, 0]], "outer": false, "thickness": 200}, {"id": "WL-3F-I-05", "f": 3, "title": "西侧隔墙", "axis": "y", "c": 1800, "start": 5400, "end": 6900, "openings": [["3F-ID03", 6410, 900, 2000, 0]], "outer": false, "thickness": 140, "leftReturn": 560}], "levels": [0, 3900, 7500, 11100], "units": "mm", "note": "2026-12-14 本地草模。坐标原点为主体西南外角，X 向东、Y 向北。box 为示意范围。门窗数组依次为项目编号、沿墙中心、预览宽、高、底标高。不得直接放样。", "pavilionPost": {"width": 610, "thickness": 190, "source": "2026-12-13 业主确认两根柱截面。按照片将宽面沿南北、厚度沿东西布置，柱高及定位为示意。"}, "balconyPier": {"side": 300, "source": "2026-12-13 业主确认阳台柱墩截面为正方形，边长 30 cm。高度、数量、落点待核。"}, "roof": {"west": -1300, "east": 14300, "north": 11000, "south": 5210, "stepX": 13000, "stepY": 8390, "neckWest": 4180, "neckEast": 8820, "front": 0, "parapet": {"capWidth": 200, "height": 900, "stemThickness": 200, "capThickness": 60, "source": "压顶宽和墙高按 2026-12-13 记录。墙身按 2026-12-14 通用墙厚，压顶厚度为示意。"}, "hatch": {"west": 8790, "length": 2360, "depth": 1050, "height": 900, "northOffset": 160, "platformSouth": 8210, "source": "业主 2026-12-13 确认水泥台紧贴北、东两面女儿墙。天窗内空和墙高按项目进度 2026-12-05 复尺；边距、平台轮廓及标高为示意。", "sash": {"length": 2635, "width": 1098, "height": 979, "previewTravel": 1098, "source": "2026-12-05 商家复尺。业主 2026-12-13 确认 L 型玻璃扇面向洞口手动右推。previewTravel 为演示行程，待商家确认。"}}, "source": "按 2026-12-06 DXF 天台平面轴线和实拍相对位置整理，外轮廓待复测。"}, "kitchen": {"date": "2026-12-13", "source": "业主确认三张照片的编号值与大字标注，单位 mm。图二③为 3.20 米。按厨房内面向各墙的左右记录，贴砖前。", "references": {"registerSource": "原登记据 2026-06-01 版主数据第六节，仅供追溯。", "window": [1600, 1900], "layoutWidth": 3590, "layoutSource": "原铺贴图据 2026-12-10 两份 AI 校对报告数据差异对比第 5 项。"}, "approx": [4000, 2780], "east": {"drop": 800, "band": 470, "left": 645, "right": 545, "sill": 950, "head": 640, "width": 1600, "height": 1820}, "south": {"left": 245, "right": 915, "height": 3200, "face": 220, "width": 2850}, "west": {"left": 750, "right": 485, "head": 1100, "width": 1530, "height": 2300}, "materials": {"green": "石膏板", "grey": "硅酸钙板"}, "previous": {"box": [4030, 2820], "window": [1610, 1845, 900], "door": [1800, 2300], "ceiling": 3410}, "basis": "南、东墙分段和不变，东、北内面按 200 mm 墙厚收口。西墙门洞从南侧定位，北段多 25 mm 待复测。"}, "orders": {"3F-W02": {"code": "C1", "page": 1, "width": 1605, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "3F-W01": {"code": "C2", "page": 2, "width": 1615, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "2F-W01": {"code": "C3", "page": 3, "width": 2160, "height": 1910, "sill": 900, "kind": "side", "side": "右", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "2F-W02": {"code": "C4", "page": 4, "width": 2190, "height": 1910, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "1F-W02": {"code": "C6", "page": 6, "width": 2190, "height": 2420, "sill": 400, "kind": "side", "side": "左", "leaf": 650, "top": 0, "bottom": 900, "lock": 1300, "bars": 0, "mesh": "方格"}, "1F-W01": {"code": "C5", "page": 5, "width": 2160, "height": 2420, "sill": 400, "kind": "side", "side": "右", "leaf": 650, "top": 0, "bottom": 900, "lock": 1300, "bars": 0, "mesh": "方格"}, "3F-W03": {"code": "C7", "page": 7, "width": 800, "height": 1215, "sill": 1560, "kind": "tilt", "side": "右", "leaf": 800, "top": 0, "bottom": 0, "lock": 350, "bars": 0, "mesh": "方格"}, "2F-W05": {"code": "C8", "page": 8, "width": 1320, "height": 1845, "sill": 920, "kind": "side", "side": "右", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "2F-W04": {"code": "C9", "page": 9, "width": 800, "height": 1225, "sill": 1540, "kind": "tilt", "side": "右", "leaf": 800, "top": 0, "bottom": 0, "lock": 350, "bars": 0, "mesh": "方格"}, "2F-W03": {"code": "C10", "page": 10, "width": 800, "height": 1215, "sill": 1550, "kind": "tilt", "side": "右", "leaf": 800, "top": 0, "bottom": 0, "lock": 350, "bars": 0, "mesh": "方格"}, "1F-W03": {"code": "C11", "page": 11, "width": 1130, "height": 1855, "sill": 920, "kind": "slide", "side": "右", "leaf": 0, "top": 500, "bottom": 0, "lock": 650, "bars": 8, "mesh": "方格"}, "1F-W04": {"code": "C12", "page": 12, "width": 800, "height": 1220, "sill": 1560, "kind": "tilt", "side": "右", "leaf": 800, "top": 0, "bottom": 0, "lock": 350, "bars": 6, "mesh": "方格"}, "3F-W06": {"code": "C13", "page": 13, "width": 1805, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "3F-W04": {"code": "C14", "page": 14, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "3F-W05": {"code": "C15", "page": 15, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "2F-W08": {"code": "C16", "page": 16, "width": 1805, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "菱格"}, "2F-W06": {"code": "C17", "page": 17, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "2F-W07": {"code": "C18", "page": 18, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "菱格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "1F-W07": {"code": "C19", "page": 19, "width": 1805, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 6, "mesh": "菱格"}, "1F-W05": {"code": "C20", "page": 20, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "左", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 6, "mesh": "菱格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "1F-W06": {"code": "C21", "page": 21, "width": 850, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 850, "top": 500, "bottom": 0, "lock": 700, "bars": 6, "mesh": "方格", "confirmed": "业主确认北面成对窗从室内向外看，左为窗 1，右为窗 2。"}, "3F-W07": {"code": "C22", "page": 22, "width": 1200, "height": 815, "sill": 300, "kind": "tilt", "side": "右", "leaf": 1200, "top": 0, "bottom": 0, "lock": 400, "bars": 0, "mesh": "方格"}, "3F-W08": {"code": "C23", "page": 23, "width": 1200, "height": 815, "sill": 2060, "kind": "fixed", "side": "", "leaf": 0, "top": 0, "bottom": 0, "lock": 0, "bars": 0, "mesh": "方格"}, "2F-W09": {"code": "C24", "page": 24, "width": 2375, "height": 1845, "sill": 900, "kind": "side", "side": "右", "leaf": 650, "top": 500, "bottom": 0, "lock": 700, "bars": 0, "mesh": "方格"}, "2F-W10": {"code": "C25", "page": 25, "width": 1200, "height": 815, "sill": 300, "kind": "tilt", "side": "右", "leaf": 1200, "top": 0, "bottom": 0, "lock": 400, "bars": 0, "mesh": "方格"}, "2F-W11": {"code": "C26", "page": 26, "width": 1200, "height": 815, "sill": 2200, "kind": "fixed", "side": "", "leaf": 0, "top": 0, "bottom": 0, "lock": 0, "bars": 0, "mesh": "方格", "check": "PDF 标题写一层，业主确认按项目编号保留在二层。"}, "1F-W08": {"code": "C27", "page": 27, "width": 1610, "height": 1845, "sill": 900, "kind": "slide", "side": "右", "leaf": 0, "top": 500, "bottom": 0, "lock": 685, "bars": 7, "mesh": "菱格", "check": "整栋按现场窗宽高及窗台，订单单看用图纸尺寸。"}, "1F-W09": {"code": "C28", "page": 28, "width": 1200, "height": 815, "sill": 300, "kind": "tilt", "side": "右", "leaf": 1200, "top": 0, "bottom": 0, "lock": 400, "bars": 0, "mesh": "方格", "check": "整栋模型以 1F 至 2F 转台面为窗底起算面，转台实际标高待复尺。"}, "1F-ID04": {"code": "M1", "page": 1, "width": 1540, "height": 2220, "sill": 0, "kind": "triple", "rail": 0, "bar": 1085, "mesh": "方格", "check": "1003 图纸标待定，1006 未列入。业主确认只保留实测门洞，不装入模拟门扇。"}, "2F-D01": {"code": "M2", "page": 2, "width": 2395, "height": 2775, "sill": 0, "kind": "door", "rail": 38, "bar": 1400, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "2F-D02": {"code": "M3", "page": 3, "width": 2175, "height": 2455, "sill": 0, "kind": "door", "rail": 38, "bar": 1260, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "2F-D03": {"code": "M4", "page": 4, "width": 2170, "height": 2465, "sill": 0, "kind": "door", "rail": 38, "bar": 1250, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "3F-D01": {"code": "M5", "page": 5, "width": 2400, "height": 2745, "sill": 0, "kind": "door", "rail": 38, "bar": 1400, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "3F-D03": {"code": "M6", "page": 6, "width": 2165, "height": 2475, "sill": 0, "kind": "door", "rail": 38, "bar": 1270, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}, "3F-D02": {"code": "M7", "page": 7, "width": 2180, "height": 2435, "sill": 0, "kind": "door", "rail": 38, "bar": 1260, "mesh": "方格", "sideFace": 68, "meetingFace": 40, "equalLeaves": true}}, "ceilings": {"source": "2026-12-14 业主确认窗帘盒宽深、反光槽截面、浴霸孔和三层公卫封管截面；2026-12-19 四卫按照片关系与师傅普通封管尺寸做砌砖预览，管区西距、砌体外缘、花洒及净空均待复尺。仅 1F-LIV 客厅的 1F-W01 南窗加宽。盒长、隔板、板厚与槽位待复尺。", "cove": {"height": 130, "width": 140}, "curtain": {"width": 200, "depth": 200, "widthByOpening": {"1F-W01": 250}, "dividerPreview": 40}, "heater": {"short": 305, "long": 605}, "pipes": {"1F-BTH": {"wall": "北", "offset": 0, "width": 850, "depth": 280, "niche": {"width": 300, "depth": 130, "bottoms": [950, 1350], "left": 490, "heights": [380, 300], "rise": 3}, "raw": [400, 220, 2800], "shaftX": 0}, "2F-MBTH": {"wall": "北", "offset": 805, "width": 900, "depth": 260, "niche": {"width": 350, "depth": 130, "bottoms": [950, 1350], "left": 50, "heights": [380, 300], "rise": 3}, "raw": [400, 200, 2800], "shaftX": 1265}, "2F-PBTH": {"wall": "北", "offset": 0, "width": 760, "depth": 260, "niche": null, "raw": [700, 200, 2900], "shaftX": 0}, "3F-PBTH": {"wall": "北", "offset": 785, "width": 890, "depth": 220, "niche": {"width": 350, "depth": 130, "bottoms": [950, 1350], "left": 50, "heights": [380, 300], "rise": 3}, "raw": [370, 160, 2800], "shaftX": 1245}}, "split2F": {"beamPreview": {"centerY": 5300, "width": 200, "drop": 200}, "source": "2026-12-15 业主标图确认起居厅南侧窗帘盒通长，起居厅中部、公卫门前、主卧入口均有梁。公卫门前和主卧入口各有独立低顶。梁沿模型墙线示意，低顶暂放在主顶与梁底之间的中间高度，实际标高待复尺。"}, "bath2F": {"2F-MBTH": {"side": "西", "note": "照片标注在西窗 2F-W03 上方。"}, "2F-PBTH": {"side": "南", "note": "照片中面向西窗 2F-W04 时，反光槽沿左手侧长墙。"}}, "profiles": {"1F-LIV": {"curtain": "南", "opening": "1F-W01", "cove": "", "note": "从 1F-W01 南窗向内为①至④。东墙⑤为风管机边吊，北边厨房交界为⑥⑦。玄关与餐厅各自围合。朝向据照片和机位推定，未量的线条、分界及风口仅示意。"}, "1F-BR1": {"curtain": "南", "cove": "", "note": "沿南窗 1F-W02 示意，走向待核。"}, "1F-BR2": {"curtain": "北", "cove": "北西南东", "coveHeight": 60, "coveGap": {"side": "西", "end": "南", "length": 600}, "note": "沿北窗 1F-W07 设窗帘盒。2026-12-16 业主确认四周有反光槽，西南角留 600 mm 不做槽，用于 600 深定制衣柜；缺口暂放在西墙南端。槽深按客厅实测（槽顶比主顶高 60）。"}, "2F-BR3": {"curtain": "南西", "cove": "南西", "note": "南窗 2F-W02 与西窗 2F-W05 各有一个窗帘盒。两边反光槽沿盒内侧转角相接。"}, "2F-BR4": {"curtain": "南东", "cove": "南东", "note": "南窗 2F-W01 与东窗 2F-W09 各有一个窗帘盒。两边反光槽沿盒内侧转角相接。"}, "2F-MBR": {"curtain": "西北", "cove": "西北", "note": "西侧推拉门 2F-D02 与北窗 2F-W08 各有一个窗帘盒。两边反光槽沿盒内侧转角相接。入口过道由梁分开，另设独立低顶。"}, "2F-STO": {"curtain": "东", "cove": "东南", "note": "东侧推拉门 2F-D03 上方有窗帘盒。反光槽从盒内侧转到南墙，南墙没有窗帘盒。"}, "2F-HAL": {"curtain": "南", "opening": "2F-D01", "cove": "南西北东", "note": "南段四边反光槽独立闭合。2F-D01 推拉门上方的窗帘盒沿南墙通长，两端到墙。"}, "3F-BR5": {"curtain": "西北", "cove": "西北", "note": "西侧阳台门与北窗沿墙转角，窗帘盒和反光槽呈 L 形。"}, "3F-BR6": {"curtain": "东南", "cove": "东南", "note": "东侧阳台门与南窗沿墙转角，窗帘盒和反光槽呈 L 形。"}, "3F-HAL": {"curtain": "南", "cove": "南西北东", "note": "休闲厅四周反光槽连续闭合。南侧露台门上方保留窗帘盒，反光槽沿窗帘盒内侧通过。"}, "3F-HAL:basin": {"curtain": "", "cove": "南", "note": "洗手盆区南窗侧暂按单槽。墙高记录 3130 mm，吊顶底标高待复尺。"}, "1F-DIN": {"note": "按一楼入户和餐厅、餐厅吊顶2、楼梯及湿区交界照片，独立回形槽和双眼皮，边条暂借客厅截面，待复尺。", "curtain": "", "cove": "南西北东"}, "1F-LDY": {"curtain": "", "cove": "", "note": "洗晾角按照片保留独立低顶。原墙高记录 3250 mm 单列。"}}, "heights": {"source": "2026-12-16 业主实测：2F、3F 主顶中间面板离地 3200，1F 主顶 3600。1F-LDY 洗晾角按业主照片离地 3040。卫生间与厨房保留各自现场记录。", "1F": 3600, "2F": 3200, "3F": 3200, "1F-LDY": 3040}, "tiers": {"1F-LIV": {"source": "2026-12-18 业主标注①至⑦，单位 mm。③按原记录 140。", "note": "从 1F-W01 南窗向内为①至④。东墙⑤为风管机边吊，北边厨房交界为⑥⑦。玄关与餐厅各自围合。朝向据照片和机位推定，未量的线条、分界及风口仅示意。", "main": 3600, "outer": [8800, 200, 12800, 5200], "sides": {"南": [{"kind": "curtain", "w": 250, "top": 3480, "label": "① 窗帘盒", "from": 8800}, {"kind": "band", "w": 245, "bottom": 3280, "label": "② 跌级平板"}, {"kind": "cove", "w": 140, "top": 3660, "label": "③ 反光槽"}, {"kind": "lip", "w": 50, "bottom": 3550, "label": "④ 槽内侧挡板"}], "北": [{"kind": "band", "w": 220, "bottom": 3190, "label": "⑥ 跌级平板"}, {"kind": "eyelid", "w": 80, "bottom": 3330, "label": "⑦ 双眼皮"}, {"kind": "cove", "w": 140, "top": 3660, "label": "③ 反光槽"}, {"kind": "lip", "w": 50, "bottom": 3550, "label": "④ 槽内侧挡板"}], "东": [{"kind": "band", "w": 665, "bottom": 3280, "label": "⑤ 跌级平板"}, {"kind": "cove", "w": 140, "top": 3660, "label": "③ 反光槽"}, {"kind": "lip", "w": 50, "bottom": 3550, "label": "④ 槽内侧挡板"}], "西": [{"kind": "eyelid", "w": 80, "bottom": 3330, "label": "⑦ 双眼皮"}, {"kind": "cove", "w": 140, "top": 3660, "label": "③ 反光槽"}, {"kind": "lip", "w": 50, "bottom": 3550, "label": "④ 槽内侧挡板"}]}, "entry": [4400, 620, 8800, 5200]}}}, "basinPost": {"width": 200, "depth": 225, "centerX": 4300, "south": 5400, "source": "2026-12-14 业主确认截面。按图贴 3F-HAL 休闲厅南墙内面，暂与西北纵墙同轴，柱位及柱高待现场复尺。"}, "frameDepth": {"window": 120, "slidingDoor": 180}, "stair": {"steps": 23, "landingStep": 12, "sillAboveLanding": 300}, "acHoles": {"source": "2026-12-18 业主确认起居厅两台挂机、休闲厅一台挂机。仅列挂机建议孔，客厅已开孔不重复布孔。均须安装方核实。", "diameter": 80, "slopePercent": 5, "items": [{"id": "1F-BR1-AC01", "face": "西南侧", "at": 3300, "refAt": 3600, "ref": "西北内墙角", "height": 3040, "unit": "挂机", "indoor": "北墙西段挂机，西北角侧出管", "outdoor": "西立面，与卧室C和起居厅南段外机对齐。", "check": "与西墙一体柜北端相距仅 50 mm（孔心），安装方与定制方须先核对柜侧收边、转弯、检修及排水空间，再定孔。", "diameter": 63, "drop": 40}, {"id": "1F-BR2-AC01", "face": "北面", "at": 3900, "refAt": 4200, "ref": "东北内墙角", "height": 3115, "unit": "挂机", "indoor": "东墙北端，正对床尾，侧出孔穿北墙", "outdoor": "北立面支架，1F-W07 窗以东，底离地 2600", "check": "北窗窗帘向西收，孔在窗帘盒东端以内，安装时确认窗帘轨道让开管位。", "diameter": 63, "drop": 40}, {"id": "2F-HAL-AC01", "face": "西南侧", "at": 3000, "refAt": 2560, "ref": "2F-W05 窗北边", "height": 2440, "unit": "挂机", "indoor": "南段西墙挂机，穿西侧纵墙后沿卧室C北墙走管", "outdoor": "西立面，卧室C外机下方。", "check": "此为跨房候选，须确认内墙穿越、排水坡度、卧室明管及电源，未核准不打孔。", "diameter": 63, "drop": 40}, {"id": "2F-HAL-AC02", "face": "北面", "at": 6748, "refAt": 7405, "ref": "2F-W07 窗西边", "height": 2715, "unit": "挂机", "indoor": "北墙两窗 2F-W06 与 2F-W07 之间的实墙，背面出孔", "outdoor": "北立面两窗之间，与休闲厅外机对齐。", "check": "北面没有阳台，只能挂外墙。孔位随内机联动。2026-08-26 原定在 2F-W07 窗上方，净空不够，已移到窗间墙。", "diameter": 63, "drop": 40}, {"id": "2F-MBR-AC01", "face": "西北侧", "at": 7400, "refAt": 7100, "ref": "西南内墙角", "height": 2670, "unit": "挂机", "indoor": "南墙西段（主卫门 2F-ID05 门头上方），侧出孔，管沿西南墙角到西墙南端出孔", "outdoor": "2F-BAL1 主卧休闲阳台南端那面墙（西面外挑北侧墙）上，支架挂高，底离地 2300，不占阳台地面。", "check": "孔在西墙推拉门洞以南约 0.4 m，出孔直通阳台。打孔前核对圈梁位置。", "diameter": 63, "drop": 40}, {"id": "2F-BR3-AC01", "face": "西南侧", "at": 3300, "refAt": 3600, "ref": "西北内墙角", "height": 2670, "unit": "挂机", "indoor": "北墙西端（床尾一侧），侧出孔，管沿西北墙角到西墙出孔", "outdoor": "西立面支架，起居厅南段外机上方，底离地 2300。", "check": "孔在西窗以北、公卫窗以南的实墙上。打孔前核对构造柱。", "diameter": 63, "drop": 40}, {"id": "2F-BR4-AC01", "face": "东南侧", "at": 4900, "refAt": 5200, "ref": "东北内墙角", "height": 1700, "unit": "挂机", "indoor": "西墙北端（床头柜上方），管藏在北墙衣柜顶背后，到东端在柜内后角竖直下到 1.7 m 出孔", "outdoor": "东立面，晾衣阳台以南，与衣帽间及客厅外机对齐。", "check": "孔在衣柜背后，离地 1.7 m，W09 窗以北。衣柜东端后角要留竖向走管位，打孔前核对构造柱。", "diameter": 63, "drop": 40}, {"id": "3F-HAL-AC01", "face": "北面", "at": 6748, "refAt": 5595, "ref": "3F-W04 窗东边", "height": 2715, "unit": "挂机", "indoor": "北墙 3F-W04 和 3F-W05 之间背出", "outdoor": "北立面两窗之间，与起居厅北段外机对齐。", "check": "两侧均隔房，北墙直出。复核窗套和安装净距。", "diameter": 63, "drop": 40}, {"id": "3F-BR5-AC01", "face": "西北侧", "at": 7400, "refAt": 7100, "ref": "西南内墙角", "height": 2600, "unit": "挂机", "indoor": "南墙东段（衣柜东边），管藏在南墙衣柜顶背后到西墙南端出孔", "outdoor": "3F-BAL3 三层休闲阳台南端墙，与主卧外机对齐。", "check": "孔在衣柜西端背后，出孔直通阳台。衣柜要留走管位，打孔前核对圈梁。", "diameter": 63, "drop": 40}, {"id": "3F-BR6-AC01", "face": "东侧中段", "at": 7900, "refAt": 8200, "ref": "东北内墙角", "height": 2670, "unit": "挂机", "indoor": "北墙东端侧出至东墙", "outdoor": "东立面 3F-BAL4 三层次卧阳台北端，跨阳台边界，避让推拉门及楼梯窗。", "check": "孔靠近 3F-D03 门头，须核对过梁与构造柱。", "diameter": 63, "drop": 40}, {"id": "2F-STO-AC01", "face": "东侧中段", "at": 5560, "refAt": 5400, "ref": "东南内墙角", "height": 2700, "unit": "挂机", "indoor": "南墙东端，侧出孔，管沿东南墙角到东墙南端出孔", "outdoor": "东立面，晾衣阳台以南，卧室D外机上方。", "check": "靠近 2F-D03 门边，须现场核对过梁及构造柱，未核准不打孔。", "diameter": 63, "drop": 40, "cornerOK": true}]}, "acUnits": {"source": "小米米家空调官方说明书（35GW-PG15/N1A1、S1A1，内机 855×328×219，墙孔约 63；KFR-35GW/S1A1 外机 860×551×331）与小米官网安装介绍（内机离地不小于 2300、离顶不小于 150、两侧不小于 120）。外机背面离墙 200 由业主。2026-12-18 除客厅风管机外均为挂机，优先东西阳台挂墙，避开南向，机型、净距和结构待安装方核实。 相邻外机按同立面中心线对齐，底高按楼层及避让条件分组。", "items": [{"id": "1F-BR1-AC01", "face": "西南侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 1377.5, "bottom": 3070, "centerRange": [1400, 1550], "face": "西南隔墙", "route": [[415, 3550], [295, 3480]], "cover": {"panel": 16, "gap": 3, "ductDepth": 100, "ductHeight": 130, "outerDepth": 135, "outerHeight": 120}}, "hole": {"up": -30}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 3300, "bottom": 2600, "back": 200, "centerRange": [3270, 3330], "where": "西立面，与卧室C和起居厅南段外机对齐。"}, "note": "卧室A 北墙挂机西侧距西内墙 750 mm。柜北端留空处用暖白可拆收口板，北墙短管盒接机身。西墙孔心距柜端仅 50 mm，孔、弯管、检修和排水待会核。"}, {"id": "1F-BR2-AC01", "face": "北面", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 10100, "bottom": 3070, "centerRange": [10050, 10120], "face": "西北纵墙", "route": [[4140, 10740]]}, "hole": {"up": 45}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 3850, "bottom": 2600, "back": 200, "centerRange": [3800, 3900], "where": "北立面支架，底离地 2600，路人举手够不到。"}, "note": "床头靠西墙（VR），内机改挂东墙北段（让开北窗窗帘盒），正对床尾。侧出孔：管沿北墙角约 0.3 m 到孔，在北窗窗帘盒端头后面。"}, {"id": "2F-HAL-AC02", "face": "北面", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 6500, "bottom": 2670, "centerRange": [6300, 6800]}, "hole": {"along": 248, "up": 45}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 6500, "bottom": 1850, "back": 200, "centerRange": [6200, 6800], "where": "北立面两窗之间，与休闲厅外机对齐。"}, "note": "大厅北侧两窗之间。南边另有柜机待定。"}, {"id": "2F-MBR-AC01", "face": "西北侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 1000, "bottom": 2670, "centerRange": [950, 1100], "face": "西北隔墙", "route": [[300, 7160]]}, "hole": {"up": 0}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": -532, "bottom": 2300, "back": 200, "centerRange": [-600, -480], "where": "2F-BAL1 主卧休闲阳台南端那面墙（西面外挑北侧墙）上，支架挂高，底离地 2300，不占阳台地面。", "line": {"axis": "x", "c": 7100, "dir": 1, "face": "西面外挑北侧"}, "route": [[-85, 7330], [-95, 7175]]}, "note": "2026-12-16 业主指定：内机挂南墙西段（西北隔墙，2F-ID05 主卫门头上方），避开西墙推拉门的窗帘盒。侧出孔：管从机身西端背后沿墙角约 0.3 m 到西墙南端出孔，孔心与机身底平齐，冷凝水可自流，直通阳台接外机。"}, {"id": "2F-BR3-AC01", "face": "西南侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 950, "bottom": 2670, "centerRange": [920, 1000], "face": "西南隔墙", "route": [[300, 3540]]}, "hole": {"up": 0}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 3300, "bottom": 2300, "back": 200, "centerRange": [3250, 3350], "where": "西立面支架，起居厅南段外机上方，底离地 2300。"}, "note": "业主 2026-12-16 16:46：外机不放正面，改挂西立面；管不穿吊顶、越短越好。内机挂北墙西端（床尾一侧），让开西窗窗帘盒，朝南吹。管从机身西端背后沿西北墙角约 0.4 m 到西墙北端出孔，孔心与机身底平齐，冷凝水自流。"}, {"id": "2F-BR4-AC01", "face": "东南侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 4150, "bottom": 2670, "centerRange": [4100, 4160], "face": "东南纵墙", "route": [[8900, 5140, 2600], [12650, 5140, 2600], [12680, 5000, 2550], [12680, 4920, 1800]], "via": "衣柜顶背后", "startOffset": 355}, "hole": {"up": -970}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 4750, "bottom": 1150, "back": 200, "centerRange": [4720, 4780], "where": "东立面，晾衣阳台以南，与衣帽间及客厅外机对齐。"}, "note": "业主 2026-12-16 16:46：外机不放正面，改挂东立面；管不穿吊顶。东墙、南墙整面都是窗帘盒，北墙整面衣柜，内机只能挂西墙北端（床头柜上方），朝东吹。连接管从机身北端背后进衣柜，在衣柜顶部背板后横穿到东端，再在柜内后角竖直下到 1.7 m 从东墙出孔，约 5 m，室内看不到。衣柜定做时要在顶部后面留约 100×100 的走管位，孔比内机底低约 1 m，冷凝水顺坡流出。"}, {"id": "3F-BR5-AC01", "face": "西北侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 3640, "bottom": 2670, "centerRange": [3600, 3650], "face": "西北隔墙", "route": [[3100, 7150], [300, 7150], [300, 7380]], "via": "衣柜顶背后"}, "hole": {"up": -70}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": -532, "bottom": 2300, "back": 200, "centerRange": [-562, -502], "where": "3F-BAL3 三层休闲阳台南端墙，与主卧外机对齐。", "line": {"axis": "x", "c": 7100, "dir": 1, "face": "西面外挑北侧"}, "route": [[-85, 7330], [-95, 7175]]}, "note": "南墙东段，沿衣柜背面至西墙，柜内需留走管空间。"}, {"id": "3F-BR6-AC01", "face": "东侧中段", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 12000, "bottom": 2670, "centerRange": [11900, 12060], "face": "楼梯隔墙", "route": [[12720, 8140]]}, "hole": {"up": 0}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 8290, "bottom": 2620, "back": 200, "centerRange": [8280, 8330], "where": "东立面 3F-BAL4 三层次卧阳台北端，跨阳台边界，避让推拉门及楼梯窗。"}, "note": "北墙东端朝南，避开东南两面窗帘盒。位于床侧上方，风向及睡眠区舒适性待核。"}, {"id": "2F-STO-AC01", "face": "东侧中段", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 12050, "bottom": 2720, "centerRange": [12000, 12060], "face": "东南隔墙", "route": [[12500, 5470], [12700, 5470]]}, "hole": {"up": -20}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 4750, "bottom": 2300, "back": 200, "centerRange": [4720, 4780], "where": "东立面，晾衣阳台以南，卧室D外机上方。", "line": {"axis": "y", "c": 13000, "dir": 1, "face": "东南侧"}, "route": [[13070, 5480]]}, "note": "南墙东端朝北，东墙短管至晾衣阳台南侧。机型及电源待核。"}, {"id": "3F-HAL-AC01", "face": "北面", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 6500, "bottom": 2670, "centerRange": [6300, 6800]}, "hole": {"along": 248, "up": 45}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 6500, "bottom": 1850, "back": 200, "centerRange": [6470, 6530], "where": "北立面两窗之间，与起居厅北段外机对齐。"}, "note": "北面两窗之间背出，与下层机位分层布置。匹数待安装方按空间核定。"}, {"id": "2F-HAL-AC01", "face": "西南侧", "model": "米家 1.5 匹 35GW-PG15/N1A1", "indoor": {"width": 855, "height": 328, "depth": 219, "center": 3020, "bottom": 2670, "centerRange": [2900, 3100], "face": "西侧纵墙", "route": [[4450, 3270, 2650], [4140, 3270, 2630], [4070, 3540, 2610], [410, 3540, 2490], [270, 3000, 2460]], "via": "卧室C北墙门头线槽", "cross": "西侧纵墙", "startOffset": 250}, "hole": {"up": -230}, "outdoor": {"width": 860, "height": 551, "depth": 331, "center": 3300, "bottom": 1150, "back": 200, "centerRange": [3270, 3330], "where": "西立面，卧室C外机下方。"}, "note": "南段电视墙上方。经卧室C北墙门头绕到西面，穿内墙及明管均待现场确认。原柜机低插座需电工核对。"}]}, "furniture": {"source": "2026-12-16 按宜家居 VR（原木风别墅）全景和定制报价单尺寸摆放，位置看图推定，未现场复尺。", "items": [{"id": "1F-BR1-WR", "room": "1F-BR1", "f": 1, "kind": "wardrobe", "title": "卧室A · 西墙衣柜与梳妆台一体柜", "box": [200, 450, 800, 3250], "h": 3250, "front": "E", "note": "柜长 2800 含南端梳妆位 800，衣柜占 2000。距南墙 250，北端留 350 走管。暖白平板门与浅木开放格按业主效果图示意。", "vanityWidth": 800, "loftBottom": 2430, "nicheTop": 1490, "nicheShelf": 1230, "design": "BR1-20261219"}, {"id": "1F-BR1-BED", "room": "1F-BR1", "f": 1, "kind": "bed", "title": "卧室A · 1.5 米床与浅木床架", "box": [2100, 750, 4150, 2300], "h": 1100, "head": "E", "mattress": [1500, 2000], "note": "床头朝东。床框外宽 1550、长 2050。床尾至柜面 1300，北侧至墙 1300，南侧至墙 550，未扣窗帘。", "design": "BR1-20261219"}, {"id": "1F-BR1-HB", "room": "1F-BR1", "f": 1, "kind": "panel", "title": "卧室A · 浅木床头与暖白护墙板", "box": [4150, 250, 4200, 2650], "h": 2050, "note": "保留原 2400 宽、50 厚和 2050 高。暖白饰面、竖向细槽和木边按效果图示意，收边待复尺。", "design": "BR1-20261219"}, {"id": "1F-BR1-NS", "room": "1F-BR1", "f": 1, "kind": "stand", "title": "卧室A · 进门左侧床头柜", "box": [3750, 2300, 4150, 2600], "h": 500, "note": "宽 300、深 400，放在床北侧。与房门洞侧边相距 50，门套、门扇开启和开关位置待核。", "front": "W", "design": "BR1-20261219"}, {"id": "1F-BR1-VAN", "room": "1F-BR1", "f": 1, "kind": "dressingDesk", "title": "卧室A · 一体柜南端梳妆台", "box": [200, 450, 800, 1250], "h": 780, "note": "靠南窗，与西墙衣柜共用总宽。台面高 780，台下留坐位。上方吊柜和开放格归入一体柜。", "front": "E", "design": "BR1-20261219"}, {"id": "1F-BR2-WR", "room": "1F-BR2", "f": 1, "kind": "wardrobe", "title": "右房衣柜（宜家居 2800×3250×600）", "box": [200, 7100, 3000, 7700], "h": 3250, "front": "N", "note": "VR 一楼次卧：衣柜在西南角沿南墙，西墙南端因此留 600 无反光槽。"}, {"id": "1F-BR2-BED", "room": "1F-BR2", "f": 1, "kind": "bed", "title": "双人床 1.8 m", "box": [200, 8350, 2200, 10150], "h": 1100, "head": "W"}, {"id": "1F-BR2-NS1", "room": "1F-BR2", "f": 1, "kind": "stand", "title": "床头柜", "box": [200, 7900, 600, 8300], "h": 500, "note": ""}, {"id": "1F-BR2-NS2", "room": "1F-BR2", "f": 1, "kind": "stand", "title": "床头柜", "box": [200, 10200, 600, 10600], "h": 500, "note": ""}, {"id": "2F-WIC-WR", "room": "2F-MBR", "f": 2, "kind": "wardrobe", "title": "主人房衣柜（宜家居 3509×3000×600，示意）", "box": [1900, 5400, 4200, 6000], "h": 3000, "front": "N", "note": "12-17 改：报价「衣帽间 4230」放到 2F-STO 衣帽间；这里按报价「主人房衣柜 3509」理解（2300+转角 900≈3200），位置沿用 VR 推定，待确认。"}, {"id": "2F-WIC-WR2", "room": "2F-MBR", "f": 2, "kind": "wardrobe", "title": "主人房衣柜（转角段，示意）", "box": [1900, 6000, 2500, 6900], "h": 3000, "front": "E", "note": ""}, {"id": "2F-MBR-BED", "room": "2F-MBR", "f": 2, "kind": "bed", "title": "双人床 1.8 m", "box": [2150, 8100, 4200, 9900], "h": 1100, "head": "E"}, {"id": "2F-MBR-NS1", "room": "2F-MBR", "f": 2, "kind": "stand", "title": "床头柜", "box": [3750, 7650, 4150, 8050], "h": 500, "note": ""}, {"id": "2F-MBR-NS2", "room": "2F-MBR", "f": 2, "kind": "stand", "title": "床头柜", "box": [3750, 9950, 4150, 10350], "h": 500, "note": ""}, {"id": "2F-MBR-VAN", "room": "2F-MBR", "f": 2, "kind": "stand", "title": "梳妆台", "box": [1400, 10300, 3000, 10800], "h": 750, "note": "VR 二楼主卧：北窗下梳妆台，床头靠东墙，西侧阳台门边书桌。"}, {"id": "2F-BR3-WR", "room": "2F-BR3", "f": 2, "kind": "wardrobe", "title": "小房衣柜（宜家居 2255×3000×600）", "box": [3600, 200, 4200, 2455], "h": 3000, "front": "W", "note": "VR 二楼次卧（小）：床头在西窗下，衣柜在东墙南段，门在北墙东端。"}, {"id": "2F-BR3-BED", "room": "2F-BR3", "f": 2, "kind": "bed", "title": "双人床 1.5 m", "box": [200, 1150, 2200, 2650], "h": 1100, "head": "W"}, {"id": "2F-BR3-NS1", "room": "2F-BR3", "f": 2, "kind": "stand", "title": "床头柜", "box": [200, 700, 600, 1100], "h": 500, "note": ""}, {"id": "2F-BR3-NS2", "room": "2F-BR3", "f": 2, "kind": "stand", "title": "床头柜", "box": [200, 2700, 600, 3100], "h": 500, "note": ""}, {"id": "2F-BR4-WR", "room": "2F-BR4", "f": 2, "kind": "wardrobe", "title": "大房衣柜（宜家居 4045×3000×600）", "box": [8800, 4600, 12800, 5200], "h": 3000, "front": "S", "note": "VR 二楼次卧（大）：衣柜整面靠北墙（东南隔墙），床头靠西墙，门在西南角。"}, {"id": "2F-BR4-BED", "room": "2F-BR4", "f": 2, "kind": "bed", "title": "双人床 1.8 m", "box": [8800, 2100, 10800, 3900], "h": 1100, "head": "W"}, {"id": "2F-BR4-NS1", "room": "2F-BR4", "f": 2, "kind": "stand", "title": "床头柜", "box": [8800, 1650, 9200, 2050], "h": 500, "note": ""}, {"id": "2F-BR4-NS2", "room": "2F-BR4", "f": 2, "kind": "stand", "title": "床头柜", "box": [8800, 3950, 9200, 4350], "h": 500, "note": ""}, {"id": "2F-BR4-VAN", "room": "2F-BR4", "f": 2, "kind": "stand", "title": "梳妆台（宜家居 1600×780×500）", "box": [9900, 200, 11500, 700], "h": 780, "note": "VR：南窗下书桌兼梳妆台。"}, {"id": "3F-BR5-WR", "room": "3F-BR5", "f": 3, "kind": "wardrobe", "title": "主人房衣柜（宜家居 2860×3000×600）", "box": [300, 7100, 3160, 7700], "h": 3000, "front": "N", "note": "VR 三楼次卧：床头靠东墙，门在东墙南端，衣柜靠南墙。"}, {"id": "3F-BR5-BED", "room": "3F-BR5", "f": 3, "kind": "bed", "title": "双人床 1.8 m", "box": [2150, 8400, 4200, 10200], "h": 1100, "head": "E"}, {"id": "3F-BR5-NS1", "room": "3F-BR5", "f": 3, "kind": "stand", "title": "床头柜", "box": [3750, 7950, 4150, 8350], "h": 500, "note": ""}, {"id": "3F-BR5-NS2", "room": "3F-BR5", "f": 3, "kind": "stand", "title": "床头柜", "box": [3750, 10250, 4150, 10650], "h": 500, "note": ""}, {"id": "3F-BR6-WR", "room": "3F-BR6", "f": 3, "kind": "wardrobe", "title": "次卧衣柜（宜家居 2649×3000×600，L 形）", "box": [8800, 6550, 9400, 8200], "h": 3000, "front": "E", "note": "VR 三楼次卧：床头靠北墙，L 形衣柜在西北角，门在西墙南端。"}, {"id": "3F-BR6-WR2", "room": "3F-BR6", "f": 3, "kind": "wardrobe", "title": "次卧衣柜（L 形北段）", "box": [9400, 7600, 10300, 8200], "h": 3000, "front": "S", "note": ""}, {"id": "3F-BR6-BED", "room": "3F-BR6", "f": 3, "kind": "bed", "title": "双人床 1.5 m", "box": [10550, 6150, 12050, 8200], "h": 1100, "head": "N"}, {"id": "3F-BR6-NS", "room": "3F-BR6", "f": 3, "kind": "stand", "title": "床头柜", "box": [10050, 7750, 10500, 8150], "h": 500, "note": ""}, {"id": "1F-KIT-TALL", "room": "1F-KIT", "f": 1, "kind": "wardrobe", "title": "电器高柜（宜家居 650×2800×600，嵌烤箱）", "box": [8790, 7600, 9440, 8200], "h": 2800, "batch": "1F-20261216", "front": "S", "note": "施工图：北墙西端 700 高柜。⚠️ 深 600 会伸进西墙推拉门 1F-ID04 北端约 90，下单前要复尺。"}, {"id": "1F-KIT-BASE-N", "room": "1F-KIT", "f": 1, "kind": "base", "title": "橱柜地柜北段（灶台，台面 850 高）", "box": [9440, 7600, 12800, 8200], "h": 850, "batch": "1F-20261216", "front": "S", "hob": [10700, 7880], "note": "施工图北墙：700 高柜 + 2712 台面 + 618 转角；地柜合计 5.13 米。"}, {"id": "1F-KIT-BASE-E", "room": "1F-KIT", "f": 1, "kind": "base", "title": "橱柜地柜东段（窗下水槽）", "box": [12200, 6010, 12800, 7600], "h": 850, "batch": "1F-20261216", "front": "W", "sink": [12480, 6755, 450, 680], "note": "效果图：水槽在东窗下（窗台 950，高于台面）。报价单把悍高 680×450 单盆列在吧台柜项下；2026-12-16 业主确认水槽放东窗下。"}, {"id": "1F-KIT-UP", "room": "1F-KIT", "f": 1, "kind": "upper", "title": "橱柜吊柜（宜家居 3395×1200×350）", "box": [9440, 7850, 12800, 8200], "h": 1200, "batch": "1F-20261216", "z": 1500, "front": "S", "hood": [10700, 900], "note": ""}, {"id": "1F-KIT-ISL", "room": "1F-ISL", "f": 1, "kind": "base", "title": "1F-ISL 半岛 · 地柜示意", "box": [10660, 5410, 12800, 6010], "h": 900, "batch": "1F-20261216", "front": "N", "note": "与 1F-BAR 吧台分开核对。洗碗机归吧台。原报价柜体位置暂留，半岛水槽及柜体分界待现场复尺。"}, {"id": "1F-KIT-BAR", "room": "1F-BAR", "f": 1, "kind": "slab", "title": "1F-BAR 吧台 · 仅台面外挑部分", "box": [10660, 5110, 12555, 5410], "h": 40, "batch": "1F-20261216", "z": 860, "color": 15987180, "note": "靠客厅一侧，仅示意外挑台面。洗碗机、进排水及柜内电源归吧台下柜，下柜边界与机位待复尺，不按本片台面下单。"}, {"id": "1F-KIT-FRIDGE", "room": "1F-KIT", "f": 1, "kind": "fridge", "title": "冰箱（西南角墙垛，净宽 910）", "box": [8795, 5410, 9700, 6080], "h": 1800, "batch": "1F-20261216", "front": "N", "note": "冰箱型号未定；普通散热款宽须 ≤810。"}, {"id": "1F-KIT-FRIDGE-UP", "room": "1F-KIT", "f": 1, "kind": "wardrobe", "title": "冰箱柜上部（宜家居冰箱柜 1000×2800×600）", "box": [8790, 5410, 9705, 6010], "h": 950, "batch": "1F-20261216", "z": 1850, "front": "N", "note": ""}, {"id": "1F-ENT-SHOE", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "玄关鞋柜（宜家居 1950×3250×350）", "box": [4400, 650, 4750, 2600], "h": 3250, "batch": "1F-20261216", "front": "E", "niche": [950, 1500], "nicheDepth": 300, "note": "效果图：进门右手边西墙，北边紧挨卧室A门。"}, {"id": "1F-LIV-SCR", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "屏风柜（朝客厅一面，宽 1378）", "box": [5300, 4850, 6678, 5200], "h": 3250, "batch": "1F-20261216", "front": "S", "note": "报价单屏风柜宽 2178，按 1378 柜 + 800 玻璃屏风理解；与餐边柜A背靠背，挡住正门看餐厅。"}, {"id": "1F-LIV-SCRG", "room": "1F-LIV", "f": 1, "kind": "glass", "title": "金框长虹玻璃屏风（800×2250 + 800×900）", "box": [6678, 4990, 7478, 5060], "h": 3150, "batch": "1F-20261216", "rail": 900, "note": ""}, {"id": "1F-DIN-SBA", "room": "1F-DIN", "f": 1, "kind": "wardrobe", "title": "餐边柜A（宜家居 1378×3250×450，岩板台面）", "box": [5300, 5200, 6678, 5650], "h": 3250, "batch": "1F-20261216", "front": "N", "niche": [950, 1550], "nicheDepth": 400, "note": "效果图：与屏风柜背靠背，中间岩板台面开放格。"}, {"id": "1F-DIN-SBB", "room": "1F-DIN", "f": 1, "kind": "wardrobe", "title": "餐边柜B（宜家居 1890×2400×350，岩板台面）", "box": [4400, 7950, 4750, 9840], "h": 2400, "batch": "1F-20261216", "front": "E", "niche": [950, 1550], "nicheDepth": 300, "note": "位置推定：餐厅西墙。"}, {"id": "1F-DIN-TBL", "room": "1F-DIN", "f": 1, "kind": "table", "title": "圆餐桌 1.4 m（6 人）", "box": [5800, 7200, 7200, 8600], "h": 750, "batch": "1F-20261216", "seats": 6, "note": ""}, {"id": "1F-LIV-TVC", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "电视地柜（宜家居 4350×300×350）", "box": [12450, 710, 12800, 5060], "h": 300, "batch": "1F-20261216", "front": "W", "note": "效果图：电视墙在东墙，左手边是厨房半岛，右手边是南窗。"}, {"id": "1F-LIV-TVT", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "电视高柜（宜家居 500×2900×240）", "box": [12560, 210, 12800, 710], "h": 2900, "batch": "1F-20261216", "front": "W", "note": ""}, {"id": "1F-LIV-TV", "room": "1F-LIV", "f": 1, "kind": "slab", "title": "电视（75 寸示意）", "box": [12760, 1960, 12800, 3640], "h": 960, "batch": "1F-20261216", "z": 1050, "color": 2500907, "note": ""}, {"id": "1F-LIV-SBK", "room": "1F-LIV", "f": 1, "kind": "wardrobe", "title": "沙发靠柜（宜家居 2600×1050×450）", "box": [8650, 1405, 9100, 4005], "h": 1050, "batch": "1F-20261216", "front": "W", "note": "效果图：沙发背后矮柜，柜门朝餐厅。"}, {"id": "1F-LIV-SOFA", "room": "1F-LIV", "f": 1, "kind": "sofa", "title": "三人沙发 2.4 m", "box": [9100, 1505, 10050, 3905], "h": 850, "batch": "1F-20261216", "front": "E", "note": "面朝东墙电视，沙发前沿到电视柜约 2.4 米。"}, {"id": "1F-LIV-TEA", "room": "1F-LIV", "f": 1, "kind": "table", "title": "圆茶几 0.9 m", "box": [10450, 2255, 11350, 3155], "h": 420, "batch": "1F-20261216", "color": 15131095, "note": ""}, {"id": "1F-LDY-WASH", "room": "1F-LDY", "f": 1, "kind": "washer", "title": "洗晾角 · 洗烘一体机（单台）", "box": [200, 4550, 850, 5200], "h": 850, "batch": "1F-20261216", "front": "S", "note": "按业主决定先用一台，未来叠放位置及 1F-LDY-PW02 底盒保留。机高沿用原示意单台高度，窗边净空待量。", "stack": 1}, {"id": "1F-LDY-SINK", "room": "1F-LDY", "f": 1, "kind": "base", "title": "洗手盆柜（宜家居 1050×900×600，微晶一体盆）", "box": [850, 4600, 1900, 5200], "h": 900, "batch": "1F-20261216", "front": "S", "sink": [1375, 4870, 500, 380], "note": "东边紧挨一层卫门。"}, {"id": "1F-LDY-UP", "room": "1F-LDY", "f": 1, "kind": "upper", "title": "干区吊柜（宜家居 1800×900×350，示意画在盆柜上方）", "box": [850, 4850, 1900, 5200], "h": 900, "batch": "1F-20261216", "z": 1650, "front": "S", "note": "报价单还有一组 1800×900×600 上柜，位置看不出来，未画。"}, {"id": "1F-BTH-SHW", "room": "1F-BTH", "f": 1, "kind": "shower", "title": "淋浴区（半玻璃隔断 + 花洒）", "box": [200, 5400, 1100, 6900], "h": 2000, "batch": "1F-20261216", "glass": [1100, 6000, 1100, 6900], "head": [450, 6580, 0, -1], "note": "按封管正面暂放花洒以检查净空，实际出水口、检查口与支架定位待核，未改水电。"}, {"id": "1F-BTH-WC", "room": "1F-BTH", "f": 1, "kind": "toilet", "title": "马桶", "box": [1300, 6200, 1700, 6900], "h": 780, "batch": "1F-20261216", "front": "S", "note": "前方留空约 800（≥600 达标）。"}, {"id": "1F-BTH-VAN", "room": "1F-BTH", "f": 1, "kind": "vanity", "title": "浴室柜 + 镜柜（宽 680）", "box": [2300, 6220, 2800, 6900], "h": 850, "batch": "1F-20261216", "front": "W", "mirror": [1200, 700, 150], "note": "门开足后东墙只剩约 680，盆柜宽 ≤680（卫生间专项第 4 条）。"}, {"id": "2F-HAL-SIDE", "room": "2F-HAL", "f": 2, "kind": "wardrobe", "title": "餐边柜（宜家居 3216×3000×350）", "box": [4400, 6900, 4750, 10116], "h": 3000, "front": "E", "niche": [850, 1650], "nicheDepth": 330, "note": "2F 效果图第1张：门旁整面高柜，中段开放格。推定靠西墙、紧挨 2F-ID01 门北侧。2楼全屋定制效果图 + 报价单 2F明细", "batch": "23F-20261217"}, {"id": "2F-HAL-BAR", "room": "2F-HAL", "f": 2, "kind": "base", "title": "水吧台柜（2750×850，12-17 Charlie 定深 900，悍高单盆）", "box": [4800, 9900, 7550, 10800], "h": 850, "front": "S", "sink": [5300, 10350, 560, 420], "step": 550, "note": "12-17 Charlie 定：柜深由报价 350 改 900，单盆 680×450 可放下。北窗下。", "batch": "23F-20261217"}, {"id": "2F-HAL-DT", "room": "2F-HAL", "f": 2, "kind": "rtable", "title": "餐桌 1.6 m（6 人，示意）", "box": [5600, 7950, 7200, 8850], "h": 750, "chairs": 3, "note": "效果图第1张：原木餐桌配叉骨椅，尺寸示意。", "batch": "23F-20261217"}, {"id": "2F-HAL-TV", "room": "2F-HAL", "f": 2, "kind": "wardrobe", "title": "电视地柜（宜家居 1700×350×350，悬空）", "box": [4400, 1700, 4750, 3400], "h": 350, "z": 250, "front": "E", "note": "12-17 Charlie 定：电视墙=西墙（西侧纵墙）。", "batch": "23F-20261217"}, {"id": "2F-HAL-TVS", "room": "2F-HAL", "f": 2, "kind": "slab", "title": "电视（65 寸示意）", "box": [4400, 1950, 4440, 3150], "h": 830, "z": 1000, "color": 2500907, "note": "", "batch": "23F-20261217"}, {"id": "2F-HAL-SOFA", "room": "2F-HAL", "f": 2, "kind": "sofa", "title": "三人沙发 2.4 m（示意）", "box": [7700, 1950, 8600, 4350], "h": 800, "front": "W", "note": "报价单无，示意。电视墙定在西墙后，沙发靠东墙面朝西。", "batch": "23F-20261217"}, {"id": "2F-HAL-CT", "room": "2F-HAL", "f": 2, "kind": "table", "title": "圆茶几 0.8 m", "box": [6200, 2750, 7000, 3550], "h": 420, "color": 9069636, "note": "", "batch": "23F-20261217"}, {"id": "2F-STO-WR", "room": "2F-STO", "f": 2, "kind": "wardrobe", "title": "衣帽间衣柜北段（宜家居 4230×3000×600 之一，3350）", "box": [8800, 7600, 12150, 8200], "h": 3000, "front": "S", "note": "2F 效果图第3张：L 形衣柜，右手边是通晾衣阳台的门。北段止于阳台门 2F-D03 前 600。报价「衣帽间」放 2F-STO（房间名就叫衣帽间），推定。", "batch": "23F-20261217"}, {"id": "2F-STO-WR2", "room": "2F-STO", "f": 2, "kind": "wardrobe", "title": "衣帽间衣柜西段（4230 之二，880）", "box": [8800, 6720, 9400, 7600], "h": 3000, "front": "E", "note": "北段 3350 + 西段 880 = 4230；西段南端让开 2F-ID04 门口。", "batch": "23F-20261217"}, {"id": "2F-STO-PNL", "room": "2F-STO", "f": 2, "kind": "panel", "title": "木饰面护墙板（1662×3000）", "box": [8850, 5400, 10512, 5418], "h": 3000, "note": "效果图第3张左侧挂衣钩 + 抽屉吊柜那面。南墙西段，东段留给空调内机和走管。", "batch": "23F-20261217"}, {"id": "2F-STO-DR", "room": "2F-STO", "f": 2, "kind": "upper", "title": "抽屉吊柜（宜家居 1000×500×600，示意深 450）", "box": [9500, 5418, 10500, 5868], "h": 500, "z": 450, "front": "N", "note": "悬空换衣凳/抽屉。", "batch": "23F-20261217"}, {"id": "2F-LDY-WC", "room": "2F-LDY", "f": 2, "kind": "base", "title": "洗衣机柜（宜家居 1150×1250×600，微晶一体盆）", "box": [13500, 6930, 14050, 8080], "h": 900, "front": "W", "sink": [13790, 7740, 380, 420], "note": "报价 1150×1250×600，这里深按 550、只画到台面。阳台栏杆反坎内净宽约 1065，柜贴东侧反坎摆，门 2F-D03 前只剩约 510 通行，偏挤，待确认（可改滚筒放衣帽间或减深）。推定。", "batch": "23F-20261217"}, {"id": "3F-HAL-SIDE", "room": "3F-HAL", "f": 3, "kind": "wardrobe", "title": "茶水餐边柜（宜家居 2618×3000×350）", "box": [4400, 8100, 4750, 10718], "h": 3000, "front": "E", "niche": [850, 1600], "nicheDepth": 330, "note": "3F 效果图第1、2张：门旁高柜+中段开放格，右手边北窗。3楼全屋定制效果图 + 报价单 3F明细", "batch": "23F-20261217"}, {"id": "3F-HAL-TEA", "room": "3F-HAL", "f": 3, "kind": "rtable", "title": "茶桌 1.8 m（示意）", "box": [5600, 8700, 7400, 9600], "h": 750, "chairs": 1, "color": 4862756, "note": "效果图：深色实木茶桌。", "batch": "23F-20261217"}, {"id": "3F-DRY-VAN", "room": "3F-HAL", "f": 3, "kind": "vanity", "title": "休闲厅 · 柱旁洗手盆与银镜", "box": [3590, 5400, 4140, 5950], "h": 850, "hang": 120, "front": "N", "mirror": [1250, 900, 120], "note": "业主指定南窗与柱之间。位置、镜宽及高度暂估。3F-PBTH-W01 旧管口及排水待水电师傅复核。", "batch": "23F-20261217"}, {"id": "2F-PBTH-SHW", "room": "2F-PBTH", "f": 2, "kind": "shower", "title": "淋浴区（半玻璃隔断）", "box": [200, 3800, 1100, 5200], "h": 1950, "glass": [1100, 3800, 1100, 4650], "head": [650, 4900, 0, -1], "note": "按封管正面暂放花洒以检查净空，实际出水口、检查口与支架定位待核，未改水电。", "batch": "23F-20261217"}, {"id": "2F-PBTH-WC", "room": "2F-PBTH", "f": 2, "kind": "toilet", "title": "马桶", "box": [1250, 4500, 1700, 5200], "h": 780, "front": "S", "note": "", "batch": "23F-20261217"}, {"id": "2F-PBTH-VAN", "room": "2F-PBTH", "f": 2, "kind": "vanity", "title": "浴室柜（宽 600）", "box": [1800, 4750, 2400, 5200], "h": 850, "front": "S", "mirror": [1200, 700, 130], "note": "门 2F-ID06 在东墙，柜放北墙避开门扇。", "batch": "23F-20261217"}, {"id": "2F-MBTH-SHW", "room": "2F-MBTH", "f": 2, "kind": "shower", "title": "淋浴区（半玻璃隔断）", "box": [-1100, 5400, -200, 6900], "h": 1950, "glass": [-200, 5400, -200, 6300], "head": [-650, 5430, 0, 1], "note": "推定淋浴在西窗外挑一端。", "batch": "23F-20261217"}, {"id": "2F-MBTH-WC", "room": "2F-MBTH", "f": 2, "kind": "toilet", "title": "马桶", "box": [0, 5400, 450, 6100], "h": 780, "front": "N", "note": "", "batch": "23F-20261217"}, {"id": "2F-MBTH-VAN", "room": "2F-MBTH", "f": 2, "kind": "vanity", "title": "浴室柜（宽 600）", "box": [1250, 5450, 1700, 6050], "h": 850, "front": "W", "mirror": [1200, 700, 130], "note": "门 2F-ID05 在北墙，柜靠东墙南段避开门扇。", "batch": "23F-20261217"}, {"id": "3F-PBTH-SHW", "room": "3F-PBTH", "f": 3, "kind": "shower", "title": "淋浴区（半玻璃隔断）", "box": [-1100, 5400, -200, 6900], "h": 1950, "glass": [-200, 5400, -200, 6300], "head": [-650, 5430, 0, 1], "note": "推定淋浴在西窗外挑一端。", "batch": "23F-20261217"}, {"id": "3F-PBTH-WC", "room": "3F-PBTH", "f": 3, "kind": "toilet", "title": "马桶", "box": [0, 5400, 450, 6100], "h": 780, "front": "N", "note": "北墙中间是立管封包（370×160）。", "batch": "23F-20261217"}, {"id": "3F-PBTH-WM", "room": "3F-PBTH", "f": 3, "kind": "washer", "title": "洗烘一体机（三层洗衣位）", "box": [1130, 5400, 1730, 5950], "h": 850, "stack": 1, "front": "N", "note": "主数据 §5.11：三层洗衣位在 3F-PBTH。洗手盆在门外干区。", "batch": "23F-20261217"}, {"id": "1F-STA-STO", "room": "1F-STA", "f": 1, "kind": "wardrobe", "title": "楼梯下家政储物柜（示意，不在宜家居报价单）", "box": [9200, 10200, 11300, 10800], "h": 1900, "front": "S", "batch": "23F-20261217", "note": "CLAUDE.md 硬决策：家政柜优先放 1F 楼梯间储物柜。放在上行第二跑梯段下（梯底最低约 2070），高 1900，宽度/分格待定，宜家居报价单里没有这项。"}, {"id": "3F-TER-TBL", "room": "3F-TER", "f": 3, "kind": "rtable", "title": "露台户外餐桌（示意）", "box": [5700, 2300, 7300, 3200], "h": 740, "chairs": 3, "color": 10259318, "batch": "23F-20261217", "note": "主数据：露台烧烤走炭火。仅示意活动范围，不是采购项。"}, {"id": "3F-HAL-LOW", "room": "3F-HAL", "f": 3, "kind": "lowStorage", "title": "休闲厅 · 南窗下储物柜", "box": [1900, 5400, 3590, 5880], "h": 760, "front": "N", "batch": "23F-20261217", "note": "按业主要求沿窗连续布置，尺寸及分缝暂估。需复核窗台石、纱扇、柱位及管道。"}], "source2": "2026-12-16 晚 一楼补充：宜家居一楼效果图 14 张 + 一楼报价明细尺寸 + 1F 施工图厨房尺寸，位置看图推定。", "source3": "2026-12-17 通宵补 2F/3F 厅、衣帽间、阳台、干区和三个卫生间（batch=23F-20261217），依据 2/3 楼效果图 PDF 和报价单，位置推定。"}, "ductAC": {"id": "1F-LIV-AC02", "face": "东南侧", "center": 2800, "bottom": 3380, "width": 1250, "depth": 450, "height": 198, "ventLength": 3940, "returnWidth": 220, "supplyHeight": 155, "outCenter": 4750, "outBottom": 2600, "note": "按小米商城 25084 的大3匹规格建模，实装铭牌待核。东南侧墙旁吊顶内机已装，已有孔。上下长风口按现场照片比例预览，未设独立检修口。风口尺寸、外机定位和管路待安装方核实。", "returnLength": 3780, "outWidth": 974, "outHeight": 744, "outDepth": 399, "model": "米家中央空调 巨省电 Pro 大3匹 75FW-OC20/N7B1", "url": "https://www.mi.com/shop/buy/detail?product_id=25084"}};
 'use strict';
 const $=s=>document.getElementById(s),T=THREE,canvas=$('view'),scene=new T.Scene(),camera=new T.PerspectiveCamera(33,1,.2,240);
 let timer;function say(t){$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',3800)}
@@ -6311,25 +6311,35 @@ function shapedCeiling(id,g,bounds,bottom,profile=ceilings.profiles[id]){
  ceilingPart(g,id==='1F-LIV'?'南窗侧补板':'主顶',[x,y,u,v],bottom,profile.cove?board:58,profile.cove?kitGreen:light);
  band(profile.cove,board,'反光槽侧封',board,s.height,kitGreen,true)
 }
-// 2026-12-17 四卫双层瓷砖壁龛：封管（瓷砖架）加深至 330，后侧走立管与隔音棉、前侧留净深 130 壁龛。
-// 四间均靠北墙；offset 为封管西边距本间西墙内皮的距离（房间 box 坐标）。壁龛开口朝南（朝室内/淋浴区）。
+// 砌砖封管与侧邻壁龛共用外包络。北墙南面开口，背板必须在靠北侧。
 function pipeCasing(id,r,z,ht){
  const p=ceilings.pipes?.[id];if(!p)return;
- const {width:w,depth:d,offset,niche:n}=p,f=+id[0],[x,y,u,v]=r.box;
- const x0=x+offset,x1=x0+w,y1=v,y0=v-d,zb=z+8,zt=z+ht,body=0xb8afa0,inner=0x9c9284;
- const g=group('pipe:'+id,f,'结构',r.name+' · 北墙封管',
-  '四间卫生间都做双层瓷砖壁龛（业主 2026-12-17 拍板，瓷砖架包管）。靠北墙，封管西边距本间西墙内皮 '+offset+' mm；外轮廓 宽 '+w+' × 深 '+d+'，其中后侧 '+(d-n.depth)+' 走立管与隔音棉，前侧净深 '+n.depth+' 做壁龛。壁龛开口朝南（朝室内/淋浴区），净宽 '+n.width+'、每格净高 '+n.height+'、层板 30；龛底离完成面 '+n.bottoms.join(' / ')+' mm。槽位与净空待贴砖师傅复尺，以净空验收。',
-  [['靠墙','北墙'],['距本间西墙内皮',offset],['沿北墙宽',w],['向室内凸出',d],['示意高度',ht],['壁龛净宽 × 高 × 深',n.width+' × '+n.height+' × '+n.depth],['壁龛底离完成面',n.bottoms.join(' / ')+' mm'],['壁龛开面','南面（朝室内/淋浴区）']]);
- const back=d-n.depth,m=Math.round((w-n.width)/2),zbs=n.bottoms.map(b=>z+FINISH.floor+b);
- const cx0=(x0+x1)/2,cy0=y0+back+n.depth/2;
- box(g,cx0,y0+back/2,zb,w,back,zt-zb,body);
- box(g,x0+m/2,cy0,zb,m,n.depth,zt-zb,body);
- box(g,x1-m/2,cy0,zb,m,n.depth,zt-zb,body);
- box(g,cx0,cy0,zb,n.width,n.depth,zbs[0]-zb,body);
- for(let i=0;i<zbs.length-1;i++)box(g,cx0,cy0,zbs[i]+n.height,n.width,n.depth,zbs[i+1]-zbs[i]-n.height,body);
- const last=zbs.at(-1)+n.height;
- if(zt-last>0)box(g,cx0,cy0,last,n.width,n.depth,zt-last,body);
- for(const b of zbs)box(g,cx0,y0+back+0.5,b,n.width,1,n.height,inner);
+ const {width:w,depth:d,offset,niche:n,shaftX,raw}=p,f=+id[0],[x,,,v]=r.box;
+ const x0=x+offset,x1=x0+w,y0=v-d,zb=z+8,zt=z+ht,body=0xd5c9b8;
+ const fields=[['普通封管原测宽 × 深 × 高',raw.join(' × ')],['靠墙','北墙'],['管区距西暂估',shaftX],['距本间西墙内皮',offset],['沿北墙宽',w],['向室内凸出',d],['示意高度',ht]];
+ if(n)fields.push(['壁龛净宽 × 高 × 深',[n.width,n.heights.join(' / '),n.depth].join(' × ')],['壁龛底离完成面',n.bottoms.join(' / ')+' mm'],['壁龛左缘距西墙',offset+n.left],['向外排水高差',n.rise],['隔板厚度暂估',20]);
+ const g=group('pipe:'+id,f,'结构',r.name+' · 砌砖封管'+(n?'与侧邻双层壁龛':'（暂不设龛）'),
+ '2026-12-19 方案预览。'+(n?'双层壁龛位于管组'+(shaftX===offset?'东':'西')+'侧，朝南。净高和底标高按下层、上层排列，隔板支撑待核。':'沿墙淋浴段约 900 mm，普通封管占 700 mm，暂不加侧龛。')+'仅普通封管尺寸来自师傅。管位、砌筑厚度、检修与花洒待复尺，不可放样。',fields);
+ const cx=(x0+x1)/2;
+ if(!n){box(g,cx,y0+d/2,zb,w,d,zt-zb,body);return}
+ const m=n.left,right=w-m-n.width,back=d-n.depth,cy=y0+n.depth/2,nx=x0+m+n.width/2;
+ if(right<=0||m<=0||back<=0||Math.max(offset+m,shaftX)<Math.min(offset+m+n.width,shaftX+raw[0]))throw Error(id+' 壁龛侵入管区');
+ box(g,cx,v-back/2,zb,w,back,zt-zb,body);
+ box(g,x0+m/2,cy,zb,m,n.depth,zt-zb,body);
+ box(g,x1-right/2,cy,zb,right,n.depth,zt-zb,body);
+ let base=zb;
+ for(const [i,bot] of n.bottoms.entries()){
+  const b=z+FINISH.floor+bot,h=n.heights[i],th=b-base;
+  const slab=box(g,nx,cy,base,n.width,n.depth,th,body);
+  // 北边抬高，首层只抬顶面，隔板上下同步倾斜。
+  slab.geometry=geom.clone();
+  const a=slab.geometry.attributes.position;
+  for(let k=0;k<a.count;k++)if(a.getZ(k)<0&&(i||a.getY(k)>0))a.setY(k,a.getY(k)+n.rise/th);
+  slab.geometry.computeVertexNormals();
+  box(g,nx,y0+n.depth-.5,b+n.rise,n.width,1,h,0x988572);
+  base=b+h+(i===n.bottoms.length-1?n.rise:0);
+ }
+ box(g,nx,cy,base,n.width,n.depth,zt-base,body);
 }
 function bathroomCeiling(id,g,r,z,ht){
  pipeCasing(id,r,z,ht);
@@ -6366,7 +6376,7 @@ function bathroomCeiling(id,g,r,z,ht){
   data.note+=' 灯槽轮廓待复尺。';
   return
  }
- data.note+=' 北墙按照片留封管缺口，封管西边距西墙内皮 '+(p3?.offset||0)+' mm（沿用卡米亚排砖）；壁龛朝南。灯槽位置待确认。';
+ data.note+=' 北墙按照片留封管缺口，封管西边距西墙内皮 '+(p3?.offset||0)+' mm（侧龛组合暂估）；壁龛朝南。灯槽位置待确认。';
  data.fields.push(['北墙封管宽 × 深',pw+' × '+pd]);
 }
 function build(){
@@ -8574,10 +8584,17 @@ const requests=(()=>{
 const dragThreshold=5,tapRadius=12,tapInterval=450,partMenu=$('partMenu');
 let press=null,previousTap=null,nativePair='',menuHit=null,flight=0,priorView=null;
 
+const nearRotateSpeed=0.55;
+function syncRotateSpeed(){
+ const near=!walk.active&&(!!closeUp||(!!priorView&&camera.position.distanceTo(controls.target)<6));
+ controls.rotateSpeed=near?nearRotateSpeed:1
+}
+controls.addEventListener('start',syncRotateSpeed);
+controls.addEventListener('end',syncRotateSpeed);
 function cancelPick(){press=previousTap=null;nativePair=''}
 function dismissMenu(){partMenu.hidden=true;menuHit=null}
 function stopFlight(){cancelAnimationFrame(flight);flight=0}
-function resetNear(){stopFlight();priorView=null;dismissMenu();cancelPick()}
+function resetNear(){stopFlight();priorView=null;dismissMenu();cancelPick();syncRotateSpeed()}
 function saveView(){
  return {position:camera.position.clone(),target:controls.target.clone(),id:selected,depth:closeUp,ceiling:ceilingMenu.value}
 }
@@ -8600,7 +8617,7 @@ function backNear(){
  const v=priorView;priorView=null;cancelPick();
  selected=v.id;
  if(ceilingMenu.value!==v.ceiling){ceilingMenu.value=v.ceiling;refresh()}
- options();highlight(selected);detail();closeUp=v.depth;
+ options();highlight(selected);detail();closeUp=v.depth;syncRotateSpeed();
  fly(v.position,v.target)
 }
 function focusGeometry(g){
@@ -8629,7 +8646,7 @@ function focusGeometry(g){
  }
  // 已经很近时保持当前尺度，避免近看反而退远。
  distance=Math.min(distance,camera.position.distanceTo(center));
- closeUp=obj.userData.id;
+ closeUp=obj.userData.id;syncRotateSpeed();
  fly(center.clone().addScaledVector(dir,distance),center);
  say('已近看 · Esc 返回原视角')
 }
@@ -9337,8 +9354,9 @@ const walk=(()=>{
  });
  canvas.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId||!home||!press?.drag)return;
-  const scale=2.1/canvas.clientHeight;
-  yaw=drag.yaw+(e.clientX-drag.x)*scale;pitch=clamp(drag.pitch-(e.clientY-drag.y)*scale,-1.55,1.55);
+  // 与整栋楼 OrbitControls 同向（拖哪画面跟哪），按当前 FOV 保持约 1:1 跟手（FOV 68° 时约 1.35/H）。
+  const scale=2*Math.tan(camera.fov*Math.PI/360)/canvas.clientHeight;
+  yaw=drag.yaw-(e.clientX-drag.x)*scale;pitch=clamp(drag.pitch+(e.clientY-drag.y)*scale,-1.55,1.55);
   render()
  });
  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>{drag=null});
@@ -10164,7 +10182,7 @@ function trialSource(db){
  const [width,depth]=db.rooms['3F-PBTH'].measured;
  const d=db.rooms['3F-HAL'].basinTileLayout;
  return {width,depth,height:2800,pipe:db.ceilings.pipes['3F-PBTH'],door:d.openingWidth,north:d.northReturn,
-  doorHeight:2000,windowWidth:800,windowHeight:1200,wing:4160,main:3560,short:4650,long:6590};
+  doorHeight:2000,windowWidth:800,windowHeight:1200,wing:4245,main:4230,short:5000,long:6930};
 }
 function tileLedger(db){
  const trial=trialSource(db);
@@ -10177,10 +10195,12 @@ function tileLedger(db){
   wash:['洗晾角及洗手池墙砖','600×1200×10 · 款号待核'],
   outside:['阳台及露台地砖','600×1200×10 · 款号待核'],
   curb:['防水坎内侧及压顶','同款室外砖 · 外侧和发泡陶瓷外挑不贴砖'],
+  wallSkirt:['1F 外墙 60cm 墙裙','600×1200×10 横贴 · 1F 外墙勒脚（卡米亚同定）'],
   landing:['楼梯转台','600×1200×10 · 分层单列'],
   tread:['楼梯踏面','净长 1200 · 每层 23 级，共 69 级'],
   riser:['楼梯立板','款号及分级尺寸待核'],
-  stairTrim:['楼梯踢脚线','白色 400×800×10 切三角 · 待核单侧或双侧']
+  stairTrim:['楼梯踢脚线','白色 400×800×10 切三角 · 待核单侧或双侧'],
+  porch:['门廊地面与台阶','黑金沙/石材 · 独立于卡米亚瓷砖']
  };
  const rows=[],seen=new Set();
  function add(group,id,face,source,parts,reason='',length=null){
@@ -10226,7 +10246,7 @@ function tileLedger(db){
  add('wood',laundry,'洗晾角地面',page(3),[[ll,lw]],'与东侧走道边界待核，不另加走道。');
  const tile=db.rooms[hall].basinTileLayout,post=db.basinPost,bw=tile.wallWidthBothSides,bl=2500;
  add('wood',hall,'洗手池凹口地面',page(9),[[bl,bw],[post.width,post.depth,-1,'柱脚 ']],'按排砖宽度，柱脚按全截面扣。凹口归属待核。');
- add('wood','1F-STA','梯下地面',page(1),null,'待定梯下铺贴范围，楼梯图案不直接算木纹砖。');
+ add('wood','1F-STA','梯下地面',page(1),[[4000,2400],[4000,1200,-1,'第一跑南半段 ']],'暂按梯下北半段家政柜及通行区估（净空 4000×2400 扣第一跑南半段），实际铺贴边界待现场定。');
  // 12-07 卡米亚测算表「踢脚线算量」第 6–19 行。门洞、柜体、连通口按原表分别扣除。
  const skirting=[
   ['1F-LIV',8500,5100,1500,1200,5400],['1F-DIN',4200,5500,0,0,6900],
@@ -10252,19 +10272,20 @@ for(const [id,height,key,doorWall,win,n] of [
  ['1F-BTH',2900,'1F-ID03','C','1F-W04',4],['2F-PBTH',2900,'2F-ID06','B','2F-W04',6],
  ['2F-MBTH',2800,'2F-ID05','A','2F-W03',7],['3F-PBTH',trial.height,tile.door,'B','3F-W03',10]
 ]){
- const [l,b]=db.rooms[id].measured,third=id==='3F-PBTH',first=id==='1F-BTH',pipe=pipes[id],ni=pipe.niche,nc=ni.bottoms.length;
+ const [l,b]=db.rooms[id].measured,third=id==='3F-PBTH',first=id==='1F-BTH',pipe=pipes[id],ni=pipe.niche,nc=ni?.bottoms.length||0;
  const bottom=[[l,b],[pipe.width,pipe.depth,-1,'包管 ']];
- add('bathFloor',id,'地面（含淋浴区）',page(n),bottom,'包管外轮廓按 2026-12-17 业主拍板加深到 '+pipe.depth+'（双层瓷砖壁龛，净深 '+ni.depth+'）；壁龛内壁另计。');
+ add('bathFloor',id,'地面（含淋浴区）',page(n),bottom,'砌砖组合预览深 '+pipe.depth+' mm，待复尺。');
  for(const wall of 'ABCD'){
   const parts=[['AC'.includes(wall)?l:b,height]];
   let note='';
   if(wall===doorWall){parts.push(opening(key));if(!first)note=doorNote}
   if(wall==='D')parts.push([third?trial.windowWidth:800,third?trial.windowHeight:first?1220:1200,-1,win+' ']);
+  if(!pipe.offset&&wall==='D')parts.push([pipe.depth,height,-1,'西墙遮挡 ']);
   if(wall==='A')parts.push([pipe.width,height,-1,'包管背面 ']);
   add('bathWall',id,wall+' 墙',page(n),parts,note);
  }
- add('bathWall',id,'包管外露面',page(n),[[pipe.width,height],[pipe.depth,height,2]],'按通高、正面及两侧展开；靠墙角一侧实际不外露，待贴砖复核。');
- add('bathWall',id,'壁龛内壁',page(n),[[ni.depth,ni.height,nc*2,'壁龛侧壁 '],[ni.width,ni.depth,nc*2,'壁龛层板 ']],'双层瓷砖壁龛：每格左右侧壁 + 上下层板展开面；背面与正面洞口相抵不另计。');
+ add('bathWall',id,'包管外露面',page(n),[[pipe.width,height],[pipe.depth,height,pipe.offset?2:1]],'按通高、正面及可见侧面展开，待贴砖复核。');
+ if(ni)add('bathWall',id,'壁龛内壁',page(n),[[ni.depth,ni.heights.reduce((s,h)=>s+h,0),2,'壁龛侧壁 '],[ni.width,ni.depth,nc*2,'壁龛层板 ']],'双层瓷砖壁龛：每格左右侧壁 + 上下层板展开面；背面与正面洞口相抵不另计。');
  add('bathWall',id,'洞口收边',page(n),null,key+' 与 '+win+' 侧壁、窗台等贴砖范围及深度待核。共用门洞收边仅在此登记。');
 }
  const high=3300,low=2500;
@@ -10279,33 +10300,45 @@ for(const [id,height,key,doorWall,win,n] of [
  add('wash',laundry,'西窗收边',page(3),null,'待核窗侧壁及窗台贴砖范围。');
  const h=3030;
  add('wash',hall,'洗手池 A 墙',page(9),[[bl,h]],'按对墙同长估算，待核实际墙段。');
- add('wash',hall,'洗手池 B 墙',page(9),null,'排砖宽 '+bw+'，柱深 '+post.depth+'，待核开口及实际贴砖范围。');
+ add('wash',hall,'洗手池 B 墙',page(9),null,'实核东侧为敞开过道，南角柱深 '+post.depth+' 已计入柱面，无实体满墙；仅余顶部梁侧贴否待确认。');
  add('wash',hall,'洗手池 C 南墙',page(9),[[bl,h],[1580,1840,-1,'3F-W02 '],[post.width,h,-1,'柱背 ']],'按批注归属扣窗，登记归属不同。柱暂按通高。');
  add('wash',hall,'洗手池柱面',page(9),[[post.width,h],[post.depth,h]],'暂按角柱正面与一侧，待核与 B 墙交接。');
  add('wash',hall,'洗手池 D 墙',page(9),[[bw,h],opening(tile.door)],doorNote);
  add('wash',hall,'洗手池窗边',page(9),null,'待核窗侧壁及窗台贴砖范围。');
 
+ const curbSpec={
+  '2F-BAL1':[4600,205],'2F-LDY':[4580,185],'2F-BAL2':[6320,210],
+  '3F-BAL3':[4600,315],'3F-BAL4':[4580,310],'3F-TER':[23920,310]
+ };
+ const curbNote='内立面按完成面后露明高 200mm、压顶按实测宽、净长扣柱墩；发泡陶瓷外挑与外侧不贴砖，待现场复核。';
  for(const id of ['2F-BAL1','2F-LDY','2F-BAL2','3F-BAL3','3F-BAL4','3F-TER']){
   const terrace=id==='3F-TER',src=page(id[0]==='2'?5:8);
   if(terrace){
-   add('outside',id,'连续地面',src,[[trial.wing,trial.short,2,'东西段 '],[trial.main,trial.long,1,'中段 ']],'按确认轮廓，无需重测外框。3F-PAV 棚架两柱 610×190、柱墩与门轨只扣实际侵入部分，位置待核。');
+   add('outside',id,'连续地面','2026-12-19 现场实测',[[trial.wing,trial.short,2,'东西段 '],[trial.main,trial.long,1,'中段 ']],'实测东西总净宽 12720（三楼露台外挑宽过 13 m）、西臂深 5000、中段深 6930、正面及两柱内宽 4230（东西段按对称各 4245，东臂深待复核）；3F-PAV 两柱 610×190、柱墩与门轨实际侵入量（约 0.20–0.35 ㎡）待核，扣后净约 71.41–71.56 ㎡。');
   }else if(id==='2F-BAL2'){
-   add('outside',id,'转折地面',src,null,'长 3880，宽 1510、1780、1970，缺各转折距端点位置，禁用均宽。');
+   add('outside',id,'转折地面',src,[[3880,1970],[380,460,-2,'两端收窄 '],[420,190,-2,'次段收窄 ']],'基于长 3880 及实测宽 1510/1780/1970，按对称转折 380/800 暂估，待现场复核转折距端点位置，实测表均宽估 6.56㎡。');
   }else{
    const [length,width]=db.rooms[id].measured;
    add('outside',id,'阳台地面',src,[[length,width]],'按净矩形，柱墩、门轨侵入量待核。');
   }
-  for(const [label,width] of [['内立面',200],['压顶',terrace?300:200]]){
-   add('curb',id,'防水坎'+label,page(11),null,(label==='压顶'?'宽 ':'高 ')+width+' mm，待核分段净长、转角搭接及柱墩缺口。');
-  }
+  const [curbLen,topW]=curbSpec[id];
+  add('curb',id,'防水坎内立面',page(11)+' + 反坎实测',[[curbLen,200]],curbNote,curbLen);
+  add('curb',id,'防水坎压顶',page(11)+' + 反坎实测',[[curbLen,topW]],curbNote,curbLen);
  }
+ const skirtOutNote='按室外地坪起算暂未扣南窗 1F-W01/W02 窗台（若同基准则少 0.87㎡），不含门廊罗马柱底座及包角柱展开，待现场复核。';
+ add('wallSkirt','1F-POR','门廊外墙墙裙','外墙面积尺寸表 + 外皮周长',[[420,600,2,'门廊转角 '],[4200,600,1,'门廊北墙 '],[2300,600,-1,'1F-D01 ']],skirtOutNote,2740);
+ add('wallSkirt','1F-LIV','南面东翼及东面外墙墙裙','外墙面积尺寸表 + 外皮周长',[[4400,600,1,'南面东翼 '],[11000,600,1,'东面 ']],skirtOutNote,15400);
+ add('wallSkirt','1F-BR1','南面西翼及西面外墙墙裙','外墙面积尺寸表 + 外皮周长',[[4400,600,1,'南面西翼 '],[11000,600,1,'西面 ']],skirtOutNote,15400);
+ add('wallSkirt','1F-BR2','北面外墙墙裙','外墙面积尺寸表 + 外皮周长',[[13000,600,1,'北面 ']],skirtOutNote,13000);
  for(const f of [1,2,3]){
   const id=f+'F-STA',src=page([0,1,5,8][f]);
   add('landing',id,'转台',src,[[1200,2420]],'暂按每层一处，待卡米亚补图。');
-  add('tread',id,'踏面',src,null,'净长 1200，进深记录 250–270。核实实际踏面数并剔除转台。');
-  add('riser',id,'立板',src,null,'高度记录 150–160，待补立板净尺寸和数量。');
-  add('stairTrim',id,'楼梯踢脚线','12-07 踢脚线算量',null,'按实际贴砖侧数、分级与转台收口核量，不用成品砖整片面积。');
+  add('tread',id,'踏面',src,[[1200,260,23]],'实测进深 250–270 取中值 260；梯宽 1200 vs 手写 1020 冲突，下加工单前须复尺并剔除转台。');
+  add('riser',id,'立板',src,[[1200,155,23]],'实测高 150–160 取中值 155，是否由踏步余料切或另配待核。');
+  add('stairTrim',id,'楼梯踢脚线','12-07 踢脚线算量',[[10570,120]],'按单侧靠墙斜长 6970 + 转台周边 3600 估（白色 400×800 成品），若双侧或加梯间平墙另加。',10570);
  }
+ add('porch','1F-POR','门廊平台地面','12-19 业主拍板 + 外立面示意',[[4200,2220]],'卡米亚图标进深 2070，柱座占用待实测。');
+ add('porch','1F-POR','入户台阶（3 级）','12-19 业主拍板 + 模型示意',[[4010,295,1,'1 级踏面 '],[4270,295,1,'2 级踏面 '],[4530,295,1,'3 级踏面 '],[4010,150,1,'1 级立面 '],[4270,150,1,'2 级立面 '],[4530,150,1,'3 级立面 ']],'按模型示意 3 级，实际级数与宽深高待实测。');
  return {groups,rows};
 }
 
@@ -10436,7 +10469,7 @@ function wholeTileJobs(db){
  for(const [key,h,wall,door,doorH,left,sill,windowH] of [
   ['1F-BTH',2900,'C',820,1960,55,1460,1220],
   ['2F-PBTH',2900,'B',800,2000,265,1540,1200],
-  ['2F-MBTH',2800,'A',800,2000,1040,1550,1200]]){
+  ['2F-MBTH',2800,'A',800,2000,2005,1550,1200]]){
   const [W,D]=db.rooms[key].measured,p=db.ceilings.pipes[key];
   add(key,'bath',key+' '+db.rooms[key].name,{W,D,h,wall,door,doorH,left,sill,windowH,pipe:{width:p.width,depth:p.depth,offset:p.offset}});
  }
@@ -10464,10 +10497,10 @@ function wholeDefaults(job){
   firstX:outside||wood?1200:598,firstY:wood?200:outside?600:1200,gap:outside?3:2,
   kerf:3,reserve:5,pipeX:job.pipe?job.pipe.offset:1200,windowY:job.D?(job.D-800)/2:350,sill:job.sill||1560,
   doorH:job.doorH||2000,cross:'vertical',doorLeft:job.left||0,pattern:'400',
-  run:'',rise:'',corner1:'',corner2:'',curbLength:'',curbWidth:job.key==='terrace'?300:200};
+  run:'',rise:'',corner1:job.key==='2F-BAL2'?380:'',corner2:job.key==='2F-BAL2'?800:'',curbLength:'',curbWidth:job.key==='terrace'?300:200};
 }
 
-// 现场缺项不自动补齐。南向转折仅在输入两处分段位置后按指定阶梯假设试排。
+// 2F-BAL2 默认按对称转折 380/800 试排（与实测宽 1510/1780/1970 吻合），支持手工改值并拦截非法转折。
 function buildWholeFaces(db,job,o,api){
  const {face,axis,mirror,clip,offset}=api,{type,key,W,D,h:H}=job;
  const g=o.gap;
@@ -10539,6 +10572,7 @@ function buildWholeFaces(db,job,o,api){
   if(left<0||left+door>(wall==='B'?D:W)||doorH>H||sill+windowH>H||windowY+800>D)
    throw Error('门窗超出对应墙面');
   const pipeX=o.pipeX??pipe.offset;
+  if(wall==="A"&&pipeX<left+door&&pipeX+pipe.width>left)throw Error("包管与门洞重叠");
   if(pipeX<0||pipeX+pipe.width>W)throw Error('包管超出北墙范围');
   const xs=axis(W,600,offset(o.firstX,600)),ys=axis(D,1200,offset(o.firstY,1200));
   const levels=vertical(H),cross=o.cross==='horizontal';
@@ -10550,9 +10584,9 @@ function buildWholeFaces(db,job,o,api){
   face('A','A 北墙',W,H,600,1200,xs,levels,opening('A').concat([[pipeX,0,right,H]]));
   face('B','B 东墙',D,H,tw,th,sx,sy,opening('B'),[W,0],[0,1]);
   face('C','C 南墙',W,H,600,1200,mirror(xs,W),levels,opening('C'),[W,D],[-1,0]);
-  face('D','D 西墙',D,H,tw,th,mirror(sx,D),sy,[[D-windowY-800,H-sill-windowH,D-windowY,H-sill]],[0,D],[0,-1]);
+  face('D','D 西墙',D,H,tw,th,mirror(sx,D),sy,[[D-windowY-800,H-sill-windowH,D-windowY,H-sill],...(pipeX===0?[[D-depth,0,D,H]]:[])],[0,D],[0,-1]);
   face('P','包管正面',pipe.width,H,600,1200,clip(xs,pipeX,right),levels,[],[pipeX,depth]);
-  face('L','包管西侧',depth,H,600,1200,clip(sx,0,depth),levels,[],[pipeX,0],[0,1]);
+  if(pipeX>0)face('L','包管西侧',depth,H,600,1200,clip(sx,0,depth),levels,[],[pipeX,0],[0,1]);
   face('R','包管东侧',depth,H,600,1200,mirror(clip(sx,0,depth),depth),levels,[],[right,depth],[0,-1]);
  }
 }
@@ -10567,31 +10601,34 @@ function setupTileProjection(jobs,settings){
  // P 为砖面，Q 为砖底。楼梯踏步按与楼面同样 100 完成厚示意，保证首末级踢面不变（待施工确认）。
  const TILE=FINISH.tile,TREAD=FINISH.tread,FL=FINISH.floor;
  // 一键开关只控制显示层。分类按试排区类型，地面/墙面按图层，楼层跟随左上楼层按钮。
- const cats={wood:'木纹地砖',bath:'卫生间',wall:'厨房 · 洗晾 · 洗手池墙',outside:'阳台露台',stair:'楼梯',skirt:'踢脚线'};
+ const cats={wood:'木纹地砖',bath:'卫生间',wall:'厨房 · 洗晾 · 洗手池墙',outside:'阳台露台',stair:'楼梯',skirt:'踢脚线',skirtOut:'外墙墙裙',porch:'门廊石材'};
  const catOf=j=>({wood:'wood',bath:'bath',wall:'wall',balcony:'outside',terrace:'outside',stair:'stair',skirt:'skirt'})[j.type];
- const show={cats:new Set(Object.keys(cats)),ground:true,wall:true},listeners=[];
+ const show={cats:new Set(Object.keys(cats)),ground:true,wall:true},listeners=[],hiddenPipes=new Set();
  let active=false,current='';
  const notify=()=>listeners.forEach(f=>f(active));
  // 固定纹理种子。木纹顺长边，颜色只用于比对铺向。
  function material(kind){
   if(materials.has(kind))return materials.get(kind);
-  const wood=kind==='wood',c=document.createElement('canvas');
+  const wood=kind==='wood',granite=kind==='granite',c=document.createElement('canvas');
   c.width=512;c.height=wood?128:256;
   const ctx=c.getContext('2d'),img=ctx.createImageData(c.width,c.height);
-  let seed=365;
+  let seed=granite?917:365;
   const rnd=()=>((seed=1664525*seed+1013904223>>>0)/4294967296);
   for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
    const row=y+1.8*Math.sin(x*.016+y*.027)+.7*Math.cos(x*.04-y*.063);
-   const noise=wood?4*Math.sin(row*.55)+3*Math.sin(row*2.3)+2*Math.cos(row*1.18)+10*(rnd()-.5):
-    2*Math.sin(x*.04+y*.028)+1.7*Math.cos(x*.022-y*.045)+5*(rnd()-.5);
+   const r=rnd();
+   const noise=wood?4*Math.sin(row*.55)+3*Math.sin(row*2.3)+2*Math.cos(row*1.18)+10*(r-.5):
+    granite?(r>.993?58:r>.975?22:12*(r-.5)):
+    2*Math.sin(x*.04+y*.028)+1.7*Math.cos(x*.022-y*.045)+5*(r-.5);
    const i=(y*c.width+x)*4;
-   for(let k=0;k<3;k++)img.data[i+k]=237+noise;
+   for(let k=0;k<3;k++)img.data[i+k]=Math.max(0,Math.min(255,237+noise-(granite&&r>.993&&k===2?22:0)));
    img.data[i+3]=255;
   }
   ctx.putImageData(img,0,0);
   const map=new T.CanvasTexture(c);
   map.wrapS=map.wrapT=T.RepeatWrapping;map.colorSpace=T.SRGBColorSpace;
-  const m=new T.MeshStandardMaterial({map,vertexColors:true,roughness:.86,side:T.DoubleSide});
+  const roughness=granite?.42:kind==='stairTrim'?.68:kind==='wallSkirt'?.80:.86;
+  const m=new T.MeshStandardMaterial({map,vertexColors:true,roughness,side:T.DoubleSide});
   materials.set(kind,m);return m;
  }
  function batch(f,kind,layer){
@@ -10599,11 +10636,16 @@ function setupTileProjection(jobs,settings){
   if(!buckets.has(key))buckets.set(key,{f,kind,layer,cat:current,points:[],colors:[],uv:[],lines:[]});
   return buckets.get(key);
  }
- function paint(b,rects,edges,P,code,tw,th,Q,sidesOnly){
+ const palette={screed:0x9a978f,wood:0xd2ac82,wall:0xeee6d8,bath:0xd5d3c8,stone:0xb5b4a8,stair:0xcdc3ac,wallSkirt:0x4a4e54,granite:0x2e3136,stairTrim:0xf4f2ec};
+ function tileColor(kind,code){
   let i=19;
   for(const c of code)i=(31*i+c.charCodeAt(0))%99991;
-  const wood=b.kind==='wood',color=new T.Color(({screed:0x9a978f,wood:0xd2ac82,wall:0xeee6d8,bath:0xd5d3c8,stone:0xb5b4a8,stair:0xcdc3ac})[b.kind]);
+  const wood=kind==='wood',color=new T.Color(palette[kind]);
   color.multiplyScalar((wood?.81:.94)+(i*73%100)/100*(wood?.32:.10));
+  return [color,i];
+ }
+ function paint(b,rects,edges,P,code,tw,th,Q,sidesOnly){
+  const [color,i]=tileColor(b.kind,code);
   for(const [a,y,u,v] of rects){
    if(!sidesOnly)for(const [x,z] of [[a,y],[u,v],[u,y],[a,y],[a,v],[u,v]]){
     b.points.push(...P(x,z).toArray());b.colors.push(...color.toArray());b.uv.push(x/tw+i*.17,z/th+i*.31);
@@ -10618,8 +10660,45 @@ function setupTileProjection(jobs,settings){
   }
   for(const [a,y,u,v] of edges)b.lines.push(...P(a,y).toArray(),...P(u,v).toArray());
  }
- function panel(b,w,h,P,id,Q,sidesOnly){
-  paint(b,[[0,0,w,h]],sidesOnly?[]:[[0,0,w,0],[w,0,w,h],[w,h,0,h],[0,h,0,0]],P,id,1200,600,Q,sidesOnly);
+ function quad(b,p,q,uvs,code,edgeMask){
+  const [color,i]=tileColor(b.kind,code),c=color.toArray();
+  const push=(pt,u)=>{b.points.push(...pt.toArray());b.colors.push(...c);b.uv.push(u[0]+i*.17,u[1]+i*.31)};
+  for(const k of [0,1,2,0,2,3])push(p[k],uvs[k]);
+  for(let k=0;k<4;k++){
+   const n=(k+1)%4;
+   for(const [pt,u] of [[p[k],uvs[k]],[p[n],uvs[n]],[q[n],uvs[n]],[p[k],uvs[k]],[q[n],uvs[n]],[q[k],uvs[k]]])push(pt,u);
+   if(edgeMask[k])b.lines.push(...p[k].toArray(),...p[n].toArray());
+  }
+ }
+ function rectSub(rects,[hx,hy,hu,hv]){
+  const out=[];
+  for(const [a,b,c,d] of rects){
+   const l=Math.max(a,hx),t=Math.max(b,hy),r=Math.min(c,hu),s=Math.min(d,hv);
+   if(l>=r||t>=s){out.push([a,b,c,d]);continue}
+   for(const q of [[a,b,c,t],[a,s,c,d],[a,t,l,s],[r,t,c,s]])if(q[2]-q[0]>.1&&q[3]-q[1]>.1)out.push(q);
+  }
+  return out;
+ }
+ function rectOutline(rects){
+  const lines=new Map();
+  for(const [x,y,u,v] of rects){
+   for(const [dir,c,a,b] of [['x',x,y,v],['x',u,y,v],['y',y,x,u],['y',v,x,u]]){
+    const key=dir+Math.round(c*10);
+    if(!lines.has(key))lines.set(key,{dir,c,ends:[]});
+    lines.get(key).ends.push(a,b);
+   }
+  }
+  const edges=[];
+  for(const {dir,c,ends} of lines.values()){
+   const odd=new Map();
+   for(const v of ends){const k=Math.round(v*10);if(odd.has(k))odd.delete(k);else odd.set(k,v)}
+   const arr=[...odd.values()].sort((a,b)=>a-b);
+   for(let i=0;i<arr.length-1;i+=2)if(arr[i+1]-arr[i]>.1)edges.push(dir==='x'?[c,arr[i],c,arr[i+1]]:[arr[i],c,arr[i+1],c]);
+  }
+  return edges;
+ }
+ function panel(b,w,h,P,id,Q,sidesOnly,tw=1200,th=600){
+  paint(b,[[0,0,w,h]],sidesOnly?[]:[[0,0,w,0],[w,0,w,h],[w,h,0,h],[0,h,0,0]],P,id,tw,th,Q,sidesOnly);
  }
  // 立面根据实际墙网格裁去预览门窗范围，避免试排尺寸覆盖已有开口。
  function masks(f,along,c,start,sign,top){
@@ -10635,6 +10714,66 @@ function setupTileProjection(jobs,settings){
   });
   return out;
  }
+ function nicheTiles(id,f,z,sx,sy,p){
+  const ni=p.niche,m=ni.left,nw=ni.width,nd=ni.depth;
+  const X0=sx+m,X1=X0+nw,Y0=sy,Y1=sy+nd,tb=batch(f,'bath','内墙');
+  ni.bottoms.forEach((bot,k)=>{
+   const nh=ni.heights[k],Z0=z+FL+bot,Z1=Z0+nh,up=b=>ni.rise*b/nd,cap=b=>k?ni.rise:up(b),code=id+'-N'+k;
+   panel(tb,nw,nh,(a,b)=>pos(X0+a,Y1,Z1+ni.rise-b),code+'B',(a,b)=>pos(X0+a,Y1+TILE,Z1-b),false,600,600);
+   panel(tb,nd,nh,(a,b)=>pos(X0,Y0+a,Z1-b+up(a)+(cap(a)-up(a))*(1-b/nh)),code+'L',(a,b)=>pos(X0-TILE,Y0+a,Z1-b+up(a)+(cap(a)-up(a))*(1-b/nh)),false,600,600);
+   panel(tb,nd,nh,(a,b)=>pos(X1,Y0+a,Z1-b+up(a)+(cap(a)-up(a))*(1-b/nh)),code+'R',(a,b)=>pos(X1+TILE,Y0+a,Z1-b+up(a)+(cap(a)-up(a))*(1-b/nh)),false,600,600);
+   panel(tb,nw,nd,(a,b)=>pos(X0+a,Y0+b,Z0+up(b)),code+'D',(a,b)=>pos(X0+a,Y0+b,Z0+up(b)-TILE),false,600,600);
+   panel(tb,nw,nd,(a,b)=>pos(X0+a,Y0+b,Z1+cap(b)),code+'U',(a,b)=>pos(X0+a,Y0+b,Z1+cap(b)+TILE),false,600,600);
+  });
+ }
+ function meshBox2D(m){
+  const wx=m.scale.x*1000,wy=m.scale.z*1000,cx=6500+m.position.x*1000,cy=4750-m.position.z*1000;
+  return [cx-wx/2,cy-wy/2,cx+wx/2,cy+wy/2];
+ }
+ function outdoorFloor(job,plan,o){
+  const key=job.key,id=key==='terrace'?'3F-TER':key,f=+id[0],z=lev(f);
+  const face=plan.faces.find(q=>q.id==='F');if(!face)return;
+  const tw=face.tw,th=face.th,g=o.gap||3,px=tw+g,py=th+g;
+  const target=batch(f,'stone','空间'),screed=batch(f,'screed','空间');
+  const holes=[];
+  for(const [oid,og] of Object.entries(objects)){
+   if(oid.startsWith('pier:'+id+':')&&og.children[0])holes.push(meshBox2D(og.children[0]));
+   if(id==='3F-TER'&&oid.startsWith('post:3F-PAV:')&&og.children[0])holes.push(meshBox2D(og.children[0]));
+   if(id==='2F-BAL2'&&oid.startsWith('roman2_')&&og.children[0])holes.push(meshBox2D(og.children[0]));
+  }
+  let x0,y0,x1,y1,xRef,yRef;
+  if(id==='3F-TER'){
+   [x0,y0,x1,y1]=[235,-1715,12765,5200];
+   holes.push([235,-1715,4385,235],[8615,-1715,12765,235]);
+   xRef=6500-plan.W/2+face.xx[0][1]-tw;yRef=5200-(face.yy[0][1]-th);
+  }else if(id==='2F-BAL2'){
+   [x0,y0,x1,y1]=[4385,-1715,8615,420];
+   holes.push([4200,0,4400,620],[8600,0,8800,620]);
+   xRef=x0+face.xx[0][1]-tw;yRef=y1-(face.yy[0][1]-th);
+  }else if(id==='2F-BAL1'||id==='3F-BAL3'){
+   [x0,y0,x1,y1]=[-1065,7100,0,10765];
+   xRef=x0+face.xx[0][1]-tw;yRef=y1-(face.yy[0][1]-th);
+  }else{
+   [x0,y0,x1,y1]=[13000,5445,14065,8155];
+   xRef=x0+face.xx[0][1]-tw;yRef=y1-(face.yy[0][1]-th);
+  }
+  const at=h=>(x,y)=>pos(x,y,z+h),map=at(FL),base=at(FL-TILE),bot=at(0);
+  const sx0=xRef+Math.floor((x0-xRef)/px)*px,sy0=yRef-Math.floor((yRef-y1)/py)*py;
+  for(let sy=sy0,row=0;sy>y0;sy-=py,row++){
+   const ty1=Math.min(y1,sy),ty0=Math.max(y0,sy-th);
+   if(ty1-ty0<=.1)continue;
+   for(let sx=sx0,col=0;sx<x1;sx+=px,col++){
+    const tx0=Math.max(x0,sx),tx1=Math.min(x1,sx+tw);
+    if(tx1-tx0<=.1)continue;
+    let rects=[[tx0,ty0,tx1,ty1]];
+    for(const hole of holes)rects=rectSub(rects,hole);
+    if(!rects.length)continue;
+    const code=id+'-'+row+'-'+col;
+    paint(target,rects,rectOutline(rects),map,code,tw,th,base);
+    paint(screed,rects,[],base,code,tw,th,bot,true);
+   }
+  }
+ }
  function surface(job,plan){
   const key=job.key,id=key==='bath'?'3F-PBTH':key==='terrace'?'3F-TER':key;
   const f=job.f||+id[0],z=lev(f),wood=job.type==='wood';
@@ -10645,7 +10784,7 @@ function setupTileProjection(jobs,settings){
    const layer=ground?'空间':'内墙';
    const kind=wood?'wood':wall?'wall':job.type==='bath'?'bath':'stone';
    const target=batch(f,kind,layer),top=face.top||plan.H;
-   let map,base,screed,boxes,cut=0;
+   let map,base,screed,boxes,nicheHoles=null,cut=0;
    if(ground){
     const dx=(u-a)/plan.W,dy=(v-b)/plan.D;
     // 露台按三段排砖轮廓对齐北沿，保留外缘示意差异。
@@ -10655,33 +10794,55 @@ function setupTileProjection(jobs,settings){
    }else{
     const [ox,oy]=face.origin,[dx,dy]=face.delta;
     const sx=face.id==='B'?u:a+ox,sy=face.id==='C'?b:v-oy;
-    // 墙砖压在地砖面上：底边从完成地面（+10）起。
     // 墙砖从地面完成面（+100）起铺，顶部按吊顶底标高截断。
     const at=r=>(x,y)=>pos(sx+dx*x-dy*r,sy-dy*x-dx*r,z+top-y+FL);
     map=at(TILE);base=at(0);
     const room=DB.rooms[id];
     if(room)cut=Math.max(0,top+FL-ceilingBase(id,room,f));
     if('ABCD'.includes(face.id))boxes=masks(f,dx?'x':'y',dx?sy:sx,dx?sx:sy,dx||-dy,top);
+    if(job.type==='bath'&&face.id==='P'){
+     const p=DB.ceilings?.pipes?.[id];
+     if(p?.niche){
+      const m=p.niche.left;
+      nicheHoles=p.niche.bottoms.map((bot,i)=>[m,top-(bot+p.niche.heights[i]+(i?p.niche.rise:0)),m+p.niche.width,top-bot]);
+      nicheTiles(id,f,z,sx,sy,p);
+     }
+    }
    }
    for(const t of face.tiles){
-    let rects=t.rects,edges=t.edges;
+    let rects=t.rects,edges=t.edges,clipped=false;
     if(boxes){
      rects=rects.flatMap(([l,t,r,b])=>boxes.map(([x,y,u,v])=>[Math.max(l,x),Math.max(t,y),Math.min(r,u),Math.min(b,v)]))
       .filter(([x,y,u,v])=>u-x>.1&&v-y>.1);
-     edges=rects.flatMap(([x,y,u,v])=>[[x,y,u,y],[u,y,u,v],[u,v,x,v],[x,v,x,y]]);
+     clipped=true;
+    }
+    if(nicheHoles){
+     for(const hole of nicheHoles)rects=rectSub(rects,hole);
+     clipped=true;
     }
     if(cut){
      rects=rects.map(([l,t,r,b])=>[l,Math.max(t,cut),r,b]).filter(([x,y,u,v])=>v-y>.1);
-     edges=rects.flatMap(([x,y,u,v])=>[[x,y,u,y],[u,y,u,v],[u,v,x,v],[x,v,x,y]]);
+     clipped=true;
     }
+    if(!rects.length)continue;
+    if(clipped)edges=rectOutline(rects);
     paint(target,rects,edges,map,id+t.code,face.tw,face.th,base);
     if(screed)paint(batch(f,'screed',layer),rects,[],base,id+t.code,face.tw,face.th,screed,true);
    }
   }
  }
  function stairs(job,plan){
-  const f=+job.key[0],target=batch(f,'stair','结构');
-  objects['stair'+f].children.forEach((m,i)=>{
+  const f=+job.key[0],target=batch(f,'stair','结构'),trim=batch(f,'stairTrim','结构');
+  const zBase=lev(f),{steps,landingStep}=DB.stair,rise=(levels[f]-zBase)/steps,H=120;
+  const [,staY0,staX1,staY1]=DB.rooms[f+'F-STA'].box;
+  const list=objects['stair'+f].children;
+  const landM=list.find(m=>m.name==='楼梯转台');
+  const landX0=landM?landM.position.x*1000+6500-landM.scale.x*500:11450;
+  const step12M=list[landingStep];
+  const step12East=step12M?step12M.position.x*1000+6500+step12M.scale.x*500:landX0;
+  const eastWall=DB.walls.find(w=>w.f===f&&w.outer&&w.axis==='y'&&w.c===12900&&w.end>=10800);
+  const eastOps=(eastWall?.openings||[]).map(([id,...v])=>[id,...item(id,v)]);
+  list.forEach((m,i)=>{
    const w=m.scale.x*1000,d=m.scale.z*1000,x=m.position.x*1000+6500-w/2,
     y=4750-m.position.z*1000+d/2,z=(m.position.y+m.scale.y/2)*1000;
    if(m.name==='楼梯转台'){
@@ -10690,14 +10851,167 @@ function setupTileProjection(jobs,settings){
      paint(target,t.rects,t.edges,at(FL),t.code,600,1200,at(FL-TILE));
      paint(batch(f,'screed','结构'),t.rects,[],at(FL-TILE),t.code,600,1200,at(0),true);
     }
+    const landZ=z+FL;
+    // 转台东墙踢脚线：按 800mm 分缝，遇东窗台低于踢脚顶时自动降高避让。
+    let ys=[staY0,staY1];
+    for(const [,cy,bw] of eastOps)ys.push(Math.max(staY0,cy-bw/2),Math.min(staY1,cy+bw/2));
+    ys=[...new Set(ys)].sort((a,b)=>a-b);
+    for(let k=1;k<ys.length;k++){
+     const l=ys[k-1],r=ys[k],mid=(l+r)/2;if(r-l<.1)continue;
+     const win=eastOps.find(o=>Math.abs(mid-o[1])<o[2]/2&&zBase+o[4]<landZ+H&&zBase+o[4]+o[3]>landZ);
+     const hh=win?Math.max(0,zBase+win[4]-landZ):H;
+     if(hh<.1)continue;
+     for(let a=l;a<r;a+=800){
+      const seg=Math.min(800,r-a);
+      panel(trim,seg,hh,(u,v)=>pos(staX1-TILE,a+u,landZ+hh-v),'st-e-'+f+'-'+Math.round(a),(u,v)=>pos(staX1,a+u,landZ+hh-v),false,800,H);
+     }
+    }
+    // 转台南墙与北墙靠墙侧踢脚线（800mm 分缝）。
+    for(let a=landX0;a<staX1;a+=800){
+     const seg=Math.min(800,staX1-a);
+     panel(trim,seg,H,(u,v)=>pos(a+u,staY0+TILE,landZ+H-v),'st-s-'+f+'-'+Math.round(a),(u,v)=>pos(a+u,staY0,landZ+H-v),false,800,H);
+    }
+    const northStart=Math.max(landX0,step12East);
+    for(let a=northStart;a<staX1;a+=800){
+     const seg=Math.min(800,staX1-a);
+     panel(trim,seg,H,(u,v)=>pos(a+u,staY1-TILE,landZ+H-v),'st-n-'+f+'-'+Math.round(a),(u,v)=>pos(a+u,staY1,landZ+H-v),false,800,H);
+    }
    }else{
     panel(target,d,w,(a,b)=>pos(x+b,y-a,z+FL),'踏步'+i,(a,b)=>pos(x+b,y-a,z+FL-TREAD));
     panel(batch(f,'screed','结构'),d,w,(a,b)=>pos(x+b,y-a,z+FL-TREAD),'垫层'+i,(a,b)=>pos(x+b,y-a,z),true);
-    const front=i<DB.stair.landingStep-1?x:x+w,out=i<DB.stair.landingStep-1?-1:1;
+    const up=i<landingStep-1,front=up?x:x+w,out=up?-1:1;
     // 立板贴在踏步结构前沿，上沿与踏板面平齐。
     panel(target,d,m.scale.y*1000,(a,b)=>pos(front+out*TILE,y-a,z+FL-b),'立板'+i,(a,b)=>pos(front,y-a,z+FL-b));
+    // 靠墙侧白色楼梯踢脚线：踏步上方 120mm 高、斜切连续上沿、约 800mm 分缝。
+    const zTop=z+FL;
+    if(up){
+     const x0=x,x1=i===landingStep-2?landX0:x+248,dx=x1-x0,zt1=zTop+rise+H;
+     const mk=yy=>[pos(x0,yy,zTop),pos(x1,yy,zTop),pos(x1,yy,zt1),pos(x0,yy,zTop+H)];
+     quad(trim,mk(staY0+TILE),mk(staY0),[[0,0],[dx/800,0],[dx/800,(rise+H)/H],[0,1]],'st-u1-'+f+'-'+i,[true,i%3===2||i===landingStep-2,true,i===0]);
+    }else{
+     const x0=x+w,x1=i===steps-1?x:x+w-248,dx=x0-x1,zt1=i===steps-1?zTop+H:zTop+rise+H;
+     const mk=yy=>[pos(x0,yy,zTop),pos(x1,yy,zTop),pos(x1,yy,zt1),pos(x0,yy,zTop+H)];
+     quad(trim,mk(staY1-TILE),mk(staY1),[[0,0],[dx/800,0],[dx/800,(zt1-zTop)/H],[0,1]],'st-u2-'+f+'-'+i,[true,(i-landingStep)%3===2||i===steps-1,true,i===landingStep]);
+    }
    }
   });
+ }
+ function outerSkirt(){
+  current='skirtOut';
+  const target=batch(1,'wallSkirt','外墙'),z=lev(1);
+  for(const w of DB.walls){
+   if(w.f!==1||!w.outer)continue;
+   const hor=w.axis==='x',corner=w.title.includes('转角');
+   const out=corner?(w.c<6500?1:-1):hor?(w.c===10900?1:-1):(w.c>6500?1:-1);
+   const off=w.thickness/2+(corner?2:32);
+   const segStart=w.start,segEnd=corner?388:w.end;
+   const ops=w.openings.map(([id,...v])=>[id,...item(id,v)]);
+   let xs=[segStart,segEnd];
+   for(const [,m,b] of ops)xs.push(Math.max(segStart,m-b/2),Math.min(segEnd,m+b/2));
+   xs=[...new Set(xs)].sort((a,b)=>a-b);
+   for(let k=1;k<xs.length;k++){
+    const l=xs[k-1],r=xs[k],mid=(l+r)/2;if(r-l<.1)continue;
+    const under=ops.find(o=>Math.abs(mid-o[1])<o[2]/2);
+    const h=Math.min(600,under?under[4]:600);
+    if(h<.1)continue;
+    for(let a=l;a<r;a+=1200){
+     const seg=Math.min(1200,r-a);
+     const at=o=>(u,v)=>hor?pos(a+u,w.c+out*o,z+h-v):pos(w.c+out*o,a+u,z+h-v);
+     panel(target,seg,h,at(off+TILE),w.id+'-'+Math.round(a),at(off));
+    }
+   }
+   // 门廊两段转角墙南端面补齐 200×600 收口砖。
+   if(corner){
+    const x0=w.c-w.thickness/2,at=o=>(u,v)=>pos(x0+u,-o,z+600-v);
+    panel(target,w.thickness,600,at(2+TILE),w.id+'-cap',at(2));
+   }
+  }
+  // 主体四角东西向 200mm 端头补齐，避免墙裙转角留白。
+  for(const [x,out] of [[0,-1],[13000,1]])for(const y0 of [0,10800]){
+   const at=o=>(u,v)=>pos(x+out*o,y0+u,z+600-v);
+   panel(target,200,600,at(2+TILE),'corner-'+x+'-'+y0,at(2));
+  }
+ }
+ function curbs(){
+  current='outside';
+  for(const [id,g] of Object.entries(objects)){
+   if(!id.startsWith('rail:'))continue;
+   const roomId=id.split(':')[1],room=DB.rooms[roomId];if(!room)continue;
+   const f=g.userData.f,z=lev(f),target=batch(f,'stone','结构');
+   const [rx,ry,ru,rv]=room.box,rcx=(rx+ru)/2,rcy=(ry+rv)/2;
+   for(const m of g.children){
+    if(m.name!=='反坎'&&m.name!=='压顶')continue;
+    const wx=m.scale.x*1000,wy=m.scale.z*1000;
+    const cx=6500+m.position.x*1000,cy=4750-m.position.z*1000;
+    const zBot=(m.position.y-m.scale.y/2)*1000,zTop=(m.position.y+m.scale.y/2)*1000;
+    const hor=wx>wy,len=hor?wx:wy,dep=hor?wy:wx;
+    const start=(hor?cx:cy)-len/2,midC=hor?cy:cx;
+    const inSign=hor?Math.sign(rcy-cy):Math.sign(rcx-cx);
+    if(m.name==='反坎'){
+     const bot=Math.max(zBot,z+FL),h=zTop-bot;if(h<.1)continue;
+     const faceC=midC+inSign*(dep/2);
+     for(let a=0;a<len;a+=1200){
+      const seg=Math.min(1200,len-a);
+      const at=o=>(u,v)=>hor?pos(start+a+u,faceC+inSign*o,zTop-v):pos(faceC+inSign*o,start+a+u,zTop-v);
+      panel(target,seg,h,at(TILE),id+'-in-'+a,at(0));
+     }
+    }else{
+     const topZ=zTop+2,botZ=topZ-TILE,half=dep/2+1,slot=9.5;
+     for(const [d0,d1] of [[-half,-slot],[slot,half]]){
+      const sw=d1-d0;
+      for(let a=0;a<len;a+=1200){
+       const seg=Math.min(1200,len-a);
+       const at=hz=>(u,v)=>hor?pos(start+a+u,midC+d0+v,hz):pos(midC+d0+v,start+a+u,hz);
+       panel(target,seg,sw,at(topZ),id+'-cap-'+d0+'-'+a,at(botZ));
+      }
+     }
+    }
+   }
+  }
+ }
+ function porchTiles(){
+  current='porch';
+  const target=batch(1,'granite','空间'),z=lev(1);
+  const [px0,py0,px1,py1]=DB.rooms['1F-POR'].box;
+  const colHoles=[4300,8700].map(x=>[x-270,-1800-270,x+270,-1800+270]);
+  for(let y=py1;y>py0;y-=600){
+   const y0=Math.max(py0,y-600);
+   for(let x=px0;x<px1;x+=1200){
+    const x1=Math.min(px1,x+1200);
+    let rects=[[x,y0,x1,y]];
+    for(const hole of colHoles)rects=rectSub(rects,hole);
+    if(!rects.length)continue;
+    paint(target,rects,rectOutline(rects),(a,b)=>pos(a,b,z+8+TILE),'1F-POR-'+x+'-'+y0,1200,600,(a,b)=>pos(a,b,z+8));
+   }
+  }
+  const steps=(objects.entrySteps?.children||[]).map(m=>{
+   const wx=m.scale.x*1000,wy=m.scale.z*1000,cx=6500+m.position.x*1000,cy=4750-m.position.z*1000;
+   return {x0:cx-wx/2,x1:cx+wx/2,y0:cy-wy/2,y1:cy+wy/2,zBot:(m.position.y-m.scale.y/2)*1000,zTop:(m.position.y+m.scale.y/2)*1000};
+  }).sort((a,b)=>b.zTop-a.zTop);
+  steps.forEach((st,i)=>{
+   const d=st.y1-st.y0,next=steps[i+1],rBot=next?next.zTop+TILE:st.zBot,rTop=st.zTop+TILE,rh=rTop-rBot;
+   for(let a=st.x0;a<st.x1;a+=1200){
+    const w=Math.min(1200,st.x1-a);
+    panel(target,w,d,(u,v)=>pos(a+u,st.y1-v,st.zTop+TILE),'por-t-'+i+'-'+Math.round(a),(u,v)=>pos(a+u,st.y1-v,st.zTop));
+    if(rh>.1)panel(target,w,rh,(u,v)=>pos(a+u,st.y0-TILE,rTop-v),'por-r-'+i+'-'+Math.round(a),(u,v)=>pos(a+u,st.y0,rTop-v));
+   }
+  });
+ }
+ function underStairWood(){
+  current='wood';
+  const target=batch(1,'wood','空间'),screed=batch(1,'screed','空间'),z=lev(1);
+  const xMin=8800,xMax=12800,yMin=9600,yMax=10800;
+  for(let r=0;yMax-r*202>yMin;r++){
+   const y1=yMax-r*202,y0=Math.max(yMin,y1-200);if(y1-y0<.1)break;
+   let sx=200+(r%3)*400;
+   sx+=Math.floor((xMin-sx)/1202)*1202;
+   for(;sx<xMax;sx+=1202){
+    const x0=Math.max(xMin,sx),x1=Math.min(xMax,sx+1200);if(x1-x0<.1)continue;
+    const at=h=>(a,b)=>pos(x0+a,y1-b,z+h),code='1F-STA-U-'+r+'-'+Math.round(x0);
+    panel(target,x1-x0,y1-y0,at(FL),code,at(FL-TILE),false,1200,200);
+    panel(screed,x1-x0,y1-y0,at(FL-TILE),code+'S',at(0),true,1200,200);
+   }
+  }
  }
  function skirts(job){
   const f=job.f,z=lev(f),target=batch(f,'wood','内墙');
@@ -10733,8 +11047,9 @@ function setupTileProjection(jobs,settings){
    if(j.key==='2F-BAL2'&&(!o.corner1||!o.corner2))continue;
    if(j.type==='skirt'){skirts(j);continue}
    const plan=trialPlan(DB,j.key==='terrace',o,j);
-   if(j.type==='stair')stairs(j,plan);else surface(j,plan);
+   if(j.type==='stair')stairs(j,plan);else if(j.type==='balcony'||j.type==='terrace')outdoorFloor(j,plan,o);else surface(j,plan);
   }
+  outerSkirt();curbs();porchTiles();underStairWood();
   for(const b of buckets.values()){
    const geometry=new T.BufferGeometry();
    for(const [key,values,n] of [['position',b.points,3],['color',b.colors,3],['uv',b.uv,2]])
@@ -10742,18 +11057,31 @@ function setupTileProjection(jobs,settings){
    geometry.computeVertexNormals();
    const m=new T.Mesh(geometry,material(b.kind));m.receiveShadow=true;
    const lines=new T.BufferGeometry();lines.setAttribute('position',new T.Float32BufferAttribute(b.lines,3));
-   const edge=new T.LineSegments(lines,new T.LineBasicMaterial({color:0x665742,transparent:true,opacity:.42,depthWrite:false}));
-   for(const obj of [m,edge]){obj.userData={f:b.f,layer:b.layer,cat:b.cat};root.add(obj)}
+   const dark=b.kind==='wallSkirt'||b.kind==='granite';
+   const edge=new T.LineSegments(lines,new T.LineBasicMaterial({color:dark?0xa6abb2:0x665742,transparent:true,opacity:dark?.48:.42,depthWrite:false}));
+   for(const obj of [m,edge]){obj.userData={f:b.f,layer:b.layer,cat:b.cat,kind:b.kind};root.add(obj)}
   }
   buckets.clear();
  }
  window.syncTileProjection=()=>{
   root.visible=active&&!solo&&!checking&&!ceilingMenu.value&&!kitchenFace;
+  // 开启卫浴墙面铺贴预览时，临时隐藏原结构封管以展示朝南双层壁龛内壁砖；关闭/切类后立即恢复，不改 house 几何。
+  const hidePipe=f=>root.visible&&(!floor||floor===f)&&vis['内墙']&&!ghost&&vis['外墙']&&show.cats.has('bath')&&show.wall;
+  for(const id of Object.keys(DB.ceilings?.pipes||{})){
+   const pg=objects['pipe:'+id];if(!pg)continue;
+   if(hidePipe(pg.userData.f)){
+    if(pg.visible){pg.visible=false;hiddenPipes.add(id)}
+   }else if(hiddenPipes.has(id)){
+    hiddenPipes.delete(id);
+    if(!ceilingMenu.value&&!kitchenFace&&!solo)pg.visible=(!floor||pg.userData.f===floor)&&vis[pg.userData.type];
+   }
+  }
   if(!root.visible)return;
   for(const m of root.children){
    const {f,layer,cat}=m.userData;
+   const isWall=layer==='内墙'||layer==='外墙';
    m.visible=(!floor||floor===f)&&vis[layer]&&(layer!=='内墙'||(!ghost&&vis['外墙']))&&
-    show.cats.has(cat)&&(layer==='内墙'?show.wall:show.ground);
+    show.cats.has(cat)&&(isWall?show.wall:show.ground);
    m.position.y=spread?(f-1)*3.65:0;
   }
  };
@@ -11243,7 +11571,7 @@ function trialPlan(db,terrace,opt,job=null){
    '1F-LDY':'只排 A、C、D 墙。短墙暂取 2810 mm，门位按共用门洞推算，待核。',
    '3F-HAL':'洗手池 B 墙开口待核，未计入。柱按通高两面，南窗按批注。门高暂取 '+o.doorH+' mm。'
   };
-  if(j.type==='bath')return '包管距西 '+o.pipeX+'、宽 '+j.pipe.width+'、深 '+j.pipe.depth+'；'+(j.original?'':'门洞所在 '+j.wall+' 墙、')+'窗距北 '+o.windowY+'、窗台 '+o.sill+'、门左 '+o.doorLeft+'、门高 '+o.doorH+' mm。包管按 2026-12-17 推荐位置试排（壁龛内壁未计入），位置与标高待现场复尺。';
+  if(j.type==='bath')return '包管距西 '+o.pipeX+'、宽 '+j.pipe.width+'、深 '+j.pipe.depth+'；'+(j.original?'':'门洞所在 '+j.wall+' 墙、')+'窗距北 '+o.windowY+'、窗台 '+o.sill+'、门左 '+o.doorLeft+'、门高 '+o.doorH+' mm。包管按 2026-12-19 砌砖预览位置试排（壁龛内壁未计入），位置与标高待现场复尺。';
   return (notes[j.key]||notes[j.type])+(outside?(o.curbLength?' 防水坎按单段 '+o.curbLength+' mm 另试，仅平面展开。':' 防水坎净长未填，不计入。'):'');
  }
  function loadRoom(){
@@ -11313,10 +11641,15 @@ function trialPlan(db,terrace,opt,job=null){
 // 主工具栏一键铺砖。只切换显示层，不改房屋数据、算量和导出的 GLB。
 (()=>{
  const tp=window.tileProjection,btn=$('tileToggle'),more=$('tileMore'),panel=$('tilePanel');
- const store='peng-tile-quick-v1',cats=Object.keys(tp.cats);
+ const store='peng-tile-quick-v1',cats=Object.keys(tp.cats),legacyCats=['wood','bath','wall','outside','stair','skirt'];
  try{
   const v=JSON.parse(localStorage.getItem(store)||'null');
-  if(v){tp.show.cats=new Set(v.cats.filter(c=>cats.includes(c)));tp.show.ground=v.ground!==false;tp.show.wall=v.wall!==false}
+  if(v&&Array.isArray(v.cats)){
+   const known=new Set(Array.isArray(v.known)?v.known:legacyCats);
+   const kept=v.cats.filter(c=>cats.includes(c));
+   for(const c of cats)if(!known.has(c))kept.push(c);
+   tp.show.cats=new Set(kept);tp.show.ground=v.ground!==false;tp.show.wall=v.wall!==false;
+  }
  }catch{}
  const box=$('tpCats');
  for(const c of cats){
@@ -11333,7 +11666,7 @@ function trialPlan(db,terrace,opt,job=null){
   $('tileFloorNote').textContent=(['整栋','1F 一层','2F 二层','3F 三层','RF 天台'][floor]||'')+(spread?' · 分层':'');
  }
  function changed(){
-  try{localStorage.setItem(store,JSON.stringify({cats:[...tp.show.cats],ground:tp.show.ground,wall:tp.show.wall}))}catch{}
+  try{localStorage.setItem(store,JSON.stringify({cats:[...tp.show.cats],known:cats,ground:tp.show.ground,wall:tp.show.wall}))}catch{}
   paintPanel();
   if(!tp.active)tp.toggle(true);else tp.update();
   if(!tp.show.cats.size||(!tp.show.ground&&!tp.show.wall))say('没有选中任何瓷砖类别');
@@ -11341,7 +11674,7 @@ function trialPlan(db,terrace,opt,job=null){
  function hint(){
   if(!tp.active)return say('已去掉瓷砖');
   if(walk.active)return say('已铺上瓷砖 · 人视角看效果');
-  if(!floor&&!spread&&!ghost)say('已铺上瓷砖 · 整栋外观看不到室内，点楼层或「分层」查看');
+  if(!floor&&!spread&&!ghost)say('已铺上瓷砖 · 整栋外观可见外墙墙裙、门廊与防水坎；点楼层或「分层」看室内');
   else say('已铺上瓷砖 · 示意，色调和尺寸仅供比较');
  }
  function toggle(){tp.toggle();hint()}
