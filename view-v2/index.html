@@ -4081,26 +4081,76 @@ body #info #detail :is(.openParams,.installEntry,.edgeEntry),body #info #moreBod
 }
 body #info #moreBody #pinMode[aria-pressed=true]:enabled{color:#fff!important;background:var(--v2-brand)!important}
 body #info #moreBody #v2Backup :is(#save,#load,#render){color:var(--ux-ink)!important;background:var(--ux-paper)!important;box-shadow:inset 0 0 0 1px var(--ux-line)!important}
-/* 窄屏将十个控件平分到两行，保留铺砖开关和范围菜单的独立触区。 */
-@media(max-width:540px) and (min-height:540px){
+/* 手机单行原生横滑。每屏停在完整的五项，右侧也可点按翻页。 */
+#tileToggle .v2TileIcon{display:none}
+@media(max-width:760px){
   body:not(.walking) #stage .bar{
-    display:grid;grid-template-columns:1.16fr repeat(4,minmax(0,1fr));grid-auto-rows:38px;
-    gap:4px;padding:5px;height:auto;border-radius:19px!important
+    display:flex;align-items:center;gap:0;padding:4px;height:48px;
+    border-radius:20px!important;--tool-gap:4px;--tool-icon:17px;--tool-font:13px
   }
   body #stage .bar .barRule{display:none}
-  body #stage .bar>button:not([hidden]){display:flex;gap:4px;align-items:center;justify-content:center;padding:0;font-size:13px}
-  body #stage .bar>button:not(#waterToggle) svg{display:block;width:17px;height:17px;flex:none}
-  body #stage .bar #tileQuick #tileToggle{font-size:13px;padding-right:0;width:auto;flex:1}
-  body #stage .bar #tileQuick #tileMore{
-    position:static;flex:none;width:28px;max-width:none;font-size:12px;
-    border-left:1px solid var(--ux-line);border-radius:0 11px 11px 0
+  #v2ToolTrack{
+    display:flex;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;
+    touch-action:pan-x;overflow-anchor:none;scroll-behavior:auto
   }
-  body:not(.walking) #stage #views{
-    top:158px;max-height:calc(100% - 278px - env(safe-area-inset-bottom,0px))
+  #v2ToolTrack::-webkit-scrollbar{display:none}
+  #v2ToolTrack .v2ToolPage{
+    flex:0 0 100%;min-width:0;display:grid;gap:3px;align-items:stretch;height:40px;
+    grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.26fr);
+    scroll-snap-align:start;scroll-snap-stop:always
   }
-  body:not(.walking) #stage #views #viewKeys{max-height:calc(100dvh - 450px - env(safe-area-inset-bottom,0px))}
-  body:not(.walking) #stage #views:has(#clipFold[aria-expanded=false]) #viewKeys{max-height:calc(100dvh - 340px - env(safe-area-inset-bottom,0px))}
-  body #stage #tilePanel{top:158px!important;max-height:calc(100dvh - 282px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+  #v2ToolTrack .v2ToolPage:last-child{grid-template-columns:minmax(0,1.45fr) repeat(4,minmax(0,1fr))}
+  body #stage .bar #v2ToolTrack button:not([hidden]){
+    display:inline-flex;align-items:center;justify-content:center;gap:var(--tool-gap);height:40px;min-width:0;
+    font-size:var(--tool-font);line-height:1;font-weight:570;padding:0;touch-action:pan-x;
+    border-radius:12px;white-space:nowrap;color:var(--ux-ink);background:transparent;box-shadow:none
+  }
+  body #stage .bar #v2ToolTrack button.on{background:var(--ux-tint)!important;color:var(--ux-accent)!important}
+  body #stage .bar #v2ToolTrack button:is(#netElec,#netWater){color:var(--tone)!important}
+  html[data-ux=dark] body #stage .bar #v2ToolTrack button:is(#netElec,#netWater){color:var(--lit)!important}
+  body #stage .bar #v2ToolTrack button svg{
+    display:block;flex:none;width:var(--tool-icon);height:var(--tool-icon);color:currentColor
+  }
+  body #stage .bar #v2ToolTrack #waterToggle span{display:inline}
+  body #stage .bar #v2ToolTrack #tileQuick{min-width:0;display:flex;align-items:center}
+  body #stage .bar #v2ToolTrack #tileQuick #tileToggle{width:auto;flex:1 1 auto;min-width:0;padding:0}
+  body #stage .bar #v2ToolTrack #tileQuick #tileMore{
+    position:static;flex:0 0 28px;width:28px;max-width:none;font-size:12px;
+    border-left:1px solid var(--ux-line);border-radius:0 11px 11px 0;padding:0
+  }
+  body #stage .bar #v2ToolFlip{
+    display:grid;place-items:center;flex:0 0 36px;height:40px;color:var(--ux-accent);
+    padding:0;background:transparent;border:none;box-shadow:none;position:relative
+  }
+  body #stage .bar button#v2ToolFlip svg{display:block;width:20px;height:20px;color:var(--ux-accent)}
+  body #stage .bar #v2ToolTrack #tileQuick:has(#tileToggle.on) :is(#tileToggle,#tileMore),
+  body #stage .bar #v2ToolTrack #tileQuick #tileMore[aria-expanded=true]{
+    background:transparent!important;color:var(--ux-accent)!important
+  }
+  body:not(.walking) #stage #msg:not(:empty){
+    top:116px;left:10px;transform:none;width:min(360px,calc(100% - 90px));font-size:13px;line-height:1.45
+  }
+  body #stage:has(#tilePanel:not([hidden])) #msg{visibility:hidden}
+  #v2ToolFlip:before{content:"";width:1px;height:21px;position:absolute;left:1px;top:10px;background:var(--ux-line)}
+  #v2ToolFlip[data-direction=back] svg{transform:rotate(180deg)}
+  body #stage .bar button:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-2px}
+  body:not(.walking) #stage #views{top:116px}
+  body #stage #tilePanel{top:116px!important;max-height:calc(100dvh - 238px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:370px){
+  body:not(.walking) #stage .bar{--tool-gap:2px;--tool-icon:15px;--tool-font:12px}
+  #v2ToolTrack .v2ToolPage{gap:1px}
+  body #stage .bar #v2ToolFlip{flex-basis:30px}
+  body #stage .bar #v2ToolTrack #tileQuick #tileMore{flex-basis:25px;width:25px}
+}
+@media(max-width:309px){
+  body:not(.walking) #stage .bar{--tool-gap:1px;--tool-icon:13px;--tool-font:11px}
+}
+@media(min-width:640px) and (max-width:760px){
+  body #stage .bar #v2ToolFlip{display:none}
+  #v2ToolTrack .v2ToolPage{flex:0 0 49%;gap:2px}
+  #v2ToolTrack .v2ToolPage:last-child{flex-basis:51%}
 }
 @media(min-width:1370px) {
   body #stage .bar>button:not(#waterToggle) svg{display:block}
@@ -36713,7 +36763,7 @@ const box=$('tpCats');
  }
  function toggle(){tp.toggle();hint()}
  btn.onclick=toggle;
- tp.onchange(on=>{btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);btn.textContent='铺砖'});
+ tp.onchange(on=>{btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on)});
  // 默认开启铺砖（默认勾选状态），刷新后亦默认铺上，点一下可去掉。
  tp.toggle(true);
  paintPanel();
@@ -39362,6 +39412,59 @@ for (const [id,name] of Object.entries({furnToggle:'furniture',openingToggle:'wi
   const el=q(id);
   if(el)el.insertAdjacentHTML('afterbegin',icon(ic[name],17));
 }
+const tileIcon=icon('M3 3h18v18H3zM3 12h18M12 3v18',17);
+q('tileToggle').insertAdjacentHTML('afterbegin',tileIcon.replace('<svg ','<svg class="v2TileIcon" '));
+q('waterToggle').querySelector('svg').innerHTML='<path d="M9 3C7 7 3 11 3 15a6 6 0 0 0 10 4M11 6l-2-3M18 3l-6 10h5l-2 8 7-11h-5z"/>';
+// 移动端复用原按钮和监听器。按默认用途分两屏，切换状态时不重排。
+const mobileTools=matchMedia('(max-width:760px)');
+const toolsBar=one('#stage .bar');
+const originalTools=Array.from(toolsBar.children).filter(el=>el.id!=='clipDock');
+const track=document.createElement('div'), flip=document.createElement('button');
+track.id='v2ToolTrack';
+flip.id='v2ToolFlip';
+flip.type='button';
+flip.setAttribute('aria-controls',track.id);
+flip.innerHTML=icon('M9 5l7 7-7 7',20);
+const toolPages=[
+  ['透墙、孔位与水电',['transparent','acToggle','netWater','netElec','waterToggle']],
+  ['铺砖、家具与结构',['tileQuick','furnToggle','openingToggle','ceiling','beamToggle']]
+].map(([label,ids])=>{
+  const page=document.createElement('div');
+  page.className='v2ToolPage';
+  page.setAttribute('role','group');
+  page.setAttribute('aria-label',label);
+  track.append(page);
+  return {page,items:ids.map(q)};
+});
+function updateToolHint(){
+  const next=track.scrollLeft>track.clientWidth/2 ? 'back':'next';
+  if(flip.dataset.direction===next)return;
+  flip.dataset.direction=next;
+  flip.title=next==='back'?'返回透墙、孔位与水电':'查看铺砖、家具与结构';
+  flip.setAttribute('aria-label',flip.title);
+}
+function closeTileMenu(){
+  if(!q('tilePanel').hidden)q('tileMore').click();
+}
+track.addEventListener('scroll',()=>{updateToolHint();closeTileMenu()},{passive:true});
+flip.onclick=()=>{
+  const reduced=html.dataset.uxMotion==='reduce'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  track.scrollTo({left:flip.dataset.direction==='back'?0:track.clientWidth,behavior:reduced?'auto':'smooth'});
+};
+function mountToolPages(){
+  closeTileMenu();
+  if(mobileTools.matches){
+    for(const {page,items} of toolPages) page.append(...items);
+    toolsBar.prepend(track,flip);
+    updateToolHint();
+  }else{
+    toolsBar.prepend(...originalTools);
+    track.remove();flip.remove();
+  }
+}
+mobileTools.addEventListener('change',mountToolPages);
+mountToolPages();
+
 const updatePrefs=()=>{
   const dark=html.dataset.ux==='dark',low=html.dataset.uxMotion==='reduce';
   const el=one('[data-v2-action="theme"]'),m=one('[data-v2-action="motion"]');
