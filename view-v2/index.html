@@ -1985,7 +1985,7 @@ aside :is(.sizeReview,#more) button:not(.primary,.on,.moreRow,[aria-pressed=true
 aside .sizeReview button.reviewJump{border-radius:12px}
 /* 右栏所有可点的地方悬停统一泛绿。:not(#_) 只为压过上面带 !important 的淡填充 */
 @media(hover:hover) and (pointer:fine){
-  aside :is(button,.metric.editMetric,label.layer,summary):not(.on,.primary,:disabled,[aria-pressed=true]):not(#_):not(#_):hover{background:var(--lg-press)!important;box-shadow:inset 0 0 0 1px rgba(10,107,88,.24)!important;color:var(--ios-acc);opacity:1}
+  aside :is(button,.metric.editMetric,label.layer,summary):not(.on,.primary,:disabled,[aria-pressed=true],[role=tab],:where(#heroNear)):not(#_):not(#_):hover{background:var(--lg-press)!important;box-shadow:inset 0 0 0 1px rgba(10,107,88,.24)!important;color:var(--ios-acc);opacity:1}
   aside summary:not(#_):hover{border-radius:8px}
   aside [role=button]:hover{color:var(--ios-acc)!important}
   /* 室内看房：玻璃底写死了背景，悬浮要一起盖过去 */
@@ -3245,12 +3245,17 @@ body #pipeActionBox,body #drainMeasure,body #erPopup{border-radius:var(--surface
 
 @media screen {
 @media screen{
-:root{--ux-ink:#152f30;--ux-sub:#485f64;--ux-wash:#edf3f5;--ux-paper:#fdfefe;--ux-accent:#086856;--ux-tint:#dbf1ec;--ux-line:#153c4920;--ux-glass:rgba(249,253,255,.74);--ux-on:#fff;--ux-shadow:0 0 0 .65px #24465c17,0 4px 8px #203e5310,0 12px 32px -9px #334e6730,inset 0 1px 1px #fffe}
-html[data-ux=dark]{--ux-ink:#f0f6fa;--ux-sub:#c2d4dd;--ux-wash:#263844;--ux-paper:#192b36;--ux-accent:#82e1c4;--ux-tint:#264a46;--ux-line:#deefff26;--ux-glass:rgba(21,37,48,.83);--ux-on:#08251e;--ux-shadow:0 0 0 .65px #abcdda45,0 16px 35px -12px #050c15a1,inset 0 1px 1px #ffffff20}
+:root{
+ /* 沿用 V2 绿色表示选中，普通控件用中性灰。管线系统沿用水蓝与电橙。 */
+ --v2-brand:#086856;--v2-brand-hi:#82e1c4;--slate:#435657;
+ --water:#126b96;--elec:#a64c17;--water-hi:#83d0f7;--elec-hi:#ffbc8f;
+ --tab-bg:#e5edec;--tab-stick:#f4f9f8;
+--ux-ink:#203332;--ux-sub:#546564;--ux-wash:#edf3f5;--ux-paper:#fdfefe;--ux-accent:var(--v2-brand);--ux-tint:#dbf1ec;--ux-line:#153c4920;--ux-glass:rgba(249,253,255,.74);--ux-on:#fff;--ux-shadow:0 0 0 .65px #24465c17,0 4px 8px #203e5310,0 12px 32px -9px #334e6730,inset 0 1px 1px #fffe}
+html[data-ux=dark]{--tab-bg:#142333;--tab-stick:#203141;--ux-ink:#f0f6fa;--ux-sub:#c2d4dd;--ux-wash:#263844;--ux-paper:#192b36;--ux-accent:var(--v2-brand-hi);--ux-tint:#264a46;--ux-line:#deefff26;--ux-glass:rgba(21,37,48,.83);--ux-on:#08251e;--ux-shadow:0 0 0 .65px #abcdda45,0 16px 35px -12px #050c15a1,inset 0 1px 1px #ffffff20}
 }
 
 /* 共用色、字、材质。保留已有的滚动、命中区域、定位和菜单显隐。 */
-html body{--action:#086957;--action-ink:#075b4e;--action-soft:#d8f0ea;--surface-radius:21px;--row-radius:14px;--control-radius:13px;--cap:19px;--hairline:var(--ux-line);--green:#076a59;--control-ink:var(--ux-ink);--lg-ink:var(--ux-ink);--lg-ink2:var(--ux-sub);--glass-pane:var(--ux-glass);--lg-tint:var(--ux-glass);--lg-rim:inset 0 0 0 1px #ffffff75;--lg-shadow:var(--ux-shadow);--lg-fx:blur(22px) saturate(155%);--lg-press:var(--ux-tint);--lg-hair:var(--ux-line);--lg-fill:#ffffff9e;--lg-edge:linear-gradient(#f6fafa 85%,transparent);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;color:var(--ux-ink)}
+html body{--action:var(--v2-brand);--action-ink:var(--v2-brand);--action-soft:var(--ux-tint);--surface-radius:21px;--row-radius:14px;--control-radius:13px;--cap:19px;--hairline:var(--ux-line);--green:var(--v2-brand);--control-ink:var(--ux-ink);--lg-ink:var(--ux-ink);--lg-ink2:var(--ux-sub);--glass-pane:var(--ux-glass);--lg-tint:var(--ux-glass);--lg-rim:inset 0 0 0 1px #ffffff75;--lg-shadow:var(--ux-shadow);--lg-fx:blur(22px) saturate(155%);--lg-press:var(--ux-tint);--lg-hair:var(--ux-line);--lg-fill:#ffffff9e;--lg-edge:linear-gradient(#f6fafa 85%,transparent);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;color:var(--ux-ink)}
 body #stage{background:radial-gradient(ellipse at 39% 49%,#fff 0,#f5f8fa 37%,transparent 72%),linear-gradient(146deg,#d6e6ed 1%,#e4eeef 59%,#dbe5ee)}
 body>header .topbarPill,#stage :is(.bar,#floors,#views,#viewKeys,#clipDock,#tilePanel,#partMenu,.stageLayerPop,#hiddenParts),body aside,#stage #hint span{--lg-tint:var(--ux-glass);--lg-fx:blur(20px) saturate(150%);--lg-shadow:var(--ux-shadow)}
 body>header .topbarPill{border-radius:23px!important;gap:8px}
@@ -3262,8 +3267,6 @@ body .topbarPill #verTag b{color:var(--ux-sub);font-weight:540}
 #stage :is(.bar,#floors,#viewKeys,#views,#partMenu,.tapePanel) button,.netHead button,#netNav button,aside button{transition:background-color .18s,color .18s,box-shadow .18s}
 #stage :is(#floors,#views,.bar) button:not(.on):not(:disabled):hover,body #stage #partMenu button:enabled:hover,body #stage .tapePanel button:enabled:hover{background:var(--ux-tint)!important;color:var(--ux-accent)!important}
 #stage #floors button.on,#stage #viewKeys button.on,body #stage #topWalk,body #topActions #topWalk,body #stage #pick .pickActions #pickWalk{background:var(--action)!important;color:white!important;box-shadow:0 2px 4px #0b696329!important}
-body #stage .bar>button.on,body #stage .bar #tileQuick:has(#tileToggle.on){background:var(--ux-tint)!important;color:var(--ux-accent)!important;box-shadow:inset 0 0 0 1px #0a9d7a23!important}
-body #stage .bar #tileQuick:has(#tileToggle.on) :is(#tileToggle,#tileMore){color:var(--ux-accent)!important}
 #stage .bar :is(#netWater,#netElec){font-weight:640}
 #stage #hint span{color:var(--ux-sub)!important;letter-spacing:.25px}
 #stage #msg:not(:empty),#netView #netHint:not(:empty){border-radius:16px;box-shadow:0 5px 15px #12302e21;background-color:#113a38;color:white}
@@ -3291,25 +3294,10 @@ body :is(#stage,#netStage,#roomScene) .tapePanel .tapeStart{color:var(--ux-accen
 /* 右栏保持原 354 宽。状态、主操作与检索共用同一层级 */
 body aside{--lg-tint:var(--ux-glass);--lg-fx:blur(26px) saturate(140%);--ink:var(--ux-ink);--ink2:var(--ux-sub);--ink3:var(--ux-sub);--soft:var(--ux-wash);--ios-sub:var(--ux-sub);--line:var(--ux-line);color:var(--ux-ink)}
 body #info #homeHead h2{font-weight:690;letter-spacing:-.3px}
-body aside #homeHead .pSub,body #heroCard .eyebrow,body #heroCard .heroSub,body aside #layerBox .layerSectionHead,body aside #layerBox .layerNote,body aside #layerBox .viewDivider,body aside #layerBox .viewEntry small,body aside #tapHint{font-size:13px;color:var(--ux-sub)}
-body aside #info #heroCard{position:relative;isolation:isolate;overflow:hidden;border-radius:19px!important;border:1px solid var(--ux-line)!important;padding:14px 14px 13px!important;margin-top:5px;background:linear-gradient(120deg,#f9fefd 5%,#e2f4f0 72%,#d2ebe7)!important}
-body aside #heroCard #floorLabel{border-radius:8px;padding:1px 7px;color:#056553;background:#ffffffc9;font-weight:570}
-body aside #heroCard .heroTitle.noSel:after{content:"";height:86px;width:124px;position:absolute;z-index:-1;right:-5px;top:23px;pointer-events:none;opacity:.87;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 100'%3E%3Cg fill='%23c1e2db' stroke='%234d9488' stroke-linejoin='round' stroke-width='1.25'%3E%3Cpath fill-opacity='.3' d='M6 64 68 37 134 64 72 94Z'/%3E%3Cpath d='M14 49V70L73 94V72Z M73 72 133 46V67L73 94Z'/%3E%3Cpath fill='%23f9fffe' d='M10 47 69 22 137 47 73 75Z M17 22 76 45V66L17 43Z'/%3E%3Cpath fill='%239ecfc3' d='M76 45 128 23V44L76 66Z'/%3E%3Cpath fill='%23f6fffe' d='M13 21 68 1 133 23 76 48Z M41 20 70 9 105 21 75 33Z'/%3E%3Cpath fill='none' d='M24 30 42 37V45L24 38ZM48 39 67 46V55L48 47ZM86 47 120 32V41L86 56ZM27 62 55 73V82L27 70ZM87 71 119 57V66L87 81Z'/%3E%3C/g%3E%3C/svg%3E") right center/contain no-repeat}
-body aside #heroCard .heroTitle.noSel~#heroSub{max-width:62%;font-size:13px;line-height:1.55}
-body aside #heroCard .heroTitle.noSel #heroName{font-size:30px;font-weight:680}
-body aside #heroCard #heroName{color:var(--ux-ink)}
-body aside #heroCard #heroNear,body aside #heroCard #walkToggle{border-radius:15px!important;min-height:42px;letter-spacing:.3px;font-weight:620}
-body aside #heroCard #walkToggle{background:#086957!important;box-shadow:0 3px 7px #0c695522!important;color:#fff!important}
-body aside #heroCard #heroNear{background:#fff!important;color:#08594d!important}
 body aside #info #layerBoxWrap{border-top:0;padding:6px 4px 2px!important}
 body aside #info #layerBox .tileHead h3{font-size:16px;letter-spacing:-.2px}
 body aside #info #layerBox #peekSetting{font-size:13px;accent-color:var(--action)}
 body aside #layerBox #layerAll{font-weight:620;color:var(--ux-accent)}
-body #layers label.layer{font-size:13px;border-radius:14px!important}
-body #layers label.layer:has(input:checked){background:#ffffffc7!important;color:var(--ux-ink)!important;box-shadow:inset 0 0 0 .7px var(--ux-line),0 2px 3px #21384b05!important}
-body #layers label.layer:has(input:checked) .lyIco{color:#217769!important}
-body #layers label.layer:not(:has(input:checked)){background:transparent!important;color:var(--ux-sub);box-shadow:inset 0 0 0 1px var(--ux-line)!important}
-body aside #info #layers label.layer:hover,body aside #info .viewEntry:hover{background:var(--ux-tint)!important}
 body aside #layerBox .layerPresets button,body aside #layerBox .viewEntry,body aside #info #detail .row button:not(.primary),body aside #walkPanel .seg button:not(.on){background:var(--ux-paper)!important;color:var(--ux-ink)!important;box-shadow:inset 0 0 0 1px var(--ux-line)!important;border-radius:13px}
 body aside #layerBox .viewEntry{padding-inline:8px}
 body aside #layerBox .viewEntry b{font-size:13px}
@@ -3328,7 +3316,6 @@ body #netView[open] #netStage{background:radial-gradient(ellipse at 49% 48%,#fff
 body #netView[open] .netHead{border:0}
 body #netView[open] .netHead b{font-size:18px;letter-spacing:-.2px}
 body #netView[open] .netTabs{border-radius:19px;background:var(--ux-line);padding:3px}
-body #netView[open] .netTabs button[aria-pressed=true],body #netView[open] #utilityQuick button[aria-pressed=true],body #netView[open] #netNav button[aria-pressed=true]{background:#096955!important;color:white!important;box-shadow:0 2px 5px #10362c22}
 body #netView[open] #utilityRibbon{background:transparent!important;box-shadow:none!important;border-bottom:0}
 body #netView[open] #utilityQuick button:not([aria-pressed=true]){box-shadow:none;background:transparent;color:var(--ux-ink)}
 body #netView[open] #utilityQuick button:enabled:hover:not([aria-pressed=true]),body #netView[open] #netNav button:enabled:hover:not([aria-pressed=true]){background:var(--ux-tint)}
@@ -3369,7 +3356,7 @@ body #netView[open] #netPanel #netList>button small{font-size:13px;line-height:1
  body #netView[open] #netPanel #netNav button{padding-inline:2px}
 }
 /* 深色看房及管线背景。专业读数、实拍和图纸采用明亮纸面。 */
-html[data-ux=dark] body{--action:#107861;--lg-rim:inset 0 1px 0 #ffffff14;--lg-fill:#ffffff12;--lg-edge:linear-gradient(#1f333f 85%,transparent);--control-ink:#eff6f8;--action-soft:#264a46;--action-ink:#81e4c7;--hairline:#dce5ff2b;--glass-soft:#314552;--lg-hair:#d9e6f529}
+html[data-ux=dark] body{--action:var(--v2-brand);--lg-rim:inset 0 1px 0 #ffffff14;--lg-fill:#ffffff12;--lg-edge:linear-gradient(#1f333f 85%,transparent);--control-ink:#eff6f8;--action-soft:var(--ux-tint);--action-ink:var(--v2-brand-hi);--hairline:#dce5ff2b;--glass-soft:#314552;--lg-hair:#d9e6f529}
 html[data-ux=dark] body :is(#stage,#netView[open]){background:radial-gradient(ellipse at 40% 35%,#314655 0,#1a2a37 53%,#0f1b28)!important}
 html[data-ux=dark] #stage #view{filter:brightness(.92) saturate(.92)}
 html[data-ux=dark] #netView[open] #netStage{background:radial-gradient(ellipse,#304455 0,transparent 85%)}
@@ -3379,15 +3366,7 @@ html[data-ux=dark] body :is(#hpPanelToggle,#searchBtn,#topSearch,#verTag,#verTag
 html[data-ux=dark] body :is(#hpPanelToggle,#searchBtn,#stage #tilePanel,#topActions #roomOpen,#layerBox #layerCount,#netView .netScope select,#netView .netScope #fieldToggle:not([aria-pressed=true]),#netView #netPanel #netNav button:not([aria-pressed=true]),#netView #utilityCircuit){background:#2b404d!important;color:var(--ux-ink)!important}
 html[data-ux=dark] body #stage .bar #netWater{color:#94d3ff!important}
 html[data-ux=dark] body #stage .bar #netElec{color:#ffcf9a!important}
-html[data-ux=dark] body #info #heroCard{background:linear-gradient(120deg,#19353c,#1c494d)!important}
-html[data-ux=dark] body #info #heroCard .heroTitle.noSel:after{opacity:.6}
-html[data-ux=dark] body #heroCard .eyebrow{color:#d2e6e7}
-html[data-ux=dark] body #heroCard #copyName{background:#d6f7ee!important;color:#0d604f!important}
-html[data-ux=dark] body #info #layers label.layer:has(input:checked){background:#294352!important;color:white!important}
-html[data-ux=dark] body #info #layers label.layer:has(input:checked) .lyIco{color:#8ee0c5!important}
-html[data-ux=dark] body #info #layers label.layer:not(:has(input:checked)){color:#ccdae3!important}
 html[data-ux=dark] body #info #layerBox .layerPresets button:not([aria-pressed=true]){color:var(--ux-ink)!important}
-html[data-ux=dark] body #info #layerBox .layerPresets button[aria-pressed=true]{background:#0a705e!important;color:white!important}
 html[data-ux=dark] body :is(#info #detail,#info #viewSheet,#info #more,#walkPanel,#searchPop,#partMenu,#frameDeck,#tilePanel,#stageLayerPop,#wallElevation,#netView #netBody,#netView #fieldReview,#netView #netConnect,.tapePanel:not(:has(.tapeStart:only-child)),.quickEditPop){--ux-ink:#183438;--ux-sub:#435f64;--ux-wash:#edf3f5;--ux-paper:#fff;--ux-accent:#096753;--ux-tint:#dff3ed;--ux-line:#163c451f;--lg-ink:#163338;--lg-ink2:#39565a;--ink:#162f2d;--ink2:#3c5552;--ink3:#496560;--ios-sub:#3d5358;--line:#c8dcda;--control-ink:#172e31;--quiet:#405e61;--border:#d1dedf;--glass-soft:#fff;--soft:#edf5f2;--action-soft:#dfede9;--action-ink:#0a6459;--lg-tint:#f6fafb;--ux-glass:#f6fafb;--lg-fill:#fff;--lg-hair:#163c451f;--lg-edge:linear-gradient(#f8fbfa 90%,transparent);background:#f5f9fa!important;color:#173639!important;border-radius:17px}
 html[data-ux=dark] #stage #tilePanel,html[data-ux=dark] #stage #partMenu{background-color:#f5f9fa!important;color:#163338!important}
 html[data-ux=dark] body #netView[open] #netPanel :is(#netBody,#fieldReview){border-radius:14px 14px 0 0}
@@ -3401,7 +3380,6 @@ html[data-ux=dark] body #netView[open] #netStage :is(#netPlane,#netShell,#netTyp
 html[data-ux=dark] body #netView[open] #netInk{filter:none}
 html[data-ux=dark] body #netView[open] #netLegend i{filter:brightness(1.65)}
 html[data-ux=dark] body #netView[open] #netStage .tapePanel button.tapeStart,html[data-ux=dark] body #roomView .tapePanel button.tapeStart{color:#f6ffff!important;background:#21524e!important}
-html[data-ux=dark] body #netView[open] #netPanel #netNav button[aria-pressed=true]{background:#76dcbc!important;color:#143631!important}
 html[data-ux=dark] body #stage #view{filter:none}
 html[data-ux=dark] body #stage:has(#heroChips:not([hidden])){background:#3b5262!important}
 html[data-ux=dark] body:has(#heroChips:not([hidden])) #stage{background:radial-gradient(ellipse at 40% 45%,#90a7b6,#526875 44%,#233640 81%)!important}
@@ -3410,12 +3388,7 @@ html[data-ux=dark] body :is(#walkPanel,.glass#walkMap,.glass#walkAim,.glass#walk
 html[data-ux=dark] body #walkPanel .walkHead{background:#f5f9fa!important}
 html[data-ux=dark] body #stage #viewKeys #viewMore[aria-expanded=true]{background:#2f6357!important}
 html[data-ux=dark] body #stage #hiddenParts button,html[data-ux=dark] body #stage #clipDock #clipFold{background:#264a46;color:#d9fff6}
-body #stage .bar>button.on,body #stage .bar #tileQuick:has(#tileToggle.on){background:#086957!important;color:#fff!important;box-shadow:none!important}
-body #stage .bar #tileQuick:has(#tileToggle.on) :is(#tileToggle,#tileMore){color:white!important}
-body #stage .bar #tileQuick:has(#tileToggle.on) :is(#tileToggle,#tileMore):hover{background:#0b5c50!important}
 body #stage #floors button,body #stage #views button,body #stage .bar>button{font-weight:550}
-body aside #info #heroCard .heroTitle.noSel:after{height:74px;width:108px;right:4px;top:37px}
-body aside #info #heroCard .heroTitle.noSel~#heroSub{max-width:64%;text-wrap:balance}
 body #netView[open] #netPanel #netList>button:not(.netPrimary):not([aria-pressed=true]):not(.on):not(:disabled){margin-bottom:5px}
 body #netView[open] #netPanel #netList>button:not(.netPrimary):not([aria-pressed=true]):not(.on):not(:disabled):hover{border-color:#458e81}
 body #netView[open] #netPanel #netList>button[aria-pressed=true],body #netView[open] #netPanel #netList>button.on{border:1px solid #267a67;background:#def3ea;color:#134439}
@@ -3437,7 +3410,6 @@ html[data-ux=dark] body.walking aside #sheetToggle :is(#sheetHead,#sheetSummary,
 html[data-ux=dark] body.walking aside .walkHead #walkDone{color:white}
 html[data-ux=dark] body #rollbackQuick{background:#234a46;color:#deffef;border-color:#416b67}
 html[data-ux=dark] body #stage #viewKeys #roomOpen:hover{color:#f3fff9!important}
-body aside #info #heroCard .heroTitle.noSel:after{top:36px}
 
 
 /* 第 188 版专项界面。只换屏幕材质，不调整布局、坐标、触摸命中与打印。 */
@@ -3709,185 +3681,244 @@ body aside #info #heroCard .heroTitle.noSel:after{top:36px}
  }
 }
 
-/* 右栏优先顺序由原生选中状态和显式分段操作决定。不创建第二个滚动区。 */
-@media screen {
-  body.walking #v2Inspector { display:none !important }
-  body:not(.walking) aside #info[data-v2-inspector] {
-    reading-flow:flex-visual;
-    --ins-track:rgba(32,67,68,.073);
-    --ins-paper:rgba(255,255,255,.83);
-    --ins-rail:rgb(235,241,241);
-    --ins-selected:#086451;
-    --ins-fg:#fff;
-  }
-  html[data-ux=dark] body:not(.walking) aside #info[data-v2-inspector] {
-    --ins-track:rgba(6,17,26,.38);
-    --ins-paper:#f6fafb;
-    --ins-rail:#192b35;
-    --ins-selected:#a3ebd5;
-    --ins-fg:#073729;
-  }
-  body aside #info #v2Inspector {
-    position:relative;
-    isolation:isolate;
-    order:2;
-    flex:none;
-    padding:4px;
-    margin:1px 1px 6px;
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    align-items:stretch;
-    box-sizing:border-box;
-    border-radius:15px;
-    background:var(--ins-track);
-    box-shadow:inset 0 0 0 .65px var(--ux-line);
-  }
-  body aside #info #v2Inspector::before {
-    content:"";
-    position:absolute;
-    z-index:-1;
-    inset:4px auto 4px 4px;
-    width:calc((100% - 8px)/3);
-    border-radius:11px;
-    background:var(--ins-selected);
-    box-shadow:0 2px 5px #17352c1c,inset 0 1px 0 #ffffff30;
-    pointer-events:none;
-  }
-  body aside #info[data-v2-inspector="part"] #v2Inspector::before { transform:translateX(100%) }
-  body aside #info[data-v2-inspector="tools"] #v2Inspector::before { transform:translateX(200%) }
-  body aside #info #v2Inspector button {
-    position:relative;
-    background:transparent !important;
-    color:var(--ux-sub) !important;
-    border:0 !important;
-    box-shadow:none !important;
-    padding:0 5px;
-    min-width:0;
-    min-height:36px;
-    border-radius:11px !important;
-    font:inherit;
-    font-size:14px;
-    line-height:1.3;
-    font-weight:560;
-    letter-spacing:.02em;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    white-space:nowrap;
-    touch-action:manipulation;
-    cursor:pointer;
-  }
-  body aside #info #v2Inspector button[aria-pressed=true] {color:var(--ins-fg) !important;font-weight:660}
-  body aside #info #v2Inspector button:focus-visible {outline:2px solid var(--ux-accent);outline-offset:2px}
-  body aside #info #v2Inspector svg {flex:none}
-  body:not(.walking) aside #info[data-v2-inspector="part"] #detail {order:4}
-  body:not(.walking) aside #info[data-v2-inspector="tools"] #more {order:3;margin-top:4px}
-  body:not(.walking) aside #info[data-v2-inspector="tools"] #heroCard {margin-top:12px}
+/* 单个滚动容器，标签固定在手机把手或桌面标题下。 */
+body aside #info {
+  --rail-top:60px;
+  --ins-paper:rgba(255,255,255,.88);
+  --ins-hair:inset 0 0 0 1px var(--ux-line);
+}
+body aside #info #tapHint, body.walking #v2Inspector, body.walking #v2Browse,
+body:not(.walking) #info #detail:empty,
+body:not(.walking) #info:has(#viewSheet:not([hidden])) #homePanel {display:none!important}
+body.walking .v2Page, body.walking #v2Page-overview #homePanel {display:contents}
+body:not(.walking) .v2Page {order:4;padding-top:6px;display:flex;flex:none;flex-direction:column;min-width:0;gap:10px}
+body aside #info .v2Page[hidden] {display:none!important}
+body:not(.walking) aside #info #homeHead {box-sizing:border-box;height:var(--rail-top);padding-block:8px!important}
+body #homeHead #walkToggle {display:flex;align-items:center;gap:4px;font-size:13px;min-height:36px;border:0;padding:5px 10px;border-radius:13px}
+body #homeHead h2 {font-size:18px}
+body aside #info #v2Inspector {
+  position:sticky;top:var(--rail-top);z-index:9;order:2;flex:none;
+  padding:4px;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-radius:16px;background:var(--tab-bg);box-shadow:var(--ins-hair);
+}
+body:not(.walking) aside #info.rcScrolled #v2Inspector {
+  box-shadow:0 0 0 7px var(--tab-stick),var(--ins-hair),0 10px 14px #132c4a16
+}
+body aside #info #v2Inspector button{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;min-width:0;padding:0 4px;border:none!important;border-radius:12px!important;
+  background:transparent!important;color:var(--ux-sub)!important;box-shadow:none!important;
+  font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  letter-spacing:.025em;white-space:nowrap;touch-action:manipulation;cursor:pointer
+}
+body #v2Inspector [aria-selected=false] svg{color:currentColor}
+body aside #info #v2Inspector button[aria-selected=true] {
+  background:var(--tone)!important;color:#fff!important;box-shadow:0 2px 5px #122b491e!important;
+}
+body #v2Inspector button:focus-visible, body #layers .layer:has(input:focus-visible){outline:2px solid var(--ux-accent);outline-offset:2px}
+body:not(.walking) aside #info :is(button,input,summary,select,textarea,#viewSheet,#draftDiff,[data-draft-id]) {scroll-margin-top:calc(var(--rail-top) + 64px)}
+body:not(.walking) #info #searchPop:not([hidden]) ~ #v2Inspector {position:relative;top:auto}
+@media(max-width:760px){
+  body aside #info{--rail-top:58px}
+  body aside #info #homeHead{display:none!important}
+  body aside #info #v2Inspector button{min-height:42px;font-size:15px}
+  body:not(.walking) aside #info #searchPop {top:58px}
+  body.sheet-open #sheetToggle{background:var(--tab-stick)!important}
+  body.sheet-open #sheetBody {flex:none}
+}
+@media(hover:hover){
+  body aside #info #v2Inspector button[aria-selected=false]:hover{background:var(--ux-paper)!important;color:var(--ux-ink)!important}
+  body:not(.walking) #heroCard #heroName:hover{text-decoration:underline;text-underline-offset:.17em}
+}
 
-  /* 已选构件的名称、动作和原生属性同屏相连。 */
-  body:not(.walking) aside #info[data-v2-selected] #heroCard {
-    background:linear-gradient(113deg,#103e37,#0f5d51) !important;
-    border-color:transparent !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 7px 15px -9px rgba(6,45,41,.32) !important;
-  }
-  body:not(.walking) aside #info[data-v2-selected] #heroCard :is(.eyebrow,#heroSub) {color:#d0e9e3 !important}
-  body:not(.walking) aside #info[data-v2-selected] #heroCard #floorLabel {background:#ffffff1f !important;color:white !important}
-  body:not(.walking) aside #info[data-v2-selected] #heroCard .heroTitle {flex-wrap:nowrap;gap:8px}
-  body:not(.walking) aside #info[data-v2-selected] #heroCard #heroName {font-size:21px;line-height:1.35;color:white !important}
-  body:not(.walking) aside #info[data-v2-selected] #heroCard #copyName {background:#ffffff21 !important;color:white !important}
-  body:not(.walking) aside #info[data-v2-selected] #heroCard #heroNear {background:#f1fffa !important;color:#064f42 !important}
-  body:not(.walking) aside #info[data-v2-selected] #heroCard :is(#walkToggle,#heroChips button) {
-    background:#ffffff17 !important;
-    box-shadow:inset 0 0 0 1px #ffffff3d !important;
-    color:white !important;
-  }
-  body:not(.walking) aside #info[data-v2-selected] #heroCard #heroChips button {
-    min-height:34px;
-    height:auto;
-    font-size:13px;
-    line-height:1.4;
-    padding:6px 10px;
-    white-space:normal;
-    overflow-wrap:anywhere;
-  }
-  body:not(.walking) aside #info[data-v2-inspector] :is(#detail:not(:empty),#more.toolsCard,#viewSheet:not([hidden])) {
-    border:0;
-    padding:14px !important;
-    border-radius:18px !important;
-    background:var(--ins-paper) !important;
-    box-shadow:inset 0 0 0 .7px var(--ux-line),0 2px 5px #19334508 !important;
-    overflow-wrap:anywhere;
-    min-width:0;
-  }
-  body:not(.walking) aside #info[data-v2-inspector] #detail {
-    grid-template-columns:minmax(0,1fr);
-    font-variant-numeric:tabular-nums;
-  }
-  body:not(.walking) aside #info[data-v2-inspector] #detail #attrs .sp {
-    font-size:14px;
-    padding:8px 0;
-    line-height:1.5;
-  }
-  body:not(.walking) aside #info[data-v2-inspector] #detail .num {font-size:15px}
-  body:not(.walking) aside #info[data-v2-inspector] #detail :is(.sub,.cap,.warn) {font-size:13px;line-height:1.6}
-  body:not(.walking) aside #info[data-v2-inspector] #detail :is(.tag,.metric span) {font-size:12px;line-height:1.4}
-  body:not(.walking) aside #info[data-v2-inspector] #detail .metric {padding-inline:8px}
-  body:not(.walking) aside #info[data-v2-inspector] #detail .metric b {font-size:18px;letter-spacing:-.3px}
-  body:not(.walking) aside #info[data-v2-inspector] #detail .metric .pen {top:10px;right:7px}
-  body:not(.walking) aside #info[data-v2-inspector] #detail :is(.vizHead .muted,.splitFacts dt) {font-size:12px;line-height:1.5}
-  body:not(.walking) aside #info[data-v2-inspector] #detail .splitFacts dd {font-size:13px;white-space:normal}
-  body:not(.walking) aside #info[data-v2-inspector] #detail #attrs .num {max-width:63%;text-align:right;white-space:normal;word-break:normal;overflow-wrap:anywhere}
-  body:not(.walking) aside #info[data-v2-inspector] #detail :is(.row button,.openParams) {min-height:38px;font-size:13px}
-  body:not(.walking) aside #info[data-v2-inspector] #more #moreSummary {padding:0;align-items:center}
-  body:not(.walking) aside #info[data-v2-inspector] #more[open] #moreSummary {padding-bottom:12px}
-  body:not(.walking) aside #info[data-v2-inspector] #more #moreSummary b {font-size:16px;color:var(--ux-ink)}
-  body:not(.walking) aside #info[data-v2-inspector] #more #moreSummary small {font-size:12px;line-height:1.5;margin-top:4px;color:var(--ux-sub)}
-  body:not(.walking) aside #info[data-v2-inspector] #more #moreBody {padding:0}
-  body:not(.walking) aside #info[data-v2-inspector] #more .moreGroupTitle {font-size:14px;line-height:1.6;padding:14px 3px 5px;color:var(--ux-ink)}
-  body:not(.walking) aside #info[data-v2-inspector] #more .moreGroupTitle span {font-size:12px;color:var(--ux-sub)}
-  body:not(.walking) aside #info[data-v2-inspector] #more #moreBody :is(summary,.moreRow b) {font-size:14px}
-  body:not(.walking) aside #info[data-v2-inspector] #more #moreBody :is(.sub,.moreRow small) {font-size:13px;line-height:1.55}
-  body:not(.walking) aside #info[data-v2-inspector] #more #moreBody button:not(.moreRow) {min-height:36px;font-size:13px}
+/* 概览 */
+body:not(.walking) aside #info #layerBoxWrap{margin:0;padding:0 2px 2px!important}
+body :is(#layerBox,#stageLayerPop) .tileHead{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0}
+body :is(#layerBox,#stageLayerPop) .tileHead :is(h3,b),
+body aside #info #v2Browse h3,body aside #info #moreBody :is(h3,.moreGroupTitle){
+  display:flex;align-items:center;gap:7px;font-weight:670;font-size:16px;line-height:1.4;margin:0;color:var(--ux-ink);padding:0
 }
-@media screen and (min-width:761px) {
-  body:not(.walking) aside #info #v2Inspector {position:sticky;top:64px;z-index:9}
-  body:not(.walking) aside #info.rcScrolled #v2Inspector {
-    background:var(--ins-rail);
-    box-shadow:0 0 0 4px var(--ins-rail),inset 0 0 0 .75px var(--ux-line),0 7px 9px #132a2910;
-  }
-  body:not(.walking) aside #info #searchPop:not([hidden]) ~ #v2Inspector {position:relative;top:auto}
-  body:not(.walking) aside #info[data-v2-inspector] :is(button,input,summary,select,textarea,#viewSheet,#draftDiff,[data-draft-id]) {scroll-margin-top:116px}
+body :is(#layerBox,#stageLayerPop) .tileHead svg{color:var(--ux-accent)}
+body :is(#layerBox,#stageLayerPop) .tileHead .layerCount{color:var(--ux-sub);font-size:13px;font-weight:500}
+body aside #info #layerBox #layerAll, body #stageLayerPop [data-layer-all]{
+  color:var(--ux-accent);font-size:13px;min-height:36px;background:transparent;border:none;box-shadow:none;padding:4px
 }
-@media screen and (max-width:760px) {
-  body aside #info #v2Inspector {margin:0}
-  body aside #info #v2Inspector button {min-height:42px}
-  body:not(.walking) aside #info[data-v2-inspector] #heroCard {margin-top:0}
-  body:not(.walking) aside #info[data-v2-inspector] :is(#detail:not(:empty),#more.toolsCard,#viewSheet:not([hidden])) {margin-top:0;padding:12px !important}
-  body:not(.walking) aside #info[data-v2-inspector] :is(#heroCard #heroChips button,#detail .row button,#more #moreBody button:not(.moreRow)) {min-height:42px}
+body aside #info #layerBox #peekSetting{font-size:12px;white-space:nowrap;color:var(--ux-sub)}
+body :is(#layerBox,#stageLayerPop) .layerSectionHead[hidden]{display:none!important}
+body #layerBox #layers,body #stageLayerPop .layerGrid {
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;margin:0
 }
-@media screen and (max-width:359px) {
-  body:not(.walking) aside #info[data-v2-inspector] #detail .metricRow {gap:4px}
-  body:not(.walking) aside #info[data-v2-inspector] #detail .metric {padding-inline:6px}
-  body:not(.walking) aside #info[data-v2-inspector] #detail .metric b {font-size:16px}
-  body:not(.walking) aside #info[data-v2-inspector] #detail .metric .pen {right:5px;width:11px}
+body #stageLayerPop .layerRow{display:contents}
+body :is(#layers,#stageLayerPop) .layerGroup{font-size:12px;font-weight:530;letter-spacing:.025em;color:var(--ux-sub);margin:6px 0 0;gap:10px}
+body :is(#layers,#stageLayerPop) .layerGroup::after{height:1px;background:var(--ux-line)}
+body :is(#layers,#stageLayerPop) .layer[data-l]{
+  grid-column:span 3;min-height:63px;min-width:0;position:relative;display:flex;flex-direction:column;gap:4px;
+  align-items:center;justify-content:center;font-size:13px;font-weight:540;line-height:1.25;
+  border-radius:14px!important;border:0;padding:7px 0;opacity:1
 }
-@media screen and (hover:hover) {
-  body aside #info #v2Inspector button[aria-pressed=false]:hover {background:var(--ux-paper) !important;color:var(--ux-accent) !important}
-  body:not(.walking) aside #info[data-v2-selected] #heroCard :is(#copyName,#walkToggle,#heroChips button):hover {background:#ffffff30 !important}
-  body:not(.walking) aside #info[data-v2-selected] #heroCard #heroName:hover {text-decoration:underline;text-underline-offset:.17em}
+body :is(#layers,#stageLayerPop) .layer:is([data-l=家具],[data-l=空调],[data-l=水电]){grid-column:span 4}
+body :is(#layers,#stageLayerPop) .layer[data-l] .lyIco{width:26px;height:26px}
+body :is(#layerBox,#stage) :is(#layers,#stageLayerPop) .layer:is(:has(input:checked),.on){
+  background:var(--ux-paper)!important;
+  box-shadow:var(--ins-hair,inset 0 0 0 1px var(--ux-line))!important;color:var(--ux-ink)!important
 }
-@media screen and (prefers-reduced-motion:no-preference) {
-  body aside #info #v2Inspector::before {transition:transform .19s cubic-bezier(.2,.8,.3,1)}
-  body aside #info #v2Inspector button {transition:color .15s ease,background-color .15s ease}
+/* 只给开启的图层图标分色。漫游浮层在深色模式下仍用浅底。 */
+:is(#layers,#stageLayerPop) [data-l="外墙"]{--icon-day:#9b5637;--icon-night:#f5aa85}
+:is(#layers,#stageLayerPop) [data-l="内墙"]{--icon-day:#827145;--icon-night:#d8c592}
+:is(#layers,#stageLayerPop) [data-l="门窗"]{--icon-day:#306eac;--icon-night:#88bcfa}
+:is(#layers,#stageLayerPop) [data-l="结构"]{--icon-day:#54617e;--icon-night:#b1bfdf}
+:is(#layers,#stageLayerPop) [data-l="空间"]{--icon-day:#7654a3;--icon-night:#c6a9ef}
+:is(#layers,#stageLayerPop) [data-l="吊顶"]{--icon-day:#a46a10;--icon-night:#f7c46d}
+:is(#layers,#stageLayerPop) [data-l="线条"]{--icon-day:#547b55;--icon-night:#a4d29d}
+:is(#layers,#stageLayerPop) [data-l="栏杆"]{--icon-day:#477392;--icon-night:#a4cce6}
+:is(#layers,#stageLayerPop) [data-l="家具"]{--icon-day:#a14d66;--icon-night:#eca7bf}
+:is(#layers,#stageLayerPop) [data-l="空调"]{--icon-day:#047d90;--icon-night:#61d1e6}
+:is(#layers,#stageLayerPop) [data-l="水电"]{--icon-day:#087764;--icon-night:#75dbba}
+html[data-ux=dark] #layers .layer{--icon-day:var(--icon-night)}
+body :is(#layers,#stageLayerPop) .layer:is(:has(input:checked),.on) .lyIco{color:var(--icon-day,var(--ux-ink))!important;filter:none;opacity:1}
+body :is(#layers,#stageLayerPop) .layer:is(:has(input:checked),.on):after{
+  content:"";position:absolute;right:8px;top:8px;width:7px;height:4px;
+  border:solid var(--ux-accent);border-width:0 0 1.8px 1.8px;transform:rotate(-45deg)
 }
-@media print {
-  #v2Inspector {display:none !important}
+body :is(#layers,#stageLayerPop) .layer:not(.on,:has(input:checked)){
+  background:transparent!important;box-shadow:none!important;color:var(--ux-sub)!important;
+  outline:1px dashed #8392a5;outline-offset:-1px
+}
+body :is(#layers,#stageLayerPop) .layer:not(.on,:has(input:checked)) .lyIco{color:var(--ux-sub)!important;filter:none;opacity:.85}
+body :is(#layerBox,#stageLayerPop) .layerPresets{gap:8px;margin-top:12px}
+body :is(#layerBox,#stageLayerPop) .layerPresets span{font-size:12px;color:var(--ux-sub)}
+body :is(#layerBox,#stageLayerPop) .layerPresets button{min-height:39px;flex:1;font-weight:550;font-size:13px}
+body aside #info #layerBox .layerPresets button.on,body #stageLayerPop .layerPresets button.on{background:var(--v2-brand)!important;color:white!important}
+body aside #info #layerBox .viewDivider,body #stageLayerPop .viewDivider{
+  color:var(--ux-ink);font-weight:660;font-size:16px;margin:16px 0 10px;padding-top:15px;border-color:var(--ux-line)
+}
+body :is(#layerBox,#stageLayerPop) .viewEntries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body :is(#layerBox,#stageLayerPop) .viewEntry{
+  padding:11px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;border-radius:13px
+}
+body :is(#layerBox,#stageLayerPop) .viewEntry svg{width:22px;height:22px;color:var(--ux-sub)}
+body :is(#layerBox,#stageLayerPop) .viewEntry .go{top:10px;right:10px;font-size:18px;color:var(--ux-sub)}
+body :is(#layerBox,#stageLayerPop) .viewEntry small{display:none}
+body :is(#layerBox,#stageLayerPop) .viewEntry b{white-space:normal;text-align:left;line-height:1.4;font-size:13px}
+body #info #layerBoxWrap .viewEntry:hover{color:var(--ux-accent)!important}
+@media(max-width:350px){
+  body :is(#layerBox,#stageLayerPop) .viewEntry b{font-size:12px}
+  body :is(#layers,#stageLayerPop) .layer[data-l]::after{right:6px!important}
+}
+
+/* 构件 */
+body:not(.walking) aside #info :is(#v2Browse,#heroCard,#detail:not(:empty),#viewSheet:not([hidden])){
+  margin:0;padding:14px!important;min-width:0;border:0;border-radius:18px!important;
+  background:var(--ins-paper)!important;box-shadow:var(--ins-hair)!important;overflow-wrap:anywhere
+}
+body:not(.walking) aside #info #v2Page-part #v2Browse{background:var(--ux-paper)!important;display:grid;gap:12px}
+body #v2Browse h3 svg {color:var(--ux-sub)}
+body #v2Browse p{margin:0;color:var(--ux-sub);font-size:14px;line-height:1.65}
+body #v2Browse label{display:grid;gap:6px;font-size:13px;color:var(--ux-sub);min-width:0}
+body #v2Browse select{width:100%;min-width:0;height:44px;padding:0 9px;color:var(--ux-ink);background:var(--ux-wash);border-radius:11px;border:1px solid var(--ux-line);font-size:16px;text-overflow:ellipsis}
+body #info #recent{padding:4px;gap:7px}
+body #info #recent small{font-size:14px;font-weight:600;color:var(--ux-sub)}
+body #info #recent button{min-height:39px;font-size:13px;background:var(--ux-paper);color:var(--ux-ink);white-space:normal;text-align:left;max-width:100%;border-radius:12px}
+body:not(.walking) aside #info #v2Page-part #heroCard{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;position:relative;
+  background:var(--ins-paper)!important;color:#203332!important
+}
+body #info #heroCard .eyebrow,body #info #heroCard #heroSub{display:none}
+body #info #heroCard .heroTitle{display:flex;align-items:center;gap:6px;margin:0;flex-wrap:nowrap}
+body #info #heroCard #heroName{font-size:19px;font-weight:680;line-height:1.35;white-space:normal;overflow:visible;word-break:normal}
+body #info #heroCard #copyName{background:#fff!important;color:var(--v2-brand)!important;flex:none;min-width:31px;height:31px}
+body #info #heroCard .heroViews{margin:0}
+body aside #info #heroCard #heroNear{padding:0 13px;min-height:40px;background:var(--v2-brand)!important;color:white!important;border-radius:12px!important}
+body #info #heroCard #heroChips{grid-column:1/-1;gap:6px;margin:0}
+body #info #heroCard #heroChips button{
+  min-height:37px;padding:6px 10px;font-size:13px;line-height:1.4;white-space:normal;
+  color:#304440!important;background:#f0f4f3!important;box-shadow:inset 0 0 0 1px #324a6214!important;border-radius:10px!important
+}
+body:not(.walking) aside #info #detail{grid-template-columns:minmax(0,1fr);font-variant-numeric:tabular-nums}
+body:not(.walking) #info[data-v2-selected] #detail:has(#attrs)>.selCardTitle,
+body:not(.walking) #info #detail .row:has(>#focus):not(:has(>:not(.rcHide))) {display:none!important}
+body:not(.walking) aside #info #detail #attrs .sp{font-size:14px;padding:8px 0;line-height:1.5}
+body #info #detail .num{font-size:15px}
+body #info #detail :is(.sub,.cap,.warn){font-size:13px;line-height:1.6}
+body #info #detail :is(.tag,.metric span){font-size:12px;line-height:1.4}
+body #info #detail .metric{padding-inline:8px}
+body #info #detail .metric b{font-size:18px;letter-spacing:-.3px}
+body #info #detail .metric .pen{top:10px;right:7px}
+body #info #detail :is(.vizHead .muted,.splitFacts dt){font-size:12px;line-height:1.5}
+body #info #detail .splitFacts dd{font-size:13px;white-space:normal}
+body #info #detail #attrs .num{max-width:63%;text-align:right;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+body #info #detail :is(.row button,.openParams){min-height:40px;font-size:13px}
+body #info #detail .rangeTicks{display:flex;justify-content:space-between;height:auto;gap:3px;flex-wrap:wrap}
+body #info #detail .rangeTicks span{position:static;transform:none}
+body #info #detail .vizDuo{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(max-width:359px){
+  body #info #detail .metricRow{gap:4px}
+  body #info #detail .metric{padding-inline:6px}
+  body #info #detail .metric b{font-size:16px}
+  body #info #detail .metric .pen{right:5px;width:11px}
+}
+
+/* 工具 */
+body:not(.walking) aside #info #more.toolsCard{
+  min-width:0;padding:0!important;border:none;margin:0;background:transparent!important;box-shadow:none!important
+}
+body:not(.walking) aside #info #more #moreBody{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0}
+body:not(.walking) aside #info #moreBody :is(.moreGroupTitle,#v2Backup h3){padding:3px 2px 1px}
+body #info #moreBody .moreGroupTitle:not(:first-child),body #info #moreBody #v2Backup{margin-top:6px}
+body #info #moreBody :is(.moreGroupTitle,#v2Backup h3) svg{color:var(--ux-sub)}
+body:not(.walking) aside #info #moreBody :is(#moreQuickRows,#requests,#siteReview,#draftDiff:not(.attention),#holes){
+  min-width:0;box-sizing:border-box;width:100%;padding:11px 12px;border:0;border-radius:14px;
+  background:var(--ux-paper)!important;box-shadow:var(--ins-hair)!important;color:var(--ux-ink)!important
+}
+body:not(.walking) aside #info #more #moreBody #moreQuickRows{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;background:none!important;box-shadow:none!important}
+body aside #info #moreQuickRows .moreRow{padding:12px;gap:5px;min-height:48px;background:var(--ux-paper)!important;box-shadow:var(--ins-hair)!important;border-radius:14px}
+body #info #moreQuickRows .moreRow b{color:var(--ux-ink);font-size:14px}
+body #info #moreQuickRows .moreRow small{display:none}
+body aside #info #more #moreBody :is(#v2Holes,#v2Backup){padding:0;border:0}
+body aside #info #more #moreBody #holes{text-align:left;font-size:14px;font-weight:560;min-height:46px}
+body aside #info #more #moreBody #holes:after{content:'›';float:right;color:var(--ux-sub);font-size:17px}
+body aside #info #more #moreBody summary{font-size:14px;font-weight:580;cursor:pointer;min-height:24px;padding:3px 0}
+body aside #info #more #moreBody :is(.sub,.moreRow small){font-size:13px;line-height:1.55}
+body aside #info #more #moreBody button:not(.moreRow){min-height:40px;font-size:13px;padding-inline:8px}
+body #info #moreBody #partName{font-size:13px;font-weight:500;line-height:1.5;color:var(--ux-sub)}
+body #info #v2Backup .row{margin-block:8px}
+body #info #v2Backup .row button{flex:1 1 auto}
+body aside #info #more #moreBody #requests{margin:0}
+body #info #requests #requestPanel{margin-top:8px}
+body #info #more #moreBody #requests button:disabled{opacity:1;color:#637389;background:#eef2f6}
+body #info #v2Backup>small{display:block;line-height:1.6;margin:8px 0}
+@media(max-width:760px){
+  body:not(.walking) aside #info #more #moreBody button:not(.moreRow),body #info #detail .row button,body #info #heroCard #heroChips button{min-height:42px}
+}
+/* 复用顶栏的看单间，构件页不再多放一份。 */
+body:not(.walking) #info #heroChips [data-room-link],
+body #info #viewSheet #outerCard h4 {display:none!important}
+body #info #heroChips:has(>[data-room-link]:only-child){display:none}
+body #info #detail .v2MetricNote{font-size:12px;color:var(--ux-sub);line-height:1.5}
+body #info #detail .vizHead{display:grid;gap:2px}
+body #info #detail .vizHead .muted{text-align:left}
+body #info #detail .metric b{flex-wrap:wrap}
+body #info #viewSheet .row button{min-height:42px}
+body:not(.walking) aside #info #more #moreBody #requests>.row:has(#addPart){display:grid;grid-template-columns:1fr 1fr 1.36fr;gap:5px}
+body:not(.walking) aside #info #more #moreBody #requests>.row:has(#addPart) button{padding-inline:2px}
+@media(max-width:359px){
+ body:not(.walking) aside #info #more #moreBody #requests>.row:has(#addPart) button{font-size:12px}
+}
+body :is(#layerBox,#stageLayerPop) .tileHead .layerCount:before{content:"已开 ";font-size:12px}
+body aside #info #layerBox .layerCount{margin:0;background:transparent!important}
+body #info #peekSetting input{accent-color:var(--v2-brand)}
+body #info #heroCard #heroChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+body #info #heroCard #heroChips button{height:auto;padding-inline:4px}
+body #info #heroCard #heroChips button:last-child:nth-child(even){grid-column:1/-1}
+body #info[data-v2-inspector=tools] #rcAlert:not(.pending){display:none!important}
+@media(hover:hover){
+  body #info #heroCard #heroNear:hover{filter:brightness(.91)}
+  body #info #v2Inspector button[aria-selected=true]:hover{filter:brightness(.94)}
 }
 
 /* Digital Residence V2 — shared workspace, command center and tool dock */
-html body{font-feature-settings:"tnum";--v2-press:rgba(10,107,88,.14);--v2-op:#086957;--v2-quiet:rgba(45,78,84,.065)}
-html[data-ux=dark] body{--v2-press:#3372696b;--v2-op:#82e1c4;--v2-quiet:#ffffff10}
+html body{font-feature-settings:"tnum";--v2-press:rgba(8,104,86,.10);--v2-op:var(--v2-brand);--v2-quiet:rgba(45,78,84,.065)}
+html[data-ux=dark] body{--v2-press:#3372696b;--v2-op:var(--v2-brand-hi);--v2-quiet:#ffffff10}
 button svg{pointer-events:none}
 body>header .topbarPill{padding-inline:11px 6px;gap:8px}
 body>header .topbarPill>b{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:680}
@@ -3905,7 +3936,7 @@ body .topbarPill #v2Open:hover,body #netView .netHead #v2NetOpen:hover{backgroun
  #stage #v2Modes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;width:51px;height:55px;border-radius:19px;color:var(--ux-sub);font-size:12px;font-weight:600;background:transparent;box-shadow:none;border:none;transition:background .18s}
  #stage #v2Modes button:hover{background:var(--v2-press)}
  #stage #v2Modes button[aria-pressed=true]{background:var(--ux-accent);color:var(--ux-on);box-shadow:0 3px 8px #00553c1c}
- body #stage:has(.tapePanel .tapeStart[aria-pressed=true]) #v2Modes,body #stage:has(#pick:not([hidden])) #v2Modes{display:none}
+ body #stage:has(.tapePanel .tapeStart[aria-pressed=true]) #v2Modes,body:has(#info[data-v2-selected]) #stage #v2Modes,body #stage:has(#pick:not([hidden])) #v2Modes{display:none}
 }
 @media(min-width:761px){
  html[data-ux=light] body aside{background:rgba(249,252,251,.56)!important;backdrop-filter:blur(5px) saturate(145%)!important;-webkit-backdrop-filter:blur(5px) saturate(145%)!important}
@@ -3982,8 +4013,139 @@ body>header .topbarPill>b{gap:0}body>header .topbarPill>b .v2Mark{margin-left:5p
  body.sheet-open #stage:not(.measuring) .tapePanel{visibility:hidden;pointer-events:none}
  body.sheet-open #stage.measuring .tapePanel{z-index:10}
 }
-#more[open] .v2MoreCue{display:none}
-#more:not([open]) .v2MoreOpen{display:none}
+
+/* 普通操作以明暗区分状态。水、电与工程图例保留语义色。 */
+body{--tone:var(--v2-brand);--lit:var(--v2-brand-hi)}
+:is([data-v2-mode=water],[data-net=water],[data-icon=water],#netWater,[data-layer=water]){--tone:var(--water);--lit:var(--water-hi)}
+:is([data-v2-mode=elec],[data-net=elec],[data-icon=elec],#netElec,[data-layer=elec]){--tone:var(--elec);--lit:var(--elec-hi)}
+body :where(#v2Palette [data-icon],#v2Modes [aria-haspopup],.netTabs [aria-pressed=false]){--tone:var(--ux-sub)}
+html[data-ux=dark] body :is(#v2Palette [data-icon=water],#v2Palette [data-icon=elec],#v2Modes [aria-haspopup][data-v2-mode=water],#v2Modes [aria-haspopup][data-v2-mode=elec]){--tone:var(--lit)}
+html body :is(#topActions #topWalk,#stage #pick .pickActions #pickWalk,#homeHead #walkToggle){
+  color:#fff!important;background:var(--v2-brand)!important;box-shadow:none!important
+}
+body #topActions #roomOpen,body #stage #pick #pickRoom,body #stage #viewKeys #roomOpen{
+  background:#e9efee!important;color:var(--slate)!important
+}
+body #stage #floors button.on,body #stage #viewKeys button.on{
+  color:#fff!important;background:var(--tone)!important;box-shadow:none!important
+}
+body #stage #v2Modes button:not([aria-pressed=true]) {color:var(--tone)}
+body #stage #v2Modes button[aria-pressed=true]{background:var(--tone);color:white}
+body #v2Palette #v2Results button[data-icon] svg{color:var(--tone,var(--ux-accent))}
+body #v2Palette #v2Results button:hover{background:var(--ux-wash);color:var(--ux-ink)}
+body #v2Palette #v2Results button[data-icon] svg{width:20px;height:20px}
+body #v2Palette .v2Prefs button svg{color:var(--ux-sub)}
+body :is(#stage,#roomScene,#netStage) .tapePanel button.tapeStart{color:var(--ux-ink);background:var(--ux-paper)}
+body :is(#stage,#roomScene,#netStage) .tapePanel button.tapeStart[aria-pressed=true]{background:var(--v2-brand)!important;color:#fff!important}
+body #stage #partMenu #partMenuTitle{color:var(--ux-ink)}
+body #stage #pick #pickHide{background:#e9edf4;color:#445774}
+body #stage #pick #pickTint[aria-pressed=true]{color:white;background:var(--v2-brand)}
+body #stage #pick #pickTint[aria-pressed=false]{color:var(--v2-brand);background:#e4f1ed}
+body #stage #clipDock input{accent-color:var(--slate)}
+body #roomView .roomLayers button[data-layer][aria-pressed=true]{
+  background:var(--tone,var(--v2-brand))!important;color:#fff!important;box-shadow:none!important
+}
+body #stage .bar>button.on,body #stage .bar #tileQuick:has(#tileToggle.on){
+  color:var(--ux-accent)!important;background:var(--ux-tint)!important;box-shadow:none!important
+}
+body #stage .bar #tileQuick:has(#tileToggle.on) :is(#tileToggle,#tileMore){color:var(--ux-accent)!important;background:transparent!important}
+body #stage .bar>button svg,body #roomView .roomLayers button[aria-pressed=false] svg{color:currentColor}
+body #stage .bar :is(#netWater,#netElec){color:var(--tone)!important}
+body #stage .bar #tileQuick,body #stage .bar>button{border-radius:11px!important}
+body #stage .bar #tileQuick #tileToggle,body #stage .bar>button{font-weight:600}
+@media(min-width:1180px) and (min-height:690px){
+  /* 侧边模式栏出现时，底栏只保留在当前场景叠加水电的开关。 */
+  body:not(:has(#info[data-v2-selected])) #stage:not(:has(.tapePanel .tapeStart[aria-pressed=true],#pick:not([hidden]))) .bar :is(#netWater,#netElec){display:none}
+}
+body #netView[open][data-mode=water]{--net:var(--water);--net-lit:var(--water-hi);--soft:#e2f5ff}
+body #netView[open][data-mode=elec]{--net:var(--elec);--net-lit:var(--elec-hi);--soft:#ffefdf}
+body #netView[open][data-mode=both]{--net:var(--slate);--net-lit:#c4d5e8;--soft:#e8eef4}
+body #netView[open] .netTabs button[aria-pressed=false]{color:var(--tone)!important}
+body #netView[open] :is(.netTabs,#utilityQuick,#netNav,.netViews,.netFilters) button[aria-pressed=true]{
+  background:var(--net)!important;color:#fff!important;box-shadow:none
+}
+body #netView[open] #netPanel #netList>button:is([aria-pressed=true],.on){background:var(--soft);color:var(--net);border-color:var(--net)}
+body #netView[open] #netPanel #netList>button:not(.netPrimary):enabled:hover{border-color:var(--net)}
+body #netView[open] :is(.netHead,#utilityQuick,#netNav,.netViews,.netFilters) button:enabled:hover:not([aria-pressed=true]){background:var(--soft);color:var(--net)}
+body #netView[open] #netPanel #netBody{--ux-accent:var(--net);--ux-tint:var(--soft)}
+/* 复核表、参数编辑等浅色纸面沿用相同分类色。 */
+html body :is(#tileDialog,#trial,#frameRecord,#paramPanel,#roomPicker,#installReview,#siteReview){--ux-accent:var(--tone);--ux-tint:color-mix(in srgb,var(--tone) 9%,white);--ux-on:white}
+html body :is(#bathDesign,#drainDialog,#drainMeasure,#pipeActionBox){--ux-accent:var(--water);--ux-tint:#e1f4ff;--ux-on:white}
+html body :is(#wireReview,#electricReview){--ux-accent:var(--elec);--ux-tint:#ffefde;--ux-on:white}
+html body :is(#detail,#viewSheet,#more,#partMenu,#tilePanel,#stageLayerPop,.quickPeek){
+  --ux-ink:#203332;--ux-sub:#536563;--ux-paper:white;--ux-wash:#f0f4f3;--ux-tint:#e3f2ee;--ux-accent:var(--v2-brand);--ux-on:white;
+  --action-ink:var(--v2-brand);--action-soft:var(--ux-tint);--ux-line:#1e40591f
+}
+body #info #detail :is(.openParams,.installEntry,.edgeEntry),body #info #moreBody :is(#copyPart,#pinMode,#addPart):enabled{
+  color:var(--ux-ink)!important;background:var(--ux-wash)!important;box-shadow:none!important;border-color:var(--ux-line)!important
+}
+body #info #moreBody #pinMode[aria-pressed=true]:enabled{color:#fff!important;background:var(--v2-brand)!important}
+body #info #moreBody #v2Backup :is(#save,#load,#render){color:var(--ux-ink)!important;background:var(--ux-paper)!important;box-shadow:inset 0 0 0 1px var(--ux-line)!important}
+/* 窄屏将十个控件平分到两行，保留铺砖开关和范围菜单的独立触区。 */
+@media(max-width:540px) and (min-height:540px){
+  body:not(.walking) #stage .bar{
+    display:grid;grid-template-columns:1.16fr repeat(4,minmax(0,1fr));grid-auto-rows:38px;
+    gap:4px;padding:5px;height:auto;border-radius:19px!important
+  }
+  body #stage .bar .barRule{display:none}
+  body #stage .bar>button:not([hidden]){display:flex;gap:4px;align-items:center;justify-content:center;padding:0;font-size:13px}
+  body #stage .bar>button:not(#waterToggle) svg{display:block;width:17px;height:17px;flex:none}
+  body #stage .bar #tileQuick #tileToggle{font-size:13px;padding-right:0;width:auto;flex:1}
+  body #stage .bar #tileQuick #tileMore{
+    position:static;flex:none;width:28px;max-width:none;font-size:12px;
+    border-left:1px solid var(--ux-line);border-radius:0 11px 11px 0
+  }
+  body:not(.walking) #stage #views{
+    top:158px;max-height:calc(100% - 278px - env(safe-area-inset-bottom,0px))
+  }
+  body:not(.walking) #stage #views #viewKeys{max-height:calc(100dvh - 450px - env(safe-area-inset-bottom,0px))}
+  body:not(.walking) #stage #views:has(#clipFold[aria-expanded=false]) #viewKeys{max-height:calc(100dvh - 340px - env(safe-area-inset-bottom,0px))}
+  body #stage #tilePanel{top:158px!important;max-height:calc(100dvh - 282px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+}
+@media(min-width:1370px) {
+  body #stage .bar>button:not(#waterToggle) svg{display:block}
+  body #stage .bar button{padding-inline:10px}
+}
+@media(min-width:761px) and (min-height:540px) {
+  body #stage #v2Modes [data-v2-mode=both]{font-size:11px}
+}
+body #stage #clipDock #clipFold[aria-expanded=false]:not([data-cut]){color:var(--slate);background:#e5eeed}
+body #stage #clipDock #clipFold[aria-expanded=false][data-cut]{color:white;background:var(--slate)}
+body #stage #pick .pickActions #paramAccess:not([hidden]){color:var(--v2-brand);background:#e4f1ed}
+body #stage #tilePanel :is(.on,#tileOpen,#tpTrial){background:var(--v2-brand);color:#fff;border-color:transparent}
+body #stage #tilePanel input{accent-color:var(--v2-brand)}
+body #topActions #topSearch,body #sheetCue,body #homeHead #searchBtn,body #hpPanelToggle{color:var(--ux-accent)}
+body #stage #stageLayerPop .layerFloat .viewEntry{background:var(--ux-wash);color:var(--ux-ink)}
+body #stage #stageLayerPop .layerFloat .viewEntry .go{display:block}
+html[data-ux=dark] body #stage .bar #tileQuick:has(#tileToggle.on) button:not(:disabled){color:var(--ux-accent)!important}
+html[data-ux=dark] body #topActions #roomOpen{color:var(--v2-brand-hi)!important;background:#264a46!important}
+html[data-ux=dark] body #v2Page-part #heroCard #heroName{color:#203332!important}
+html[data-ux=dark] body #v2Page-part #heroCard #copyName{color:var(--v2-brand)!important;background:white!important}
+html[data-ux=dark] body #v2Page-tools #more.toolsCard{background:#f1f5fa!important;border-radius:17px!important;padding:12px!important}
+html[data-ux=dark] body #netView[open] .netHead .netTabs button:not([aria-pressed=true]){color:var(--lit)!important}
+html[data-ux=dark] body #netView[open] :is(.netHead,#utilityQuick,#netNav,.netViews,.netFilters) button:enabled:hover:not([aria-pressed=true]){background:#324d63!important;color:#fff!important}
+html[data-ux=dark] body #netView[open] #netPanel :is(#netBody,#netList){--ux-accent:var(--net);--ux-on:white}
+@media(max-width:760px){
+  body:has(aside[data-sheet=full]) #stage :is(#pick,#ruler){visibility:hidden}
+  body>header .topbarPill #v2Open svg{display:none}
+  body>header .topbarPill #v2Open{width:auto;min-width:32px;font-size:12px;border-radius:10px;padding-inline:4px}
+  body>header .topbarPill #v2Open::before{content:"快捷"}
+}
+html[data-ux=dark] body #netView[open] #netStage .netFilters button:disabled{
+  background:#324757!important;color:#bac7d2!important
+}
+html[data-ux=dark] body #netView[open] #netStage .netFilters button:enabled[aria-pressed=false]{background:transparent!important}
+html[data-ux=dark] body #netView[open] #netStage .tapePanel button.tapeStart,
+html[data-ux=dark] body #roomView .tapePanel button.tapeStart{color:#e3edfb!important;background:#334558!important}
+html[data-ux=dark] body .sheetGrip{background:#9aabba}
+
+@media(hover:hover) and (pointer:fine){
+  body aside #info #moreBody #moreQuickRows .moreRow:hover,
+  body aside #info #layerBox #layers label.layer:hover,
+  body aside #info #layerBox #layerAll:hover,
+  body aside #info #layerBox #layerPresets button:hover,
+  body aside #info #layerBox .viewEntry:hover {background:var(--v2-press)!important}
+}
 
 }
 
@@ -4045,7 +4207,7 @@ body>header .topbarPill>b{gap:0}body>header .topbarPill>b .v2Mark{margin-left:5p
  <button id="pickHide" type="button" title="临时隐藏这件构件，可撤销"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10 5.4c5.7-1 9.4 2.2 12 6.6a19 19 0 0 1-3.4 4.2M6 6.8A17 17 0 0 0 2 12c4 6.6 9.1 8.4 14.3 5.9M10 10a3 3 0 0 0 4 4"/></svg>隐藏</button>
 </div></div><div id="msg"></div><div id="wallElevation" hidden></div></section>
 <aside>
-<button id="sheetToggle" type="button" aria-expanded="false" aria-controls="sheetBody" aria-label="展开功能面板：查尺寸，未选中"><span class="sheetGrip" aria-hidden="true"></span><span class="sheetLine"><b id="sheetHead">查尺寸</b><span id="sheetSummary">未选中</span><span id="sheetCue">展开</span></span></button><div id="sheetBody"><nav><button id="inspect" class="on">← 返回查尺寸</button></nav>
+<button id="sheetToggle" type="button" aria-expanded="false" aria-controls="sheetBody" aria-label="展开功能面板：查尺寸，未选中"><span class="sheetGrip" aria-hidden="true"></span><span class="sheetLine"><b id="sheetHead">查尺寸</b><span id="sheetSummary">未选中</span><span id="sheetCue">展开</span></span></button><div id="sheetBody"><nav><button id="inspect" class="on">‹ 返回工具</button></nav>
 <div id="info">
 <header class="phHead" id="homeHead"><div><h2>看房</h2><span class="pSub" id="headSub">整栋 · 3 层</span></div><button class="iconBtn" id="searchBtn" type="button" aria-label="搜索构件" aria-expanded="false" title="搜索构件（/）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></header>
 <div id="searchPop" class="searchPop" hidden><div class="box" id="searchBox"><input id="search" type="search" placeholder="搜索编号、房间或图号（如 C2）" aria-label="搜索构件"><select id="find" aria-label="定位构件"></select></div></div>
@@ -4063,7 +4225,7 @@ body>header .topbarPill>b{gap:0}body>header .topbarPill>b .v2Mark{margin-left:5p
   <div class="tileHead"><h3>显示与查看</h3><label id="peekSetting" title="悬停预览，移开恢复，点击确认。按住 X 临时透墙"><input type="checkbox" id="peekOn" checked>悬停预览</label><button class="linkBtn" id="layerAll" type="button">全部显示</button></div>
   <div class="layerSectionHead"><span>显示图层 <span class="layerCount" id="layerCount">10/11</span></span><span class="layerNote" id="layerNote">已隐藏 1 层</span></div>
   <div class="grp" id="layers"></div>
-  <div class="layerPresets" id="layerPresets"><span>快捷</span><button type="button" data-lpreset="all">全部</button><button type="button" data-lpreset="shell">看围护</button><button type="button" data-lpreset="ceiling">看顶面</button></div>
+  <div class="layerPresets" id="layerPresets"><span>快捷</span><button type="button" data-lpreset="all">全部</button><button type="button" data-lpreset="shell">只看建筑</button><button type="button" data-lpreset="ceiling">含吊顶空调</button></div>
   <div class="viewDivider"><span>专项查看</span><span>换角度看模型</span></div>
   <div class="viewEntries" aria-label="专项查看">
    <button class="viewEntry" id="viewCeil" type="button" title="仰看吊顶、浴霸孔、空调内外机与孔位"><b>吊顶与空调</b><small>仰看吊顶/机位</small><span class="go">›</span></button>
@@ -4108,7 +4270,7 @@ body>header .topbarPill>b{gap:0}body>header .topbarPill>b .v2Mark{margin-left:5p
 <div id="detail" class="box"></div>
 <button id="rollbackQuick" hidden>撤销上次直改（含批量）</button>
 <div id="wallElevationMobile" hidden></div>
-<details id="more" class="tile span2 toolsCard"><summary id="moreSummary"><span><b>复核与本机数据</b><small>现场复核 · 本机数据 · 导出 GLB<span class="v2MoreCue">　点开查看</span><span class="v2MoreOpen">　收起</span></small></span></summary>
+<details id="more" class="tile span2 toolsCard"><summary id="moreSummary"><span><b>复核与本机数据</b><small>现场复核 · 本机数据 · 导出 GLB　点开查看</small></span></summary>
 <div id="moreBody">
 <details id="siteReview" class="box"><summary>施工复核 · 尺寸与孔位</summary><p class="sub">点击定位构件。尺寸与孔位随已应用的试改更新，柜前净空按基准平面初筛。</p><div class="row installAccess"><button data-install="sky">天窗与露台</button><button data-install="air">空调逐台复核</button><button data-install="kit">厨房水电与安装</button></div><div id="siteList"></div><section id="terraceCalc"><h3>3F-TER 露台门口剖面</h3><p class="sub">单位 mm。西柱旁直线暂取 5310，西北墙角可试 6240。坡度为假设，厚度 0 表示未计入。试算不保存。</p><div class="grp"><label>室内厚度<input type="number" min="0" max="100000" step="any" value="100"></label><label>目标高差<input type="number" min="0" max="100000" step="any" value="30"></label><label>坡长<input type="number" min="0" max="100000" step="any" value="5310"></label><label>坡度 %<input type="number" min="0" max="100000" step="any" value="2"></label><label>水口找坡厚<input type="number" min="0" max="100000" step="any" value="0"></label><label>防水总厚<input type="number" min="0" max="100000" step="any" value="0"></label><label>保护及铺贴厚<input type="number" min="0" max="100000" step="any" value="0"></label></div><svg id="slopeSketch" viewBox="0 0 320 190" style="width:100%"></svg><p class="sub">沙色找坡 · 绿色防水 · 蓝色保护及铺贴</p><p id="slopeResult" aria-live="polite"></p></section></details>
 <details id="draftDiff">
@@ -4121,7 +4283,7 @@ body>header .topbarPill>b{gap:0}body>header .topbarPill>b .v2Mark{margin-left:5p
 </details>
 <div id="requests">
 <div id="partName"></div>
-<div class="row"><button id="copyPart" class="primary">复制构件</button><button id="pinMode" aria-pressed="false">三维打点</button><button id="addPart">加入清单</button></div>
+<div class="row"><button id="copyPart" class="primary">复制构件</button><button id="pinMode" aria-pressed="false">三维打点</button><button id="addPart">加入修改清单</button></div>
 <p id="requestHelp" class="sub" hidden></p>
 <details id="requestPanel"><summary id="requestCount">修改清单 · 0</summary>
 <p class="sub">在模型上打点或选中构件加入。清单单独存于本机浏览器，换设备前请导出文本。</p>
@@ -4131,7 +4293,7 @@ body>header .topbarPill>b{gap:0}body>header .topbarPill>b .v2Mark{margin-left:5p
 <div id="requestStatus" role="status"></div>
 <textarea hidden readonly id="manualCopy" aria-label="手动复制修改信息" rows="5"></textarea>
 </div>
-<div class="box"><h3>本机草稿</h3><p class="sub">试改值、厨房复尺和外墙记录只存当前浏览器。请导出备份，换设备或交给 AI 时可继续使用。原始资料不变。</p><div class="row"><button id="save">导出记录</button><button id="load">导入记录</button><input type="file" id="file" hidden accept=".json"><button id="render">导出 GLB</button></div><small>GLB 为完整模型，包含试改，含空调建议孔位，不含核查标记和现场记录。按米导出。</small></div>
+<div class="box"><h3>本机草稿</h3><p class="sub">记录仅含尺寸试改、厨房复尺和外墙复核，可在本页导入。修改清单和卫浴试排需分别导出。</p><div class="row"><button id="save">导出记录</button><button id="load">导入记录</button><input type="file" id="file" hidden accept=".json"><button id="render">导出模型</button></div><small>模型文件（GLB，单位米）含试改和空调建议孔位，不含核查标记和现场记录，不能用来恢复草稿。</small></div>
 <div class="box"><button id="holes">喷漆前查孔</button></div>
 </div>
 </details>
@@ -11037,7 +11199,7 @@ function sizeDetail(g){
  }
  if(links){
   const d=reviewNode(box,'details','','sizeRelated');
-  reviewNode(d,'summary',(sizeChanged?'关联待核':'关联复核')+' · '+links.size+' 个候选对象');
+  reviewNode(d,'summary',(sizeChanged?'关联待核':'可一同复核')+' · '+links.size+' 个关联构件');
   reviewNode(d,'small','按墙段、相邻房间和已登记关系筛选。点选定位，不表示碰撞或施工核准。');
   for(const [key,why] of links)reviewJump(d,key,why+' · '+label(objects[key]))
  }
@@ -11774,7 +11936,7 @@ function paramExplain(g,key){
 function paramButton(g){
  const b=document.createElement('button');b.className='openParams';b.type='button';
  const count=(g.userData.edit?.length||0)+(paramExtras.get('profile:'+g.userData.id)?.userData.edit.length||0);
- b.textContent=count?'调参数 · '+count+' 项':'调整关联构件';
+ b.textContent=count?'调整全部参数 · '+count+' 项':'调整关联构件';
  b.onclick=()=>paramDialog(g);
  $('attrs').before(b)
 }
@@ -21032,7 +21194,13 @@ function focusOpening(g){
 }
 // 点击时记录构件局部坐标。转动、缩放、分层后重新投影，无点击点时用构件中心。
 let pickPin=null;
+function v2ToolbarEdge(){
+ if(innerWidth>760||walk.active||document.body.classList.contains('sheet-open'))return 6;
+ const bar=$('stage').querySelector('.bar').getBoundingClientRect();
+ return bar.height?Math.ceil(bar.bottom-canvas.getBoundingClientRect().top)+7:6
+}
 function floatingPick(g,W,H){
+ const menuEdge=v2ToolbarEdge();
  const bar=$('pick'),area=canvas.getBoundingClientRect(),small=W<570||H<470;
  const clamp=(x,l,h)=>Math.max(l,Math.min(x,h));
  const pin=pickPin?.group===g?g.localToWorld(pickPin.point.clone()):null;
@@ -21065,7 +21233,7 @@ function floatingPick(g,W,H){
   const a=clamp(aim.x,0,W),b=clamp(aim.y,0,H),h=bh+card,gap=small?15:25;
   let best;
   function place(left,top,penalty=0){
-   const x=clamp(left,7,W-w-7),y=clamp(top,6,low-h-7);
+   const x=clamp(left,7,W-w-7),y=clamp(top,menuEdge,low-h-7);
    const hits=r=>Math.abs(x+w/2-r.x)<(w+r.w)/2+4&&Math.abs(y+h/2-r.y)<(h+r.h)/2+4;
    // 保留视口中央的起拖区域，避免平移后关闭按钮挡住下一次旋转。
    const overPivot=Math.abs(x+w/2-(camera.view?.enabled?camera.view.fullWidth:W)/2)<w/2+16&&Math.abs(y+bh/2-H/2)<bh/2+16;
@@ -21092,7 +21260,11 @@ function floatingPick(g,W,H){
    if(offset<=0)place(a-w/2,b-gap-h+offset,cost+8);
    if(offset>=0)place(a-w/2,b+gap+offset,cost+9)
   }
-  const x=compass?8:Math.round(best.x),y=compass?60:Math.round(best.y);
+  if(menuEdge>6){
+   place(7,menuEdge,35);
+   place(7,low-h-7,35);
+  }
+  const x=compass?8:Math.round(best.x),y=compass?Math.max(60,menuEdge):Math.round(best.y);
   bar.style.left=x+'px';bar.style.top=y+'px';
   bar.classList.toggle('withDims',!!card);
   return {x:x+w/2,y:y+bh+card/2,w}
@@ -21122,7 +21294,7 @@ function drawRuler(){
  const round=n=>Math.round(n*10)/10;
  const xy=p=>round(p.x)+','+round(p.y);
  const phoneBar=innerWidth<=760&&!walk.active;
- const minY=phoneBar?106:small?50:70,maxY=H-(phoneBar?118:small?96:122);
+ const minY=phoneBar?Math.max(106,v2ToolbarEdge()):small?50:70,maxY=H-(phoneBar?118:small?96:122);
  // 右侧视角按钮只在上半部占位，电脑右栏悬浮在画面上。标签排在两者左边，不垫到玻璃底下。
  const area=canvas.getBoundingClientRect(),tools=$('views').getBoundingClientRect();
  const panel=innerWidth>760&&document.body.dataset.hpPanel!=='collapsed'?document.querySelector('aside').getBoundingClientRect():null;
@@ -22674,9 +22846,9 @@ const requests=(()=>{
  function sync(){
   mode(false);manual.hidden=true;
   const g=objects[selected];
-  $('partName').textContent=g?selected+' · '+g.userData.title:'点选构件复制信息，或直接打点';
+  $('partName').textContent=g?selected+' · '+g.userData.title:'先选构件再加到清单，或在模型上打点。';
   $('copyPart').disabled=$('addPart').disabled=!g;button.disabled=$('pinNext').disabled=!!solo;
-  $('copyPart').textContent=solo?'复制订单':'复制构件'
+  $('copyPart').textContent=solo?'复制订单':'复制资料'
  }
  function drawPins(){
   pins.hidden=checking||!!solo;
@@ -22721,6 +22893,7 @@ const requests=(()=>{
   drawPins();sheetSync()
  }
  function add(row){
+  window.dispatchEvent(new Event('v2-open-tools'));
   mode(false);manual.hidden=true;rows.push(row);persist();list();panel.open=true;
   $('requestActions').scrollIntoView({block:'nearest'});say('已加入第 '+rows.length+' 项')
  }
@@ -25207,7 +25380,7 @@ $('walkMapToggle').onclick=()=>{const close=!walkMapEl.classList.contains('compa
 function sheetSync(){
  if(!window.__sheetAPI)return;
  const h=$('sheetHead'),s=$('sheetSummary');if(!h||!s)return;
- let head='查尺寸',text=selected&&objects[selected]?label(objects[selected]):(selected||'未选中');
+ let head='看房',text=selected&&objects[selected]?label(objects[selected]):(floorNames[floor]||'整栋');
  if(checking){
   head='喷漆前查孔';
   const sel=$('job'),o=sel&&sel.selectedOptions[0];
@@ -25426,14 +25599,14 @@ function choose(id,locate,point){
  }
  const owner=selectionGeometry(g);
  pickPin=point?.isVector3?{group:owner,point:owner.worldToLocal(point.clone())}:null;
- $('search').value='';options();highlight(id);detail();document.querySelector('aside').scrollTop=0
+ $('search').value='';options();highlight(id);detail();document.querySelector('aside').scrollTop=0;window.dispatchEvent(new Event('v2-object-picked'))
 }
 function detail(){
  requests.sync();walk.syncSelection();sheetSync();syncQuick();
  if(walk.active&&!objects[selected]){$('detail').replaceChildren();return}
  const g=objects[selected],d=$('detail');
  if(!g&&floor===4){d.innerHTML='<h2>RF 天台</h2><p>天台与棚架上方相通。女儿墙沿外缘连续转折，水泥台贴北、东两面女儿墙。</p><div class="sp">压顶宽 <b>'+DB.roof.parapet.capWidth+' mm</b></div><div class="sp">女儿墙高 <b>'+DB.roof.parapet.height+' mm</b></div><div class="row"><button id="rimView">女儿墙</button><button id="skyView">水泥台</button><button id="hView">天窗开合</button></div><p class="sub">2026-12-13 业主确认。外边线、洞口边距和平台标高仍待复尺。檐口线外挑与压顶宽为不同尺寸。</p>';$('rimView').onclick=()=>choose('parapet',false);$('skyView').onclick=()=>choose('platform4',false);$('hView').onclick=()=>choose('3F-SK01',false);return}
- if(!g){d.innerHTML='<h2>'+floorNames[floor]+' · 结构预览</h2><div class="row"><button id="kitchen">厨房实测 · 复核</button><button id="bath">卫浴实测</button><button id="demo">查看檐口</button></div><div class="row"><button id="rfView">天台实拍角度</button><button id="hView">天窗开合</button></div><button id="orderStart" class="primary">门窗分格 · 从室内看</button><button id="balconyView">查看阳台柱墩与栏杆</button>'; $('orderStart').onclick=()=>openOrder('3F-W01');$('kitchen').onclick=()=>showKitchen(1);$('hView').onclick=()=>choose('3F-SK01',true);$('rfView').onclick=()=>{switchFloor(0);camera.position.set(-11.5,21,23);controls.target.set(0,9.4,0);const d=camera.position.clone().sub(controls.target).normalize();camera.position.copy(controls.target).addScaledVector(d,Math.max(32,36/camera.aspect));controls.update();draw()};$('balconyView').onclick=()=>{switchFloor(0);choose('pier:2F-BAL2:东侧转角',false);camera.position.set(10,7.4,17);controls.target.set(0,6,4);controls.update();draw()};$('bath').onclick=()=>choose('2F-PBTH',true);$('demo').onclick=()=>choose('cornice4',true);return}
+ if(!g){d.replaceChildren();return}
  const {id,f,type,title,note,edit,hint,fields,wall}=g.userData,r=DB.rooms[id],m=r?.measured;
  const opening=openingInfo(g);
  let vals=fields.slice();
@@ -25888,6 +26061,7 @@ const draftDiff=(()=>{
   const e=document.createElement(tag);if(text!==undefined)e.textContent=text;parent.append(e);return e
  };
  function open(id){
+  window.dispatchEvent(new Event('v2-open-tools'));
   panel.open=true;
   const card=Array.from(rows.children).find(el=>el.dataset.draftId===id);
   const anchor=card&&panel.offsetHeight>document.querySelector('aside').clientHeight-80?card:panel;
@@ -25948,7 +26122,7 @@ const draftDiff=(()=>{
    }
   }
   panel.classList.toggle('attention',alerts>0);
-  $('draftCount').textContent='草稿差异 · '+ids.length+(alerts?'　'+alerts+' 项待确认':'');
+  $('draftCount').textContent='试改与正式尺寸对比 · '+ids.length+(alerts?'　'+alerts+' 项待确认':'');
   if(!ids){element('p',rows,'暂无尺寸差异。应用试改后，在这里核对。');panel.open=false}
   if(alerts)panel.open=true;
   update()
@@ -36588,7 +36762,7 @@ const box=$('tpCats');
  /* ========== 图层图标与分组 ========== */
  const TYPES=['空间','外墙','内墙','门窗','吊顶','线条','栏杆','结构','空调','家具','水电'];
  const LAYER_ORDER=['外墙','内墙','门窗','线条','栏杆','空间','吊顶','结构','空调','家具','水电'];
- const LAYER_GROUPS=[['围护 · 外观',['外墙','内墙','门窗','线条','栏杆']],['室内 · 设备',['空间','吊顶','结构','空调','家具','水电']]];
+ const LAYER_GROUPS=[['墙体与结构',['外墙','内墙','门窗','结构']],['空间与装饰',['空间','吊顶','线条','栏杆']],['家具与设备',['家具','空调','水电']]];
  const LAYER_ICON={
   '水电':'<path d="M10 3C8 8 3 12 3 17a7 7 0 0014 0c0-2-1-4-2-6M21 3l-5 9h5l-3 10 8-12h-6l3-7z"/>',
   '外墙':'<rect x="4" y="5" width="20" height="18" rx="1.6" fill="currentColor" opacity=".16"/><path d="M4 5h20v18H4zM4 11h20M4 17h20M10.5 5v6M17.5 5v6M7.5 11v6M14 11v6M20.5 11v6M10.5 17v6M17.5 17v6"/>',
@@ -36604,8 +36778,8 @@ const box=$('tpCats');
  };
  const LAYER_PRESETS={
   all:{label:'全部',set:LAYER_ORDER},
-  shell:{label:'看围护',set:LAYER_ORDER.filter(l=>!['吊顶','空调','家具','水电'].includes(l))},
-  ceiling:{label:'看顶面',set:LAYER_ORDER.filter(l=>l!=='家具'&&l!=='水电')}
+  shell:{label:'只看建筑',set:LAYER_ORDER.filter(l=>!['吊顶','空调','家具','水电'].includes(l))},
+  ceiling:{label:'含吊顶空调',set:LAYER_ORDER.filter(l=>l!=='家具'&&l!=='水电')}
  };
  const layerVal=id=>{const g=objects[id];if(!g)return '';return g.userData.type;};
 
@@ -36672,7 +36846,7 @@ const box=$('tpCats');
  /* ========== 专项查看子页（方案 §5.4：推入二级页、返回恢复一级滚动位置） ========== */
  let viewSheetScroll=0;
  function openViewSheet(kind){
-  const sh=RQ('viewSheet');if(!sh)return;
+  const sh=RQ('viewSheet');if(!sh)return;window.dispatchEvent(new Event('v2-open-views'));
   const title=RQ('viewSheetTitle');
   const aside=document.querySelector('aside');
   if(sh.hidden&&aside)viewSheetScroll=aside.scrollTop;
@@ -36682,7 +36856,7 @@ const box=$('tpCats');
   else{cards.forEach(c=>c.hidden=true);if(outer)outer.hidden=false;if(title)title.textContent='外观与天台';}
   sh.classList.remove('rcPush');
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){void sh.offsetWidth;sh.classList.add('rcPush')}
-  sh.scrollIntoView({block:'nearest'});
+  if(aside)aside.scrollTop=0;
   closeSearch();
  }
  function closeViewSheet(){
@@ -36728,7 +36902,7 @@ const box=$('tpCats');
  }
  let rcHeroBusy=false;
  function rcHero(){
-  if(isWalk()||rcHeroBusy)return;rcHeroBusy=true;
+  if(isWalk()||rcHeroBusy||document.querySelector('[data-peeking]'))return;rcHeroBusy=true;
   try{
    const g=selected&&objects[selected]?objects[selected]:null;
    const nameEl=RQ('heroName');if(!nameEl)return;
@@ -36737,7 +36911,7 @@ const box=$('tpCats');
    if(!g){
     nameEl.textContent=floor?floorNames[floor]:'整栋';
     RQ('floorLabel').textContent=floor?floorNames[floor]:'全部楼层';
-    RQ('heroSub').textContent='点构件查尺寸，双击近看。再次双击可单独查看。';
+    RQ('heroSub').textContent='点选模型构件查看尺寸；搜索收在右上角';
     RQ('headSub').textContent=(floor?floorNames[floor]:'整栋')+' · 3 层';
     RQ('heroNear').hidden=true;
     const c=RQ('heroChips');if(c){c.hidden=true;c.replaceChildren()}
@@ -36767,7 +36941,7 @@ const box=$('tpCats');
  function vizHeight(op,H){
   const s=Math.max(0,Math.min(H,op.s)),top=Math.max(0,Math.min(H,op.s+op.h));
   const p1=(s/H*100).toFixed(1),p2=(top/H*100).toFixed(1);
-  return `<div class="viz rcInj"><div class="vizHead"><span>在墙高中的位置</span><span class="muted">墙高 ${Math.round(H)} · 洞顶 ${Math.round(top)} · 上余 ${Math.round(H-top)}</span></div><div class="rangeTrack"><i style="left:${p1}%;width:${Math.max(0,top-s)/H*100>0?((top-s)/H*100).toFixed(1):0}%"></i></div><div class="rangeTicks"><span style="left:0%">0</span><span style="left:${p1}%">${op.name}底 ${Math.round(s)}</span><span style="left:${p2}%">${op.name}顶 ${Math.round(top)}</span><span style="left:100%">${Math.round(H)}</span></div></div>`;
+  return `<div class="viz rcInj"><div class="vizHead"><span>从毛坯地面起量（mm）</span><span class="muted">墙高 ${Math.round(H)} · 洞顶 ${Math.round(top)} · 上余 ${Math.round(H-top)}</span></div><div class="rangeTrack"><i style="left:${p1}%;width:${Math.max(0,top-s)/H*100>0?((top-s)/H*100).toFixed(1):0}%"></i></div><div class="rangeTicks"><span style="left:0%">0</span><span style="left:${p1}%">${op.name}底 ${Math.round(s)}</span><span style="left:${p2}%">${op.name}顶 ${Math.round(top)}</span><span style="left:100%">${Math.round(H)}</span></div></div>`;
  }
  function vizWall(op,wallIdx,id){
   const w=wallPreview(DB.walls[wallIdx]);if(!w)return '';
@@ -36824,7 +36998,7 @@ const box=$('tpCats');
   }
   // hide legacy 近看/查本层 row (moved to Hero / chips)
   const fbtn=RQ('focus');
-  if(fbtn&&fbtn.parentElement&&fbtn.parentElement.id!=='attrs')fbtn.parentElement.classList.add('rcHide');
+  if(fbtn){fbtn.classList.add('rcHide');if(RQ('single')&&!g.userData.frameOnly)RQ('single').classList.add('rcHide');}
   const orb=RQ('orderView');if(orb)orb.classList.add('rcHide');
   // opening metrics & visuals
   const attrs=RQ('attrs');
@@ -36832,7 +37006,7 @@ const box=$('tpCats');
   if(attrs&&op&&(g.userData.type==='门窗')){
    const rows=RQA(':scope > .sp',attrs).map(row=>({key:(row.firstElementChild&&row.firstElementChild.textContent||'').trim(),row}));
    const find=re=>rows.find(r=>re.test(r.key));
-   const defs=[[find(/^[门窗]洞?宽$/),'洞宽'],[find(/^[门窗]洞?高$/),'洞高'],[find(/^[门窗]底离毛坯地面$/),op.name==='窗'?'窗台高':'底离地']].filter(x=>x[0]);
+   const defs=[[find(/^[门窗]洞?宽$/),'洞宽'],[find(/^[门窗]洞?高$/),'洞高'],[find(/^[门窗]底离毛坯地面$/),op.name+'底高度']].filter(x=>x[0]);
    if(defs.length){
     const mr=document.createElement('div');mr.className='metricRow rcInj';
     for(const [r,label] of defs){
@@ -36841,7 +37015,9 @@ const box=$('tpCats');
      if(typeof quickBind==='function')quickBind(b,g,r.key);
      mr.appendChild(b);
     }
-    attrs.parentNode.insertBefore(mr,attrs);
+    const note=document.createElement('small');note.className='rcInj v2MetricNote';
+     note.textContent='常用尺寸 · 点数字试改，'+op.name+'底高度从毛坯地面量起';
+     attrs.parentNode.insertBefore(note,attrs);attrs.parentNode.insertBefore(mr,attrs);
    }
    const w=op.w,H=wallHeight(w);
    if(H>0&&w){
@@ -38907,76 +39083,208 @@ window.addEventListener('hashchange',direct);direct();
  tag.onclick=()=>{online();render();dlg.showModal();list.scrollTop=0};
 })();
 </script>
-<script>/* V2 右栏。仅改变同一滚动区内各组的优先顺序。原有控件、持久化与快捷键继续由看房页管理。 */
-(function () {
+<script>/* 分页只移动原控件，不复制图层、表单或事件。漫游时恢复原来的详情和打点顺序。 */
+(() => {
   'use strict';
-  function init() {
-    const byId = id => document.getElementById(id);
-    const info = byId('info'), panel = info && info.closest('aside');
-    const chips = byId('heroChips'), near = byId('heroNear'), more = byId('more');
-    const home = byId('homePanel'), alert = byId('rcAlert');
-    if (!panel || !home || !near || !chips || !more || byId('v2Inspector')) return;
+  const get = id => document.getElementById(id);
+  const svg = path => '<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+  const icons = {
+    overview:'M3 3h7v8H3zm11 0h7v5h-7zM3 15h7v6H3zm11-3h7v9h-7z',
+    part:'M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',
+    tools:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+    layers:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+    ceil:'M3 4h18v9H3zm3 6h12M8 16l-1 4m5-4v5m4-5 1 4',
+    order:'M4 3h16v17H4zM2 21h20M12 4v16M4 10h16',
+    outer:'m2 11 10-8 10 8M5 9v12h14V9M10 21v-7h4v7',
+    site:'M9 4H5v17h14V4h-4M9 3h6v4H9zm-1 11 3 3 5-6',
+    backup:'M4 4h13l3 3v13H4zm4 0v6h8V4m-8 16v-6h8v6',
+    mark:'M18 9c0 5-6 12-6 12S6 14 6 9a6 6 0 0 1 12 0zM14 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+    walk:'M15 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M6 13l1-4 5-1 3 4 4 1m-7-4-2 6-4 6m4-6 5 1 1 5'
+  };
 
-    const group = document.createElement('div');
-    group.id = 'v2Inspector';
-    group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', '优先显示');
-    const sections = [
-      ['overview','概览','layerBoxWrap','查看图层与专项视角',
-        'M3 4h7v7H3zM14 4h7v4h-7zM3 15h7v5H3zM14 12h7v8h-7z'],
-      ['part','构件','detail','查看当前构件的尺寸与依据，未选中时查看本层结构',
-        'M12 2.5 21 7.5v9l-9 5-9-5v-9zM3 7.5l9 5 9-5m-9 5v9'],
-      ['tools','工具','more','现场复核、修改清单、本机草稿与导出',
-        'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z']
-    ];
-    const buttons = sections.map(([key, text, target, title, path]) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.dataset.section = key;
-      button.title = title;
-      button.setAttribute('aria-controls', target);
-      button.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="' + path + '"/></svg>';
-      button.append(text);
-      button.addEventListener('click', () => {
-        show(key);
-        if (key === 'tools') more.open = true;
-        panel.scrollTop = 0;
-      });
-      group.append(button);
-      return button;
+  function setupLayers(root) {
+    const head = root.querySelector('.tileHead');
+    const title = head.firstElementChild;
+    title.innerHTML = svg(icons.layers)+'图层';
+    const count = root.querySelector('.layerCount');
+    count.setAttribute('aria-label','已显示图层数与总数');
+    title.append(count);
+    count.setAttribute('role','status');
+    const water=root.querySelector('[data-l="水电"]');
+    water.lastChild.textContent='水电层';
+    water.title='在房屋上显示水电。单看管线可直接打开水路或电路。';
+    const all = head.querySelector('button');
+    all.textContent = '全部显示';
+    // 预设里的“全部”和标题旁的“全部显示”调用同一操作，仅保留后者。
+    root.querySelector('[data-lpreset=all]').remove();
+    root.querySelector('.layerSectionHead').hidden = true;
+    root.querySelector('.layerPresets span').textContent = '快捷组合';
+    root.querySelector('.viewDivider').textContent = '专项视角';
+    const kinds = ['ceil','order','outer'];
+    root.querySelectorAll('.viewEntry').forEach((b,i) => {
+      b.dataset.view = kinds[i];
+      b.insertAdjacentHTML('afterbegin',svg(icons[kinds[i]]));
+      b.querySelector('small').textContent = ['仰看顶面和机位','从室内看分格','檐口、天窗和阳台'][i];
     });
-    // 原有 #searchPop 在手机上会移到顶栏，关闭时自行归位到 #homeHead 后面。
-    info.insertBefore(group, alert || home);
-    function show(key) {
-      if (info.dataset.v2Inspector === key) return;
-      info.dataset.v2Inspector = key;
-      for (const button of buttons) {
-        button.setAttribute('aria-pressed', String(button.dataset.section === key));
-      }
-    }
+  }
 
-    // 同一构件的尺寸刷新不抢走当前分段。漫游中由现有专用面板接管。
-    let previous;
-    function sync() {
-      if (document.body.classList.contains('walking')) return;
-      const link = chips.querySelector('[data-room-link]');
-      const id = near.hidden ? '' : link ? link.dataset.roomLink : byId('heroName').textContent;
-      if (id === previous) return;
-      previous = id;
-      info.toggleAttribute('data-v2-selected', Boolean(id));
-      show(id ? 'part' : 'overview');
+  function setupTools() {
+    const box = get('moreBody');
+    const [site, notes, holeNote] = box.querySelectorAll('.moreGroupTitle');
+    const holes = get('holes').parentNode;
+    const backup = get('save').closest('.box');
+    site.innerHTML = svg(icons.site)+'现场复核';
+    notes.innerHTML = svg(icons.mark)+'标记与修改';
+    holeNote.remove();
+    holes.id = 'v2Holes';
+    get('moreKitchen').querySelector('b').textContent='厨房复尺';
+    get('moreBath').querySelector('b').textContent='卫浴复核';
+    get('holes').textContent = '外墙开孔复核与打印';
+    get('siteReview').after(holes);
+    get('siteReview').querySelector('summary').textContent = '施工复核 · 尺寸、孔位、柜门与露台';
+    get('requests').after(get('draftDiff'));
+    backup.id = 'v2Backup';
+    backup.querySelector('h3').innerHTML = svg(icons.backup)+'本机记录与导出';
+    get('moreSummary').hidden = true;
+  }
+
+  function init() {
+    const info = get('info'), aside = info.closest('aside'), more = get('more');
+    const sheet = get('viewSheet'), chips = get('heroChips'), near = get('heroNear');
+    if (get('v2Inspector')) return;
+    setupLayers(get('layerBox'));
+    setupLayers(get('stageLayerPop'));
+    setupTools();
+    // 手机已在顶栏提供人视角。桌面把同一个入口固定在面板标题边。
+    const walk = get('walkToggle');
+    get('searchBtn').before(walk);
+    walk.innerHTML = svg(icons.walk)+'人视角';
+    const nav = document.createElement('div');
+    nav.id = 'v2Inspector';
+    nav.setAttribute('role','tablist');
+    nav.setAttribute('aria-label','看房功能');
+    info.insertBefore(nav,get('rcAlert'));
+    const browse = document.createElement('section');
+    browse.id = 'v2Browse';
+    browse.innerHTML = '<h3>'+svg(icons.part)+'选择构件</h3><p>点模型中的构件查看尺寸，或从下方选择。</p>'+
+      '<label>构件类别<select id="v2Kind"></select></label><label>定位构件<select id="v2Object"></select></label>';
+    const kind=browse.querySelector('#v2Kind'), object=browse.querySelector('#v2Object');
+    // 使用当前楼层真实的可定位选项，不另建房间或构件表。
+    function groups(){return Array.from(get('find').querySelectorAll('optgroup'))}
+    function fillObjects() {
+      const list = groups().find(g=>g.label===kind.value);
+      object.replaceChildren(new Option(list ? '请选择构件' : '此范围没有可选构件',''));
+      if (list) for (const o of list.children) object.add(new Option(o.text,o.value));
+      object.disabled = !list;
     }
-    const changes = new MutationObserver(sync);
-    changes.observe(chips, {childList:true});
-    changes.observe(near, {attributes:true, attributeFilter:['hidden']});
-    const walk = byId('walkPanel');
-    if (walk) changes.observe(walk, {attributes:true, attributeFilter:['hidden']});
-    const go = byId('rcAlertGo');
-    // 先把原工具区提到前面，再由原处理器定位到差异清单。
-    if (go) go.addEventListener('click', () => show('tools'), true);
+    function fillTypes(){
+      const before = kind.value;
+      const types = groups().map(g=>g.label);
+      kind.replaceChildren(...types.map(name=>new Option(name,name)));
+      if(types.includes(before))kind.value = before;
+      fillObjects();
+    }
+    kind.onchange = fillObjects;
+    object.onchange = () => {
+      if (!object.value) return;
+      const find = get('find');
+      find.value = object.value;
+      find.dispatchEvent(new Event('change',{bubbles:true}));
+    };
+    const pages = [
+      ['overview','概览',[get('homePanel'),sheet]],
+      ['part','构件',[browse,get('recent'),get('heroCard'),get('detail'),get('wallElevationMobile'),get('rollbackQuick')]],
+      ['tools','工具',[more]]
+    ].map(([key,label,children])=>{
+      const page = document.createElement('div'), tab = document.createElement('button');
+      page.className='v2Page';
+      page.id='v2Page-'+key;
+      tab.id='v2Tab-'+key;
+      tab.type='button';
+      tab.dataset.section=key;
+      tab.setAttribute('role','tab');
+      tab.setAttribute('aria-controls',page.id);
+      page.setAttribute('role','tabpanel');
+      page.setAttribute('aria-labelledby',tab.id);
+      tab.innerHTML=svg(icons[key])+label;
+      tab.onclick=()=>show(key);
+      nav.append(tab);
+      page.append(...children);
+      info.append(page);
+      return {key,page,tab};
+    });
+    const walking=()=>document.body.classList.contains('walking');
+    function show(key,{reset=true,keepView=false}={}) {
+      if (!sheet.hidden && !keepView && !walking()) get('viewSheetBack').click();
+      info.dataset.v2Inspector=key;
+      for (const item of pages) {
+        const active=item.key===key;
+        item.page.hidden=!active && !walking();
+        item.tab.setAttribute('aria-selected',String(active));
+        item.tab.tabIndex=active ? 0 : -1;
+        if (walking()) item.page.removeAttribute('role');
+        else item.page.setAttribute('role','tabpanel');
+      }
+      if (key==='tools') more.open=true;
+      if (key==='part' && near.hidden && !walking()) fillTypes();
+      if (reset) aside.scrollTop=0;
+    }
+    nav.addEventListener('keydown',e=>{
+      const i=pages.findIndex(p=>p.tab===e.target);
+      const next={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];
+      if (next===undefined) return;
+      e.preventDefault();e.stopPropagation();
+      show(pages[next].key);
+      pages[next].tab.focus({preventScroll:true});
+    });
+    let previous, wasWalking, wasOrder;
+    function sync() {
+      const on=walking(), changed=on!==wasWalking;
+      wasWalking=on;
+      if (on) {
+        if (changed) show(info.dataset.v2Inspector || 'overview',{reset:false});
+        return;
+      }
+      const id=near.hidden ? '' : chips.querySelector('[data-room-link]')?.dataset.roomLink || get('heroName').textContent;
+      const order=!!get('backOrder');
+      const fresh=id!==previous || (order && !wasOrder);
+      wasOrder=order;
+      info.toggleAttribute('data-v2-selected',!!id);
+      browse.hidden=!!id;
+      get('heroCard').hidden=!id;
+      get('recent').hidden=!!id || !get('recent').childElementCount;
+      if (fresh || changed) {
+        previous=id;
+        show(fresh ? (id?'part':'overview') : info.dataset.v2Inspector);
+      } else if (!id && info.dataset.v2Inspector==='part') fillTypes();
+    }
+    const observer=new MutationObserver(sync);
+    observer.observe(chips,{childList:true});
+    observer.observe(near,{attributes:true,attributeFilter:['hidden']});
+    observer.observe(get('walkPanel'),{attributes:true,attributeFilter:['hidden']});
+    // 选择同一构件时也要从其他页返回详情。普通刷新和图层开关不抢页。
+    window.addEventListener('v2-object-picked',()=>{if(!walking() && !info.hidden)show('part')});
+    // 抽屉展开时的可视高度不同，收起时按工具栏和楼层栏重新放置尺寸卡。
+    function sheetChanged(){
+      const closed=aside.dataset.sheet==='peek';
+      get('sheetBody').inert=closed;
+      if (closed && !get('pick').hidden) requestAnimationFrame(()=>drawRuler());
+    }
+    new MutationObserver(sheetChanged).observe(aside,{attributes:true,attributeFilter:['data-sheet']});
+    aside.addEventListener('transitionend',e=>{
+      if(e.target===aside && e.propertyName==='height')sheetChanged();
+    });
+    sheetChanged();
+    window.addEventListener('v2-open-views',()=>{
+      if (!walking()) show('overview',{reset:false,keepView:true});
+    });
+    const tools=()=>{if(!walking())show('tools')};
+    window.addEventListener('v2-open-tools',tools);
+    get('rcAlertGo').addEventListener('click',tools,true);
+    get('inspect').addEventListener('click',tools);
     sync();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
 </script>
@@ -39018,11 +39326,11 @@ const shortcuts=[
  ['退格键','撤销上一点或最后一次微调。回车停笔或续量，拖动中按 Esc 取消微调。'],
  ['剖切','点剖切名称切换方向，拖滑杆控制范围。分层间隔只用于观察。']]],
  ['参数与专项',[
- ['点尺寸','可改的数字在原处弹出输入框。回车或点外侧应用到V2 草稿，Esc 取消。'],
+ ['点尺寸','可改的数字在原处弹出输入框。回车或点外侧应用到 V2 草稿，Esc 取消。'],
  ['调参数','先看部位和来源，实体和字段相互定位。主动进入修改后再应用，不能改的参数看原因。'],
- ['水电层','在看房画面叠加模型图层。水路、电路打开独立管线复核，水电叠加显示两者。'],
+ ['水电层','在看房画面上显示水电。只看管线时直接点水路、电路或水电叠加，无需先开图层。'],
  ['复核','试接、待核、实拍对照和本机试改都不代表现场结论。原片索引仅在本机版提供。'],
- ['本机数据','拉到右栏下方展开复核与本机数据。V2 草稿与原版互相独立。']]]
+ ['本机数据','打开「工具」查看修改清单、试改与正式尺寸对比和导出。V2 草稿与原版互相独立。']]]
 ];
 
 Object.assign(ic,{
@@ -39094,7 +39402,7 @@ const common=[
 ],house=[
   ['search','search','搜索构件','编号 房间 图号','/'],['roomOpen','map','看单间','房间','R'],
   ['walkToggle','walk','人视角','室内 行走'],['topview','map','俯视','平面'],
-  ['outside','home','正面','外观'],['tools','tools','复核与本机数据','工具 导出 草稿 修改清单'],
+  ['outside','home','正面','外观'],['tools','tools','工具与本机记录','工具 导出 草稿 修改清单'],
   ['viewCeil','ceiling','吊顶与空调','仰看 浴霸'],['viewOrder','window','门窗分格','订单'],
   ['viewOuter','home','外观与天台','天窗 栏杆'],['furnToggle','furniture','切换家具','柜子','J'],
   ['tileToggle','map','切换铺砖','瓷砖','T'],['waterToggle','layers','切换水电层','图层'],
@@ -39107,7 +39415,7 @@ function render(){
   const filtered=list.filter(a=>!str||a.slice(2).join(' ').toLowerCase().includes(str));
   results.replaceChildren();opts.hidden=!!str;
   for(const [id,mark,name,,key] of (str?filtered:filtered.slice(0,12))){
-    const el=document.createElement('button');el.type='button';el.dataset.cmd=id;
+    const el=document.createElement('button');el.type='button';el.dataset.cmd=id;el.dataset.icon=mark;
     const caption=id==='mode.home'?(n.open?'返回看房':'看房复位'):name;
     el.innerHTML=icon(ic[mark])+'<span>'+caption+'</span>'+(key?'<kbd>'+key+'</kbd>':'');
     el.onclick=()=>{pnl.close();activate(id)};
