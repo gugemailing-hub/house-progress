@@ -3246,11 +3246,16 @@ body #pipeActionBox,body #drainMeasure,body #erPopup{border-radius:var(--surface
 @media screen {
 @media screen{
 :root{
+ /* 同组控件、相邻卡片、区块与弹窗边距。 */
+ --v2-gap:8px;--v2-card-gap:12px;--v2-section-gap:16px;--v2-dialog-inset:20px;
  /* 沿用 V2 绿色表示选中，普通控件用中性灰。管线系统沿用水蓝与电橙。 */
  --v2-brand:#086856;--v2-brand-hi:#82e1c4;--slate:#435657;
  --water:#126b96;--elec:#a64c17;--water-hi:#83d0f7;--elec-hi:#ffbc8f;
  --tab-bg:#e5edec;--tab-stick:#f4f9f8;
 --ux-ink:#203332;--ux-sub:#546564;--ux-wash:#edf3f5;--ux-paper:#fdfefe;--ux-accent:var(--v2-brand);--ux-tint:#dbf1ec;--ux-line:#153c4920;--ux-glass:rgba(249,253,255,.74);--ux-on:#fff;--ux-shadow:0 0 0 .65px #24465c17,0 4px 8px #203e5310,0 12px 32px -9px #334e6730,inset 0 1px 1px #fffe}
+@media(max-width:760px){
+ :root{--v2-card-gap:10px;--v2-dialog-inset:12px}
+}
 html[data-ux=dark]{--tab-bg:#142333;--tab-stick:#203141;--ux-ink:#f0f6fa;--ux-sub:#c2d4dd;--ux-wash:#263844;--ux-paper:#192b36;--ux-accent:var(--v2-brand-hi);--ux-tint:#264a46;--ux-line:#deefff26;--ux-glass:rgba(21,37,48,.83);--ux-on:#08251e;--ux-shadow:0 0 0 .65px #abcdda45,0 16px 35px -12px #050c15a1,inset 0 1px 1px #ffffff20}
 }
 
@@ -3392,7 +3397,15 @@ html[data-ux=dark] body #walkPanel .walkHead{background:#f5f9fa!important}
 html[data-ux=dark] body #stage #viewKeys #viewMore[aria-expanded=true]{background:#2f6357!important}
 html[data-ux=dark] body #stage #hiddenParts button,html[data-ux=dark] body #stage #clipDock #clipFold{background:#264a46;color:#d9fff6}
 body #stage #floors button,body #stage #views button,body #stage .bar>button{font-weight:550}
-body #netView[open] #netPanel #netList>button:not(.netPrimary):not([aria-pressed=true]):not(.on):not(:disabled){margin-bottom:5px}
+/* 选中、禁用和普通行沿用一致的间距，说明文字与列表首项分开。 */
+body #netView[open] #netPanel #netList>button:not(.netPrimary){margin-block:0}
+body #netView[open] #netPanel #netList>:is(button,.netSub,.netRow)+button:not(.netPrimary){margin-top:var(--v2-gap)}
+body #netView[open] #netPanel #netList>.netSection{padding-inline:0}
+body #netView[open] #netPanel #netDetail>:is(.drainSummary,.drainEvidence,.netRow,.pipeActions){margin-top:var(--v2-gap)}
+body #netView[open] #netPanel .waterStatus>.netRow{gap:var(--v2-gap);margin-block:var(--v2-gap)}
+body #netView[open] #netPanel .waterStatus>.netRow button{flex:1 1 0}
+body #netView[open] #netPanel #netBody{padding-inline:var(--v2-card-gap)}
+body #netView[open] #netPanel #netNav{padding-inline:var(--v2-card-gap)}
 body #netView[open] #netPanel #netList>button:not(.netPrimary):not([aria-pressed=true]):not(.on):not(:disabled):hover{border-color:#458e81}
 body #netView[open] #netPanel #netList>button[aria-pressed=true],body #netView[open] #netPanel #netList>button.on{border:1px solid #267a67;background:#def3ea;color:#134439}
 @media only screen and (min-width:761px) and (max-width:899px){body:not(.walking,[data-hp-panel="collapsed"]) #stage #views{top:124px}}
@@ -3415,8 +3428,36 @@ html[data-ux=dark] body #rollbackQuick{background:#234a46;color:#deffef;border-c
 html[data-ux=dark] body #stage #viewKeys #roomOpen:hover{color:#f3fff9!important}
 
 
-/* 第 188 版专项界面。只换屏幕材质，不调整布局、坐标、触摸命中与打印。 */
+/* 专项界面仅调整屏幕样式，保留图纸坐标与打印布局。 */
 @media screen {
+ /* 弹窗的标题、筛选和列表使用同一条起始线。 */
+ body #roomPicker .sp,body #roomChoices,
+ body #tileDialog :is(.tileHead,#tileList,.tileFoot){padding-inline:var(--v2-dialog-inset)}
+ body #roomChoices{gap:var(--v2-gap)}
+ body #roomChoices h3{margin:var(--v2-gap) 0 0}
+ body #roomChoices h3:first-child{margin-top:0}
+ body #roomPicker .sp{padding-bottom:var(--v2-card-gap)}
+ body #tileDialog #tileList{padding-block:var(--v2-card-gap)}
+ body #tileDialog #tileList>details{padding-inline:var(--v2-card-gap)}
+ body #tileDialog #tileList>details+details{margin-top:var(--v2-gap)}
+ body #frameRecord .srMass{color:var(--ux-ink)}
+ body #frameRecord .srMass small{display:block;margin-top:4px;color:var(--ux-sub)}
+ body #frameRecord .srMass b{margin-top:4px}
+ /* 排水图下方的定位操作和电气复核的相邻链接原先直接相接。 */
+ body #drainDialog #drainGraphic{display:flex;flex-wrap:wrap;gap:var(--v2-gap);align-items:center}
+ body #drainDialog #drainGraphic>svg{flex:0 0 100%}
+ body #drainDialog #drainGraphic>button{flex:1 0 auto}
+ body #electricReview .board>button.linker{margin:4px var(--v2-card-gap) 0 0}
+ @media(min-width:731px){
+   body #drainDialog #drainNav button{grid-template-columns:22px minmax(0,1fr) auto;gap:6px}
+   body #drainDialog #drainNav button span{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+ }
+ body aside #check>.box{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--v2-card-gap);padding:var(--v2-card-gap)}
+ body aside #check>.box+.box{margin-top:var(--v2-card-gap)}
+ body aside #check>.box :is(h3,p,label,.warn,input,select,textarea){margin:0;min-width:0}
+ body aside #check>.box label{display:grid;gap:4px;align-content:end}
+ body aside #check>.box .row:has(#dist){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:var(--v2-gap)}
+ body aside #check>.box .row:has(#print){gap:var(--v2-gap)}
  :is(#roomPicker,#roomView,#releaseDialog,#tileDialog,#trial,#paramPanel,#frameRecord,
      #installReview,#bathDesign,#pipeActionBox,#wireReview,#electricReview,#erPopup,
      #drainDialog,#drainMeasure,#fieldReview,#kLog,#kReview,#kQueue,#siteReview,
@@ -3694,7 +3735,7 @@ body aside #info #tapHint, body.walking #v2Inspector, body.walking #v2Browse,
 body:not(.walking) #info #detail:empty,
 body:not(.walking) #info:has(#viewSheet:not([hidden])) #homePanel {display:none!important}
 body.walking .v2Page, body.walking #v2Page-overview #homePanel {display:contents}
-body:not(.walking) .v2Page {order:4;padding-top:6px;display:flex;flex:none;flex-direction:column;min-width:0;gap:10px}
+body:not(.walking) .v2Page {order:4;display:flex;flex:none;flex-direction:column;min-width:0;gap:var(--v2-card-gap)}
 body aside #info .v2Page[hidden] {display:none!important}
 body:not(.walking) aside #info #homeHead {box-sizing:border-box;height:var(--rail-top);padding-block:8px!important}
 body #homeHead #walkToggle {display:flex;align-items:center;gap:4px;font-size:13px;min-height:36px;border:0;padding:5px 10px;border-radius:13px}
@@ -3721,8 +3762,13 @@ body aside #info #v2Inspector button[aria-selected=true] {
 body #v2Inspector button:focus-visible, body #layers .layer:has(input:focus-visible){outline:2px solid var(--ux-accent);outline-offset:2px}
 body:not(.walking) aside #info :is(button,input,summary,select,textarea,#viewSheet,#draftDiff,[data-draft-id]) {scroll-margin-top:calc(var(--rail-top) + 64px)}
 body:not(.walking) #info #searchPop:not([hidden]) ~ #v2Inspector {position:relative;top:auto}
+/* 桌面标题和吸顶标签保持原位。手机由 #info 的 gap 分隔，避免重复留白。 */
+@media(min-width:761px){
+  body:not(.walking) aside #info :is(.v2Page,#rcAlert):not([hidden]){margin-top:var(--v2-card-gap)}
+}
 @media(max-width:760px){
   body aside #info{--rail-top:58px}
+  body:not(.walking) aside #info{gap:var(--v2-card-gap)}
   body aside #info #homeHead{display:none!important}
   body aside #info #v2Inspector button{min-height:42px;font-size:15px}
   body:not(.walking) aside #info #searchPop {top:58px}
@@ -3735,7 +3781,7 @@ body:not(.walking) #info #searchPop:not([hidden]) ~ #v2Inspector {position:relat
 }
 
 /* 概览 */
-body:not(.walking) aside #info #layerBoxWrap{margin:0;padding:0 2px 2px!important}
+body:not(.walking) aside #info #layerBoxWrap{margin:0;padding:0!important}
 body :is(#layerBox,#stageLayerPop) .tileHead{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0}
 body :is(#layerBox,#stageLayerPop) .tileHead :is(h3,b),
 body aside #info #v2Browse h3,body aside #info #moreBody :is(h3,.moreGroupTitle){
@@ -3749,7 +3795,7 @@ body aside #info #layerBox #layerAll, body #stageLayerPop [data-layer-all]{
 body aside #info #layerBox #peekSetting{font-size:12px;white-space:nowrap;color:var(--ux-sub)}
 body :is(#layerBox,#stageLayerPop) .layerSectionHead[hidden]{display:none!important}
 body #layerBox #layers,body #stageLayerPop .layerGrid {
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;margin:0
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--v2-gap);margin:0
 }
 body #stageLayerPop .layerRow{display:contents}
 body :is(#layers,#stageLayerPop) .layerGroup{font-size:12px;font-weight:530;letter-spacing:.025em;color:var(--ux-sub);margin:6px 0 0;gap:10px}
@@ -3789,13 +3835,24 @@ body :is(#layers,#stageLayerPop) .layer:not(.on,:has(input:checked)){
 }
 body :is(#layers,#stageLayerPop) .layer:not(.on,:has(input:checked)) .lyIco{color:var(--ux-sub)!important;filter:none;opacity:.85}
 body :is(#layerBox,#stageLayerPop) .layerPresets{gap:8px;margin-top:12px}
+/* 七个筛选项及三个排水入口分别排成一行，给长标签预留空间。 */
+body :is(#layerBox,#stageLayerPop) .surveyFilters[role=group]:not([hidden]){
+  grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.45fr);
+  gap:4px;margin:var(--v2-card-gap) 0 0
+}
+body :is(#layerBox,#stageLayerPop) .surveyFilters .drainDock:not([hidden]){
+  grid-template-columns:1.1fr .85fr 1.35fr;gap:6px
+}
+body :is(#layerBox,#stageLayerPop) .surveyFilters .drainDock button{
+  white-space:normal;overflow-wrap:anywhere
+}
 body :is(#layerBox,#stageLayerPop) .layerPresets span{font-size:12px;color:var(--ux-sub)}
-body :is(#layerBox,#stageLayerPop) .layerPresets button{min-height:39px;flex:1;font-weight:550;font-size:13px}
+body :is(#layerBox,#stageLayerPop) .layerPresets button{min-height:40px;flex:1;min-width:0;padding-inline:3px;font-weight:550;font-size:13px}
 body aside #info #layerBox .layerPresets button.on,body #stageLayerPop .layerPresets button.on{background:var(--v2-brand)!important;color:white!important}
 body aside #info #layerBox .viewDivider,body #stageLayerPop .viewDivider{
   color:var(--ux-ink);font-weight:660;font-size:16px;margin:16px 0 10px;padding-top:15px;border-color:var(--ux-line)
 }
-body :is(#layerBox,#stageLayerPop) .viewEntries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body :is(#layerBox,#stageLayerPop) .viewEntries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--v2-gap)}
 body :is(#layerBox,#stageLayerPop) .viewEntry{
   padding:11px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;border-radius:13px
 }
@@ -3804,6 +3861,10 @@ body :is(#layerBox,#stageLayerPop) .viewEntry .go{top:10px;right:10px;font-size:
 body :is(#layerBox,#stageLayerPop) .viewEntry small{display:none}
 body :is(#layerBox,#stageLayerPop) .viewEntry b{white-space:normal;text-align:left;line-height:1.4;font-size:13px}
 body #info #layerBoxWrap .viewEntry:hover{color:var(--ux-accent)!important}
+@media(max-width:359px){
+  body :is(#layerBox,#stageLayerPop) .layerPresets{gap:6px}
+  body :is(#layerBox,#stageLayerPop) .layerPresets button{font-size:12px;padding-inline:2px}
+}
 @media(max-width:350px){
   body :is(#layerBox,#stageLayerPop) .viewEntry b{font-size:12px}
   body :is(#layers,#stageLayerPop) .layer[data-l]::after{right:6px!important}
@@ -3823,7 +3884,7 @@ body #info #recent{padding:4px;gap:7px}
 body #info #recent small{font-size:14px;font-weight:600;color:var(--ux-sub)}
 body #info #recent button{min-height:39px;font-size:13px;background:var(--ux-paper);color:var(--ux-ink);white-space:normal;text-align:left;max-width:100%;border-radius:12px}
 body:not(.walking) aside #info #v2Page-part #heroCard{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;position:relative;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--v2-gap);align-items:center;position:relative;
   background:var(--ins-paper)!important;color:#203332!important
 }
 body #info #heroCard .eyebrow,body #info #heroCard #heroSub{display:none}
@@ -3832,7 +3893,7 @@ body #info #heroCard #heroName{font-size:19px;font-weight:680;line-height:1.35;w
 body #info #heroCard #copyName{background:#fff!important;color:var(--v2-brand)!important;flex:none;min-width:31px;height:31px}
 body #info #heroCard .heroViews{margin:0}
 body aside #info #heroCard #heroNear{padding:0 13px;min-height:40px;background:var(--v2-brand)!important;color:white!important;border-radius:12px!important}
-body #info #heroCard #heroChips{grid-column:1/-1;gap:6px;margin:0}
+body #info #heroCard #heroChips{grid-column:1/-1;gap:var(--v2-gap);margin:0}
 body #info #heroCard #heroChips button{
   min-height:37px;padding:6px 10px;font-size:13px;line-height:1.4;white-space:normal;
   color:#304440!important;background:#f0f4f3!important;box-shadow:inset 0 0 0 1px #324a6214!important;border-radius:10px!important
@@ -3866,8 +3927,9 @@ body:not(.walking) aside #info #more.toolsCard{
   min-width:0;padding:0!important;border:none;margin:0;background:transparent!important;box-shadow:none!important
 }
 body:not(.walking) aside #info #more #moreBody{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0}
-body:not(.walking) aside #info #moreBody :is(.moreGroupTitle,#v2Backup h3){padding:3px 2px 1px}
-body #info #moreBody .moreGroupTitle:not(:first-child),body #info #moreBody #v2Backup{margin-top:6px}
+body:not(.walking) aside #info #moreBody :is(.moreGroupTitle,#v2Backup h3){padding:0}
+body #info #moreBody :is(.moreGroupTitle:not(:first-child),#v2Backup){margin-top:calc(var(--v2-section-gap) - var(--v2-gap))}
+body #info #moreBody #draftDiff{margin:0}
 body #info #moreBody :is(.moreGroupTitle,#v2Backup h3) svg{color:var(--ux-sub)}
 body:not(.walking) aside #info #moreBody :is(#moreQuickRows,#requests,#siteReview,#draftDiff:not(.attention),#holes){
   min-width:0;box-sizing:border-box;width:100%;padding:11px 12px;border:0;border-radius:14px;
@@ -3884,8 +3946,14 @@ body aside #info #more #moreBody summary{font-size:14px;font-weight:580;cursor:p
 body aside #info #more #moreBody :is(.sub,.moreRow small){font-size:13px;line-height:1.55}
 body aside #info #more #moreBody button:not(.moreRow){min-height:40px;font-size:13px;padding-inline:8px}
 body #info #moreBody #partName{font-size:13px;font-weight:500;line-height:1.5;color:var(--ux-sub)}
-body #info #v2Backup .row{margin-block:8px}
-body #info #v2Backup .row button{flex:1 1 auto}
+body #info #v2Backup .row{margin-block:var(--v2-gap);gap:var(--v2-gap)}
+body #info #v2Backup .row button{flex:1 1 0;min-width:0}
+body #info #moreBody #terraceCalc .grp{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--v2-gap)}
+body #info #terraceCalc .grp label{display:grid;gap:4px;padding:0;align-content:end}
+body #info #terraceCalc .grp input{width:100%;min-width:0;margin:0}
+body #info #moreBody .installAccess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--v2-gap);margin-block:var(--v2-card-gap)}
+body #info #moreBody .installAccess button{min-width:0;white-space:normal}
+body #info #moreBody #requests>.row{margin-block:var(--v2-gap)}
 body aside #info #more #moreBody #requests{margin:0}
 body #info #requests #requestPanel{margin-top:8px}
 body #info #more #moreBody #requests button:disabled{opacity:1;color:#637389;background:#eef2f6}
@@ -3901,8 +3969,11 @@ body #info #detail .v2MetricNote{font-size:12px;color:var(--ux-sub);line-height:
 body #info #detail .vizHead{display:grid;gap:2px}
 body #info #detail .vizHead .muted{text-align:left}
 body #info #detail .metric b{flex-wrap:wrap}
-body #info #viewSheet .row button{min-height:42px}
-body:not(.walking) aside #info #more #moreBody #requests>.row:has(#addPart){display:grid;grid-template-columns:1fr 1fr 1.36fr;gap:5px}
+body #info #viewSheetBody{display:grid;gap:var(--v2-card-gap);grid-template-columns:minmax(0,1fr)}
+body #info #viewSheet .subCard{gap:var(--v2-gap);min-width:0}
+body #info #viewSheet .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--v2-gap)}
+body #info #viewSheet .row button{min-height:42px;white-space:normal;padding-inline:4px}
+body:not(.walking) aside #info #more #moreBody #requests>.row:has(#addPart){display:grid;grid-template-columns:1fr 1fr 1.36fr;gap:var(--v2-gap)}
 body:not(.walking) aside #info #more #moreBody #requests>.row:has(#addPart) button{padding-inline:2px}
 @media(max-width:359px){
  body:not(.walking) aside #info #more #moreBody #requests>.row:has(#addPart) button{font-size:12px}
@@ -3976,23 +4047,23 @@ body .topbarPill #v2Open:hover,body #netView .netHead #v2NetOpen:hover{backgroun
 #v2Palette{box-sizing:border-box;border:0;padding:0;width:min(544px,calc(100% - 24px));max-height:86dvh;border-radius:26px;overflow:hidden;background:var(--ux-paper);color:var(--ux-ink);box-shadow:0 28px 100px #0a273c46;letter-spacing:normal}
 #v2Palette[open]{display:flex;flex-direction:column}
 #v2Palette::backdrop{background:rgba(16,36,49,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#v2Palette .v2PHead{display:flex;align-items:center;justify-content:space-between;padding:17px 20px 12px;flex:none}
+#v2Palette .v2PHead{display:flex;align-items:center;justify-content:space-between;padding:16px var(--v2-dialog-inset) 12px;flex:none}
 #v2Palette h2{font-size:22px;font-weight:670;color:inherit;margin:0}
 #v2Palette button{display:flex;align-items:center;gap:9px;height:auto;text-align:left;background:transparent;border:0;color:var(--ux-ink);box-shadow:none;border-radius:13px;font:550 14px/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:44px;padding:9px 12px;white-space:normal}
 #v2Palette #v2Close{border-radius:50%;background:var(--ux-wash);font-size:22px;justify-content:center;width:36px;min-height:36px;padding:0}
 #v2Palette button svg{color:var(--ux-accent);flex:none}
 #v2Palette button:hover,#v2Palette button:focus-visible,#v2Palette button[aria-pressed=true],#v2Palette #v2Close:hover{color:var(--ux-accent);background:var(--ux-tint)}
-#v2Palette .v2PBody{overflow-y:auto;padding:0 20px 22px;min-height:0;overscroll-behavior:contain}
+#v2Palette .v2PBody{overflow-y:auto;padding:0 var(--v2-dialog-inset) 16px;min-height:0;overscroll-behavior:contain}
 #v2Palette #v2Query{border:1px solid var(--ux-line);border-radius:14px;width:100%;background:var(--ux-wash);color:var(--ux-ink);min-height:45px;font-size:16px;padding:0 14px}
 #v2Palette #v2Query::placeholder{color:var(--ux-sub)}
-#v2Palette #v2Results,#v2Palette .v2Prefs{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:12px 0;color:var(--ux-sub)}
+#v2Palette #v2Results,#v2Palette .v2Prefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px var(--v2-gap);padding:var(--v2-card-gap) 0;color:var(--ux-sub)}
 #v2Palette .v2Prefs{border-block:1px solid var(--ux-line)}
 #v2Palette kbd{margin-left:auto;border:1px solid var(--ux-line);border-radius:5px;padding:0 5px;color:var(--ux-sub)}
 #v2Palette summary{font-size:15px;padding:16px 0;cursor:pointer;font-weight:600}
 #v2Keymap>div{display:grid;grid-template-columns:85px 1fr;gap:6px;margin:7px 0 12px;color:var(--ux-sub);font-size:14px}
 #v2Palette h3,#v2Palette a{font-size:14px;color:var(--ux-accent)}
 #v2Palette .v2Info{font-size:13px;color:var(--ux-sub);line-height:1.8}
-@media(max-width:430px){#v2Palette button{padding:9px 5px;font-size:13px;gap:5px}#v2Palette kbd{display:none}#v2Palette .v2PBody{padding:0 12px 18px}}
+@media(max-width:430px){#v2Palette button{padding:9px 5px;font-size:13px;gap:5px}#v2Palette kbd{display:none}}
 html[data-ux-motion=reduce] body *,html[data-ux-motion=reduce] body *:after{transition-duration:0s!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
 /* Compact only the header on phones. Keep all actions in the first row. */
 @media(max-width:409px) {
